@@ -9,6 +9,7 @@
   make.py stills   <slug>           # 3 stills per scene in build/stills (fast visual QA)
   make.py preview  <slug> [N]       # first N scenes with audio -> output/preview.mp4
   make.py render   <slug> [--force-beats]
+  make.py package  <slug>           # thumbnails + tags.txt + title options from brief.json (fern/outlier look)
   make.py publish  <slug>           # split output/<slug>.mp4 into checksummed parts for the Downloads page
   make.py cleanup  <slug> [--all]   # delete images + build cache (keeps output/ unless --all)
   make.py styles                    # list style presets
@@ -157,6 +158,29 @@ def cmd_plan(p, force):
     return subprocess.run([sys.executable, '-c', code], env=env, cwd=ENGINE).returncode
 
 
+def cmd_package(p):
+    """YouTube packaging from brief.json: thumbnails (fern/outlier look), tags.txt, title options."""
+    b = json.load(open(os.path.join(p, 'brief.json'))); slug = b.get('slug') or os.path.basename(p)
+    o = os.path.join(p, 'output'); os.makedirs(o, exist_ok=True)
+    sys.path.insert(0, os.path.join(STUDIO, 'tools')); import thumbnail
+    for i, spec in enumerate(b.get('thumbnails', [])):
+        spec = dict(spec); src = spec.get('source', f'output/{slug}.mp4')
+        spec['source'] = src if os.path.isabs(src) else os.path.normpath(os.path.join(p, src))
+        out = os.path.join(o, f'thumbnail_{chr(65 + i)}.jpg'); thumbnail.make(spec, out)
+        print(f'{out}  ({os.path.getsize(out) // 1024} KB)')
+    tags = b.get('tags', [])
+    if tags:
+        line = ', '.join(tags)
+        while len(line) > 500: tags = tags[:-1]; line = ', '.join(tags)  # YouTube's tag box limit
+        txt = 'TAGS (paste into YouTube Studio > Tags):\n' + line + '\n'
+        if b.get('title_options'):
+            txt += '\nTITLE OPTIONS:\n' + '\n'.join('- ' + t for t in b['title_options']) + '\n'
+        if b.get('hashtags'):
+            txt += '\nHASHTAGS (first three show above the title):\n' + ' '.join(b['hashtags']) + '\n'
+        open(os.path.join(o, 'tags.txt'), 'w').write(txt); print(os.path.join(o, 'tags.txt'), f'({len(line)} chars of tags)')
+    return 0
+
+
 def cmd_cleanup(p, everything):
     img = os.path.join(p, 'assets', 'img')
     n = len(os.listdir(img)) if os.path.isdir(img) else 0
@@ -192,10 +216,12 @@ def main():
         return cmd_status(p)
     if c == 'cleanup':
         return cmd_cleanup(p, '--all' in extra)
+    if c == 'package':
+        return cmd_package(p)
     if c == 'publish':
         b = json.load(open(os.path.join(p, 'brief.json'))); slug = b.get('slug') or os.path.basename(p)
         o = os.path.join(p, 'output')
-        extra_files = [os.path.join(o, f) for f in ('youtube_description.txt', f'{slug}.srt', 'CREDITS.txt') if os.path.exists(os.path.join(o, f))]
+        extra_files = [os.path.join(o, f) for f in ('youtube_description.txt', 'tags.txt', f'{slug}.srt', 'CREDITS.txt') if os.path.exists(os.path.join(o, f))]
         site = os.path.join(p, 'download_page')  # this film's own Downloads page
         shutil.rmtree(site, ignore_errors=True); os.makedirs(site)
         shutil.copy(os.path.join(STUDIO, 'downloads_site', 'index.html'), site)

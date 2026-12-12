@@ -72,6 +72,17 @@ Outputs in `studio/projects/<slug>/output/`: `<slug>.mp4`, `.srt`, `youtube_desc
 + credits), `CREDITS.txt`, `script_as_cut.md`, `retention_report.txt`. Check loudness (~-15 LUFS) and
 duration, then commit and push the project (text files only; images, build/ and mp4 are gitignored).
 
+## 6b. Package for YouTube (thumbnail, tags, titles) — before cleanup
+
+In `brief.json` add `thumbnails` (2 specs, see `studio/tools/thumbnail.py`), `tags` (25-30, most specific first:
+subject, people, place, then the genre; never another channel's name), `title_options` (5, outlier-style:
+a person + a stake, a number, a quoted line, a "how one X" hook) and `hashtags` (3). Pick thumbnail frames from the
+render itself (contact sheet with ffmpeg fast seeks): one strong subject, 2-3 huge words with one on a red block,
+a red ring on the detail that matters, a small mono chip with a date or number. Crop away on-screen labels and
+photo credits. Facts in the words must be true to the film. Then `make.py package <slug>` writes
+`output/thumbnail_A.jpg`, `thumbnail_B.jpg` (1280x720, < 2 MB) and `output/tags.txt`. Look at both thumbnails
+before sending; send them to the user with SendUserFile. `publish` puts tags.txt on the Downloads page.
+
 ## 7. Deliver on the film's own Downloads page (never send the video in chat)
 ```
 python3 studio/make.py publish <slug>   # -> studio/projects/<slug>/download_page/ (index.html, manifests, parts)

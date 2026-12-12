@@ -204,6 +204,10 @@
    "label": "youtube_description.txt"
   },
   {
+   "name": "tags.txt",
+   "label": "tags.txt"
+  },
+  {
    "name": "harmony.srt.txt",
    "label": "harmony.srt"
   },
