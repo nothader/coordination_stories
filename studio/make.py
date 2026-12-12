@@ -162,6 +162,11 @@ def cmd_cleanup(p, everything):
     n = len(os.listdir(img)) if os.path.isdir(img) else 0
     shutil.rmtree(img, ignore_errors=True); os.makedirs(img, exist_ok=True)
     shutil.rmtree(os.path.join(p, 'build'), ignore_errors=True)
+    b = json.load(open(os.path.join(p, 'brief.json')))
+    dsv = os.path.join(STUDIO, 'downloads_site', 'videos', b.get('slug') or os.path.basename(p))
+    for f in (os.listdir(dsv) if os.path.isdir(dsv) else []):
+        if f.endswith('.bin'):
+            os.remove(os.path.join(dsv, f))  # parts already live on the Downloads page
     if everything:
         shutil.rmtree(os.path.join(p, 'output'), ignore_errors=True)
     print(f'deleted {n} images and the build cache' + (' and output/' if everything else ' (output/ kept)'))

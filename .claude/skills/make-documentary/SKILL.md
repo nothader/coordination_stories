@@ -70,9 +70,23 @@ python3 studio/make.py render <slug>        # long: run in the background
 ```
 Outputs in `studio/projects/<slug>/output/`: `<slug>.mp4`, `.srt`, `youtube_description.txt` (chapters
 + credits), `CREDITS.txt`, `script_as_cut.md`, `retention_report.txt`. Check loudness (~-15 LUFS) and
-duration, send the mp4 + description with SendUserFile, then commit and push the project (text files
-only; images, build/ and mp4 are gitignored).
+duration, then commit and push the project (text files only; images, build/ and mp4 are gitignored).
 
-## 7. Clean up (always, after the video is delivered)
-`python3 studio/make.py cleanup <slug>` deletes the downloaded images and build cache. Also delete any
-relay copies on the user's computer and scratch downloads.
+## 7. Deliver through the Downloads page (never send the video in chat)
+```
+python3 studio/make.py publish <slug>       # -> studio/downloads_site/videos/<slug>/partNNN.bin + manifests
+```
+Parts are byte-exact 31 MiB slices with SHA-256 per part and for the whole file; nothing is re-encoded.
+Publish `studio/downloads_site/` as ONE artifact (the user's Downloads page) with the artifacts
+`publish_files` tool, in patch mode, at most 64 MiB per call (2 parts per call):
+1. First time: `index.html` + `manifest.json` + the video's `manifest.json` and text extras; then
+   `declare_capabilities` with `{downloads: true}`. Later videos: republish to the same slug (find it with
+   `list_artifacts`, query "Documentary downloads"), never a new artifact.
+2. Then every `partNNN.bin`, two per call, `as` = `videos/<slug>/partNNN.bin`.
+3. Publish the updated top-level `manifest.json` LAST, so the page never lists a video with missing parts.
+Send the user the page link. The page fetches all parts, verifies every hash, joins them and saves
+`<slug>.mp4` through the downloads capability. Remove a superseded video's parts with `remove`.
+
+## 8. Clean up (always, after the video is delivered)
+`python3 studio/make.py cleanup <slug>` deletes the downloaded images and build cache; also delete the
+local `downloads_site/videos/<slug>/part*.bin`, relay copies on the user's computer and scratch downloads.

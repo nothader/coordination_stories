@@ -11,6 +11,7 @@ python3 studio/make.py images <slug> fetch --ids 0,2,8
 python3 studio/make.py check   <slug>     # voice + retention beat check
 python3 studio/make.py stills  <slug>     # visual QA
 python3 studio/make.py render  <slug>     # -> projects/<slug>/output/<slug>.mp4
+python3 studio/make.py publish <slug>     # split into checksummed parts for the Downloads page
 python3 studio/make.py cleanup <slug>     # delete images + build cache after delivery
 ```
 In a Claude Code session the `make-documentary` skill (`.claude/skills/make-documentary/SKILL.md`)
@@ -24,6 +25,7 @@ runs all of it, including research, beats and the script.
 | `styles/` | presets: `fern`, `truecrime`, `history`, `explainer` (palette, grain, photo grade, voice, pace, mix). Any key can be overridden per project in `brief.json` -> `style_overrides` |
 | `tools/commons.py` | Wikimedia Commons search / fetch (free licences only), relay upload + import |
 | `tools/relay_fetch.py` | stdlib-only downloader for a machine Wikimedia doesn't throttle |
+| `tools/split.py`, `downloads_site/` | delivery: the video is cut into byte-exact 31 MiB parts with SHA-256 checksums and served from a private artifact page; its one button fetches, verifies, joins and saves the original MP4 (no re-encode, no missing bytes) |
 | `shared/land.json` | Natural Earth land for maps (a project can ship its own detailed `assets/land.json`) |
 | `projects/<slug>/` | `brief.json`, `narration.md`, `beats.json`, optional `scenes.py`, `assets/`, `build/`, `output/` |
 
