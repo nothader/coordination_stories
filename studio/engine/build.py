@@ -435,8 +435,14 @@ if __name__ == '__main__':
         for sc in tl:
             f.write(f"file 'seg/{sc['k']:03d}.mp4'\n")
     final = os.path.join(OUT, 'preview.mp4' if a.preview else f'{project.SLUG}.mp4')
+    master = os.path.join(B, 'master.mp4')  # edit master: segments copied, near-lossless (large)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', os.path.join(B, 'concat.txt'),
                     '-i', os.path.join(B, 'mix.wav'), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest',
-                    '-movflags', '+faststart', final], check=True)
+                    '-movflags', '+faststart', master], check=True)
+    # delivery encode: YouTube-friendly 1080p (~8-12 Mbps; film grain would otherwise push it past 30 Mbps)
+    print('delivery encode...', flush=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', master, '-c:v', 'libx264', '-preset', 'medium', '-crf', '21',
+                    '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', final], check=True)
+    os.remove(master)
     write_srt(tl); write_credits(tl)
     print('done:', final)

@@ -15,12 +15,13 @@ Rules
                               one short line from the passage is called out as a red label
   * last paragraph         -> closing title card, short tail (LAND <= 6 s)
 """
-import re
+import os, re
+import project
 
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen'.split()
 SCENE_MAX_S = 24.0      # narration per scene before cutting to a new visual
 CROSSFADE_S = 11.0      # add another photo every ~11 s inside a long scene
-NUM = re.compile(r'(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(%|percent|per cent|million|billion|thousand)?(\s+[A-Za-z][\w-]*(?:\s+[A-Za-z][\w-]*){0,3})?')
+NUM = re.compile(r'(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?:\s*(%|percent|per cent|million|billion|thousand))?((?:\s+(?!and\b|but\b|or\b)[A-Za-z][\w-]*){1,3})?')
 QUOTE = re.compile(r'["“]([^"”]{6,160})["”]')
 
 
@@ -53,7 +54,7 @@ def _number(text):
             continue
         if v < 10 and not unit:
             continue
-        score = v * (1e6 if unit in ('million',) else 1e9 if unit == 'billion' else 1)
+        score = (bool(tail or unit), v * (1e6 if unit in ('million',) else 1e9 if unit == 'billion' else 1))  # labelled numbers first
         if best is None or score > best[0]:
             best = (score, raw, unit, tail)
     if not best:
@@ -69,7 +70,7 @@ def _number(text):
 
 def plan(tts, imgs, style, brief):
     S = []
-    have = sorted((int(k) for k in imgs), key=int)
+    have = sorted(int(k) for k, v in imgs.items() if os.path.exists(os.path.join(project.P, v['file'])))
     groups = {}
     for k in have:
         groups.setdefault(imgs[str(k)].get('group') or '', []).append(k)

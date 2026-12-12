@@ -152,6 +152,16 @@ def r_chapter(ctx, t):
 # =====================================================================================
 # TITLE (main title)
 # =====================================================================================
+def fit_size(text, size, maxw, weight='Regular', tracking=0, floor=48):
+    """Largest font size <= size at which text (with tracking) fits in maxw pixels."""
+    while size > floor:
+        f = font(size, weight)
+        if f.getlength(text) + tracking * max(0, len(text) - 1) <= maxw:
+            break
+        size -= 6
+    return size
+
+
 def r_title(ctx, t):
     s = ctx.spec
     im = load_image(s['img']) if s.get('img') else None
@@ -163,7 +173,9 @@ def r_title(ctx, t):
     L = new_layer()
     fade = 1 - ease(prog(t, ctx.dur - 1.0, 1.0))
     p = ease_out(prog(t, 0.5, 1.6))
-    draw_text(L, (W / 2, H / 2 - 20), s['title'], size=190, weight='Black', alpha=p * fade, anchor='mm', tracking=int(30 * (1 - p) + 18))
+    trk = int(30 * (1 - p) + 18)
+    draw_text(L, (W / 2, H / 2 - 20), s['title'], size=fit_size(s['title'], 190, W - 240, 'Black', 18), weight='Black',
+              alpha=p * fade, anchor='mm', tracking=trk)
     draw_text(L, (W / 2, H / 2 + 110), s.get('sub', ''), size=34, weight='Medium', color=DIM,
               alpha=ease(prog(t, 1.6, 1.0)) * fade, anchor='mm', tracking=6)
     base.alpha_composite(L)
@@ -179,7 +191,7 @@ def r_stat(ctx, t):
     if s.get('img'):
         im = load_image(s['img'])
         fr, _ = ken_burns(im, t / ctx.dur, 1.1, 1.18)
-        base = grade(fr, sat=0.3, dark=0.32).convert('RGBA')
+        base = grade(fr, sat=0.3, dark=0.32).filter(ImageFilter.GaussianBlur(5)).convert('RGBA')  # keep the number readable
     else:
         base = dark_bg('grid')
     L = new_layer()

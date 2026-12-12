@@ -1,0 +1,41 @@
+{
+ "beats": {
+  "ending": "What sank Concordia wasn't the steel. It was the harmony: a coordination failure.",
+  "before": "A ship literally named Harmony: 4,229 strangers from 60 countries, one hull, one routine winter cruise.",
+  "break": "01:46. The coast guard calls the captain, and the captain is not on his ship.",
+  "climb": "A showy salute, then a reef, then a lie, then a drift past 20 degrees, then a late order, then a captain who leaves.",
+  "turn": "It wasn't one bad captain: every safeguard's holes lined up (the Swiss cheese model).",
+  "land": "Concordia means harmony, and harmony is exactly what failed. Cut to black."
+ },
+ "paras": {
+  "break": [
+   3
+  ],
+  "before": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "turn": [
+   142,
+   143,
+   144,
+   145,
+   146,
+   147,
+   148
+  ],
+  "land": [
+   164,
+   165,
+   166
+  ]
+ }
+}

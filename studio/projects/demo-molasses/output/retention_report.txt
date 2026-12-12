@@ -1,0 +1,4 @@
+[OK] BREAK lands at 0.5s
+       CLIMB: A Tank That Leaked(2) > The Wave(6) > Epilogue(9)
+[OK] TURN at 1.0 min (80% of runtime)
+[OK] LAND: 3.0s after the final line

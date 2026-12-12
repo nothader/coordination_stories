@@ -59,7 +59,7 @@ the engine falls back to images from the same group.
 - `make.py plan <slug>` writes the automatic plan to `scenes.py`; hand-tune it: add `map` scenes
   (places, routes, markers), diagrams (`timeline`, `bars`, `people`, `cheese`, `stat`, `quote`,
   `clock`), annotations on key photos (`ann=[dict(type='circle'|'arrow'|'box'|'label', ...)]`).
-  See `documentary/pipeline/scenes.py` (Costa Concordia) for every scene type in use.
+  See `studio/projects/costa-concordia/scenes.py` for every scene type in use.
   Time cues: seconds, `'pN'` (paragraph N starts), `'@word'`, `'f0.5'`, `'end-2'`, with `+/-` offsets.
 - `make.py stills <slug>` and LOOK at `build/stills/*.jpg`: overlapping text, cropped labels, wrong
   map positions. Fix and re-check. `make.py preview <slug> 8` for the first scenes with sound.
