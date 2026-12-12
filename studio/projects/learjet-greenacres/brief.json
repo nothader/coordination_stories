@@ -1,0 +1,25 @@
+{
+ "title": "Overspeed: The Last Two Minutes of a Learjet Over Florida",
+ "subtitle": "Greenacres, Florida \u00b7 1 November 2026",
+ "slug": "learjet-greenacres",
+ "minutes": 27.0,
+ "style": "fern",
+ "description": "On 1 November 2026 a Learjet 60 charter fell 26,000 feet in about a minute and crashed in Greenacres, Florida, killing all nine aboard. What the NTSB has found so far, and why the order of events is everything.",
+ "sources": [
+  "NTSB investigation ERA27MA026 page and updates (2, 3, 5, 8, 9 November 2026)",
+  "NTSB Board Member Tom Chapman, media briefings, 2-3 November 2026 (as reported by CBS12/WJLA, AP, Bloomberg, AIN)",
+  "FAA statement on descent (via ABC News)",
+  "Palm Beach County Sheriff's Office identification release, 4 November 2026",
+  "Flying Magazine, AIN, AeroCorner, Military Aerospace, Insurance Journal/Bloomberg coverage, November 2026",
+  "Learjet 23 / Learjet 60 history: Wikipedia, Museum of Flight, Flight International",
+  "NASA / Heymsfield et al. on ice crystal icing; BEA final report on AF447 (2012)",
+  "NTSB Most Wanted List 2019-2020 (Part 135)"
+ ],
+ "credits": [
+  "Narration: neural text-to-speech",
+  "Maps: Natural Earth (public domain)",
+  "Illustrations and animation: generated for this film",
+  "Photos: Wikimedia Commons contributors (see list)"
+ ],
+ "style_overrides": {}
+}
