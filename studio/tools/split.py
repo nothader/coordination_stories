@@ -5,7 +5,7 @@
 
 Writes <site_dir>/videos/<slug>/partNNN.zip (one stored, uncompressed 31 MiB slice each; artifact assets
 are capped at 32 MiB a file and accept archives),
-a <slug>.json manifest, and updates <site_dir>/manifest.json (the list the page shows).
+a per-film manifest, and <site_dir>/manifest.json naming this film (each film gets its own page).
 The page fetches the parts, checks every part hash and the whole-file hash, and saves one .mp4:
 no re-encoding anywhere, so the download is bit-for-bit the render.
 """
@@ -40,10 +40,8 @@ def main():
     size = os.path.getsize(a.video)
     m = dict(slug=a.slug, title=a.title, filename=f'{a.slug}.mp4', size=size, sha256=whole.hexdigest(), parts=parts, extras=extras)
     json.dump(m, open(os.path.join(out, 'manifest.json'), 'w'), indent=1)
-    idx = os.path.join(a.site, 'manifest.json')
-    allm = json.load(open(idx)) if os.path.exists(idx) else []
-    allm = [x for x in allm if x['slug'] != a.slug] + [dict(slug=a.slug, title=a.title, size=size, parts=len(parts))]
-    json.dump(allm, open(idx, 'w'), indent=1)
+    # one Downloads page per film: the page's top-level manifest lists just this film
+    json.dump([dict(slug=a.slug, title=a.title, size=size, parts=len(parts))], open(os.path.join(a.site, 'manifest.json'), 'w'), indent=1)
     print(f'{a.slug}: {size / 2**20:.1f} MiB -> {len(parts)} parts, sha256 {m["sha256"][:16]}...')
 
 

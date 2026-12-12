@@ -5,3 +5,4 @@ projects/*/output/*.wav
 projects/*/render.log
 __pycache__/
 downloads_site/videos/*/part*
+projects/*/download_page/videos/*/part*

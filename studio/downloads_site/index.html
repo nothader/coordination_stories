@@ -38,7 +38,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </head>
 <body>
 <header><div class="wrap">
-<h1>Downloads</h1>
+<h1 id="h">Download</h1>
 <p>Each film is stored in parts. Download rebuilds the original file: every part and the whole video are checked against SHA-256 checksums taken at render time, so what you save is bit-for-bit the render.</p>
 </div></header>
 <main><div class="wrap">
@@ -60,6 +60,7 @@ async function load() {
   try { idx = await (await fetch('manifest.json', {cache: 'no-store'})).json(); }
   catch (e) { list.innerHTML = '<p class="status bad">No films published yet.</p>'; return; }
   if (!idx.length) { list.innerHTML = '<p class="meta">No films published yet.</p>'; return; }
+  if (idx.length === 1) document.getElementById('h').textContent = idx[0].title;
   list.innerHTML = idx.map(v => `
     <section class="card" id="v-${esc(v.slug)}">
       <h2>${esc(v.title)}</h2>

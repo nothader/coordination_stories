@@ -72,27 +72,25 @@ Outputs in `studio/projects/<slug>/output/`: `<slug>.mp4`, `.srt`, `youtube_desc
 + credits), `CREDITS.txt`, `script_as_cut.md`, `retention_report.txt`. Check loudness (~-15 LUFS) and
 duration, then commit and push the project (text files only; images, build/ and mp4 are gitignored).
 
-## 7. Deliver through the Downloads page (never send the video in chat)
+## 7. Deliver on the film's own Downloads page (never send the video in chat)
 ```
-python3 studio/make.py publish <slug>       # -> studio/downloads_site/videos/<slug>/partNNN.zip + manifests
+python3 studio/make.py publish <slug>   # -> studio/projects/<slug>/download_page/ (index.html, manifests, parts)
 ```
-`render` already sized the file for this: H.264 when it fits, else HEVC capped to `delivery_max_mib`
-(default 990; one Downloads page holds 1 GiB of assets in total). Parts are byte-exact 31 MiB slices,
-each in a stored (uncompressed) zip, with SHA-256 per part and for the whole file; nothing is re-encoded.
-The Downloads page is ONE private artifact, "Documentary downloads" (find its slug with `list_artifacts`,
-query "Documentary downloads"; create it once from `studio/downloads_site/index.html` with
-`publish_files`, then `declare_capabilities` `{downloads: {}, assets: {}}`).
-1. Check room: `list_assets` usage. If the new film does not fit, ask the user which old film to remove,
-   then `delete_asset` its parts and drop it from `manifest.json`.
-2. Publish the film's text files (`videos/<slug>/*.txt`) with `publish_files`.
-3. `upload_asset` the parts, two per call (64 MiB a call), names `<slug>-partNNN.zip`.
-4. `python3 studio/tools/attach_urls.py studio/downloads_site/videos/<slug>/manifest.json
-   partNNN.zip=/_blob/<id>@<sha256> ...` with the id and sha256 each upload returned (it refuses a
-   mismatch).
-5. Publish `videos/<slug>/manifest.json`, then the top-level `manifest.json` LAST, so the page never lists
-   a film with missing parts. Send the user the page link.
+Every film gets its OWN private page, titled "Download: <title>" (a page holds 1 GiB of assets).
+`render` already sized the file for it: H.264 when it fits, else HEVC capped to `delivery_max_mib`
+(default 990). Parts are byte-exact 31 MiB slices, each in a stored (uncompressed) zip, with SHA-256
+per part and for the whole file; nothing is re-encoded.
+1. New page: `publish_files` with `index.html` and the film's `videos/<slug>/*.txt`, title
+   "Download: <title>", icon `download`; then `declare_capabilities` `{downloads: {}, assets: {}}`.
+   Save the page's url and slug in `brief.json` as `download_page`. A re-render of the same film reuses
+   that page: `delete_asset` the old parts first.
+2. `upload_asset` the parts, two per call (64 MiB a call), names `<slug>-partNNN.zip`.
+3. `python3 studio/tools/attach_urls.py studio/projects/<slug>/download_page/videos/<slug>/manifest.json
+   partNNN.zip=/_blob/<id>@<sha256> ...` with the id and sha256 each upload returned (it refuses a mismatch).
+4. Publish `videos/<slug>/manifest.json`, then the top-level `manifest.json` LAST, so the page never shows
+   the film before every part is there. Send the user the page link.
 The page fetches every part, verifies each hash and the whole file, joins them and saves `<slug>.mp4`.
 
 ## 8. Clean up (always, after the video is delivered)
 `python3 studio/make.py cleanup <slug>` deletes the downloaded images and build cache; also delete the
-local `downloads_site/videos/<slug>/part*.zip`, relay copies on the user's computer and scratch downloads.
+local `projects/<slug>/download_page/videos/<slug>/part*.zip`, relay copies on the user's computer and scratch downloads.

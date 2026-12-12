@@ -163,7 +163,7 @@ def cmd_cleanup(p, everything):
     shutil.rmtree(img, ignore_errors=True); os.makedirs(img, exist_ok=True)
     shutil.rmtree(os.path.join(p, 'build'), ignore_errors=True)
     b = json.load(open(os.path.join(p, 'brief.json')))
-    dsv = os.path.join(STUDIO, 'downloads_site', 'videos', b.get('slug') or os.path.basename(p))
+    dsv = os.path.join(p, 'download_page', 'videos', b.get('slug') or os.path.basename(p))
     for f in (os.listdir(dsv) if os.path.isdir(dsv) else []):
         if f.startswith('part') and f.endswith('.zip'):
             os.remove(os.path.join(dsv, f))  # parts already live on the Downloads page
@@ -196,8 +196,13 @@ def main():
         b = json.load(open(os.path.join(p, 'brief.json'))); slug = b.get('slug') or os.path.basename(p)
         o = os.path.join(p, 'output')
         extra_files = [os.path.join(o, f) for f in ('youtube_description.txt', f'{slug}.srt', 'CREDITS.txt') if os.path.exists(os.path.join(o, f))]
-        return subprocess.run([sys.executable, os.path.join(STUDIO, 'tools', 'split.py'), os.path.join(o, f'{slug}.mp4'),
-                               os.path.join(STUDIO, 'downloads_site'), '--slug', slug, '--title', b['title'], '--extra', *extra_files]).returncode
+        site = os.path.join(p, 'download_page')  # this film's own Downloads page
+        shutil.rmtree(site, ignore_errors=True); os.makedirs(site)
+        shutil.copy(os.path.join(STUDIO, 'downloads_site', 'index.html'), site)
+        r = subprocess.run([sys.executable, os.path.join(STUDIO, 'tools', 'split.py'), os.path.join(o, f'{slug}.mp4'),
+                            site, '--slug', slug, '--title', b['title'], '--extra', *extra_files]).returncode
+        print(f'page files in {site}' + (f" (existing page: {b['download_page']})" if b.get('download_page') else ' (new page: publish, then save its slug as brief.json download_page)'))
+        return r
     if engine(p, 'tts.py'):
         sys.exit('TTS failed')
     if c == 'plan':
