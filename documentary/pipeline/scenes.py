@@ -64,7 +64,7 @@ scene([11], 'photo', img=82, kb=dict(z0=1.0, z1=1.14, c0=(0.45, 0.5), c1=(0.55, 
 scene([12], 'scale', at0='@built', at1='@Titanic-1', at2='@Titanic', mood='calm')
 scene([13], 'stat', items=[dict(value=450, fmt='€{:,.0f}M', label='Cost to build', at=0.4, color='white'),
                            dict(value=3780, label='Passenger capacity', at='@three', color='white'),
-                           dict(value=1100, fmt='{:,.0f}', label='Crew capacity', at='@crew', color='white')],
+                           dict(value='1,000+', label='Crew', at='@crew', color='white')],
       img=66, mood='calm')
 scene([14], 'quote', img=117, mood='calm',
       lines=[dict(text='CONCORDIA', at=0.5, size=110, weight='Black', color='white', type=1.2),
@@ -274,7 +274,7 @@ scene([112, 113], 'photo', img=25, kb=dict(z0=1.0, z1=1.15), chip='GOLD MEDAL FO
       ann=[dict(type='label', xy=(0.05, 0.8), text='Lloyd\'s of London · Seafarers of the Year: the crew', at='@Lloyd', color='amber', size=28)])
 scene([159, 160], 'stat', items=[dict(value='Muster before departure', label='Safety drill', at='@drill', size=56),
                                  dict(value='Route agreed', label='Bridge officers', at='@route', size=56),
-                                 dict(value='Bridge access limited', label='During navigation', at='@Access', size=56)], mood='hope')
+                                 dict(value='Bridge access limited', label='During navigation', at='@Access', size=56)], mood='hope', layout='rows')
 
 # ======================================================================================
 chapter('Epilogue', 'Harmony', mood='sad', stakes=10)

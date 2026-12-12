@@ -351,6 +351,24 @@ def write_credits(tl):
         if os.path.join(ROOT, v['file']) in used:
             lines.append(f'- "{v["title"]}" by {v["artist"] or "unknown"}, {v["lic"]}, {v["page"]}')
     open(os.path.join(ROOT, 'output', 'CREDITS.txt'), 'w').write('\n'.join(lines) + '\n')
+    # YouTube description: hook + chapter timestamps (from the actual cut) + credits
+    def mmss(x):
+        return f'{int(x // 60)}:{int(x % 60):02d}'
+    chaps = ['0:00 Cold open']
+    for sc in tl:
+        if sc['vis'] == 'chapter':
+            chaps.append(f"{mmss(sc['start'])} {sc['title'].strip(chr(34))}")
+    desc = [beats.BEATS['break'], '', 'A ship named for harmony, undone in a single night by a coordination failure.', '',
+            'CHAPTERS'] + chaps + ['', *lines]
+    open(os.path.join(ROOT, 'output', 'youtube_description.txt'), 'w').write('\n'.join(desc) + '\n')
+    # script as cut (order follows the edit, not narration.md)
+    sc_lines = []
+    for sc in tl:
+        if sc['vis'] == 'chapter':
+            sc_lines.append(f"\n## {sc['title']}  [{mmss(sc['start'])}]\n")
+        for i, st, e in sc['paras']:
+            sc_lines.append(TTS[i]['text'] + '\n')
+    open(os.path.join(ROOT, 'output', 'script_as_cut.md'), 'w').write('# HARMONY (as cut)\n' + '\n'.join(sc_lines))
 
 
 # ---------------------------------------------------------------------------------------------

@@ -189,6 +189,13 @@ def r_stat(ctx, t):
         t0 = ctx.T(it.get('at', 0.3 + i * 0.6))
         p = ease_out(prog(t, t0, it.get('count', 1.6)))
         x = W / 2 if n == 1 else W * (i + 1) / (n + 1)
+        if s.get('layout') == 'rows':  # stacked checklist rows for long text values
+            t0 = ctx.T(it.get('at', 0.3 + i * 0.6)); a = ease(prog(t, t0, 0.5)) * fade
+            y = H / 2 - (n - 1) * 85 + i * 170
+            label_box(L, (300, y - 50), '✓', size=48, accent=GREEN, alpha=a, weight='Bold')
+            draw_text(L, (400, y - 30), it['value'], size=60, weight='Bold', alpha=a, anchor='lm')
+            draw_text(L, (400, y + 30), it['label'].upper(), size=24, color=DIM, alpha=a, anchor='lm', tracking=4)
+            continue
         val = it['value']
         if isinstance(val, (int, float)):
             v = val * p
