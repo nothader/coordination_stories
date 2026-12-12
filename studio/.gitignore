@@ -1,0 +1,5 @@
+projects/*/assets/img/
+projects/*/build/
+projects/*/output/*.mp4
+projects/*/output/*.wav
+__pycache__/

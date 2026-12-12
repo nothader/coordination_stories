@@ -1,0 +1,14 @@
+{
+  "about": "Base values every style inherits. Override any key in a style file or in brief.json 'style_overrides'.",
+  "palette": {"BG": [9, 12, 16], "PANEL": [16, 21, 28], "INK": [236, 238, 240], "DIM": [130, 140, 150],
+              "FAINT": [60, 70, 80], "RED": [255, 64, 54], "AMBER": [255, 178, 36], "CYAN": [80, 200, 255],
+              "GREEN": [90, 220, 140], "SEA": [11, 22, 32], "LAND": [34, 44, 52], "LAND_EDGE": [88, 104, 116]},
+  "grain": 5.0,
+  "photo": {"sat": 0.8, "dark": 0.9},
+  "voice": "en-US-AndrewNeural",
+  "rate": "-6%",
+  "film_wpm": 150,
+  "audio": {"music_gain": 0.55, "sfx_gain": 1.0, "amb_gain": 0.22, "duck_depth": 0.32},
+  "default_moods": ["calm", "calm", "tension", "tension", "dread", "dread", "tension", "sad", "hope"],
+  "limits": {"break_max_s": 30, "outro_max_s": 6, "turn_min_frac": 0.70, "plateau_max_s": 150}
+}

@@ -1,0 +1,10 @@
+{
+  "about": "Archival history: warm sepia grade, amber accents, measured British narrator, calm-to-sad score.",
+  "palette": {"RED": [230, 90, 50], "AMBER": [240, 190, 110], "CYAN": [150, 200, 210], "BG": [14, 12, 10], "PANEL": [24, 20, 17]},
+  "grain": 6.0,
+  "photo": {"sat": 0.55, "dark": 0.9},
+  "voice": "en-GB-RyanNeural",
+  "rate": "-4%",
+  "film_wpm": 148,
+  "default_moods": ["calm", "calm", "tension", "sad", "tension", "dread", "sad", "hope", "calm"]
+}

@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Studio: one command per step, from a three-field brief to a finished documentary.
+
+  make.py new "The Night the Costa Concordia Went Down" --minutes 25 --style fern
+  make.py status   <slug>           # script length vs target, images, beat check
+  make.py images   <slug> ...       # = tools/commons.py (search / list / fetch / import-zip)
+  make.py plan     <slug> [--force] # write the automatic scene plan to scenes.py for hand-tuning
+  make.py check    <slug>           # voice the script, then run the retention beat check only
+  make.py stills   <slug>           # 3 stills per scene in build/stills (fast visual QA)
+  make.py preview  <slug> [N]       # first N scenes with audio -> output/preview.mp4
+  make.py render   <slug> [--force-beats]
+  make.py cleanup  <slug> [--all]   # delete images + build cache (keeps output/ unless --all)
+  make.py styles                    # list style presets
+
+Slug = folder under studio/projects/. Each render step voices new/changed paragraphs first.
+"""
+import json, os, re, shutil, subprocess, sys
+
+STUDIO = os.path.dirname(os.path.abspath(__file__))
+ENGINE = os.path.join(STUDIO, 'engine')
+PROJECTS = os.path.join(STUDIO, 'projects')
+
+
+def slugify(s):
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')[:48]
+
+
+def proj(slug):
+    p = slug if os.path.isdir(slug) else os.path.join(PROJECTS, slug)
+    if not os.path.isfile(os.path.join(p, 'brief.json')):
+        sys.exit(f'no project "{slug}" (expected {p}/brief.json); create it with: make.py new "<title>"')
+    return os.path.abspath(p)
+
+
+def style_of(p):
+    b = json.load(open(os.path.join(p, 'brief.json')))
+    st = json.load(open(os.path.join(STUDIO, 'styles', 'default.json')))
+    f = os.path.join(STUDIO, 'styles', b.get('style', 'fern') + '.json')
+    if os.path.exists(f):
+        st.update(json.load(open(f)))
+    return b, st
+
+
+def engine(p, script, *args):
+    env = dict(os.environ, DOC_PROJECT=p, PYTHONPATH=ENGINE)
+    return subprocess.run([sys.executable, os.path.join(ENGINE, script), *args], env=env, cwd=ENGINE).returncode
+
+
+NARRATION_TEMPLATE = """# {title}
+
+*{style} documentary, target {minutes} min (about {words} words of narration).*
+
+<!--
+How this file is read (one paragraph = one narration clip, blank line between paragraphs):
+  ## HEADING              starts a chapter (the cold open first, an epilogue last)
+  <!- - mood=tension stakes=6 - ->   right under a heading: music mood (calm|hope|sad|tension|dread)
+                           and stakes 1-10 (must rise chapter by chapter until the turn)
+  <!- - beat=break - ->     right above the paragraph that carries a beat (break|before|turn|land)
+Write short, spoken sentences. Quotes in "double quotes" become quote cards, big numbers become stat cards.
+-->
+
+## COLD OPEN
+<!-- mood=dread -->
+
+<!-- beat=break -->
+(Open on the moment everything breaks, in the first two or three lines.)
+
+## CHAPTER ONE: (WHO THEY WERE)
+<!-- mood=calm stakes=1 -->
+
+<!-- beat=before -->
+(Show the normal: who, where, why it mattered.)
+
+## CHAPTER TWO: (FIRST CRACK)
+<!-- mood=tension stakes=3 -->
+
+(Each chapter costs more than the one before.)
+
+## CHAPTER THREE: (THE TURN)
+<!-- mood=tension stakes=8 -->
+
+<!-- beat=turn -->
+(The idea or payoff that reframes everything, around 70-85% of the runtime.)
+
+## EPILOGUE
+<!-- mood=sad stakes=9 -->
+
+<!-- beat=land -->
+(End on the peak. One last line, then cut to black.)
+"""
+
+
+def cmd_new(argv):
+    import argparse
+    ap = argparse.ArgumentParser(prog='make.py new')
+    ap.add_argument('title'); ap.add_argument('--minutes', type=float, default=20); ap.add_argument('--style', default='fern')
+    ap.add_argument('--subtitle', default=''); ap.add_argument('--slug')
+    a = ap.parse_args(argv)
+    slug = a.slug or slugify(a.title)
+    p = os.path.join(PROJECTS, slug)
+    if os.path.exists(p):
+        sys.exit(f'{p} already exists')
+    if not os.path.exists(os.path.join(STUDIO, 'styles', a.style + '.json')):
+        print(f'note: no style preset "{a.style}"; using defaults. Presets: {", ".join(list_styles())}')
+    os.makedirs(os.path.join(p, 'assets', 'img'))
+    _, st = style_of_dict(a.style)
+    words = int(a.minutes * st.get('film_wpm', 150) * 0.9)
+    brief = dict(title=a.title, subtitle=a.subtitle, slug=slug, minutes=a.minutes, style=a.style, description='',
+                 sources=[], credits=[], style_overrides={})
+    json.dump(brief, open(os.path.join(p, 'brief.json'), 'w'), indent=1)
+    open(os.path.join(p, 'narration.md'), 'w').write(NARRATION_TEMPLATE.format(title=a.title, style=a.style, minutes=a.minutes, words=words))
+    json.dump(dict(beats=dict(ending='', before='', **{'break': ''}, climb='', turn='', land=''), paras={}),
+              open(os.path.join(p, 'beats.json'), 'w'), indent=1)
+    print(f'created {p}\n  target: {a.minutes:g} min ~ {words} words | style: {a.style} | voice: {st.get("voice")}')
+
+
+def style_of_dict(name):
+    st = json.load(open(os.path.join(STUDIO, 'styles', 'default.json')))
+    f = os.path.join(STUDIO, 'styles', name + '.json')
+    if os.path.exists(f):
+        st.update(json.load(open(f)))
+    return name, st
+
+
+def list_styles():
+    return sorted(f[:-5] for f in os.listdir(os.path.join(STUDIO, 'styles')) if f.endswith('.json') and f != 'default.json')
+
+
+def cmd_status(p):
+    b, st = style_of(p)
+    md = open(os.path.join(p, 'narration.md')).read()
+    body = re.sub(r'<!--.*?-->', '', md, flags=re.S)
+    body = '\n'.join(l for l in body.splitlines() if not l.startswith('#') and not (l.startswith('*') and l.endswith('*')))
+    words = len(re.findall(r"[\w'’-]+", body))
+    est = words / st.get('film_wpm', 150)
+    imgs = len([f for f in os.listdir(os.path.join(p, 'assets', 'img')) if f.endswith('.jpg')]) if os.path.isdir(os.path.join(p, 'assets', 'img')) else 0
+    print(f'{b["title"]}  [{b.get("style")}]')
+    print(f'  script: {words} words -> ~{est:.1f} min (target {b.get("minutes")} min)')
+    print(f'  images: {imgs} downloaded | scenes: {"scenes.py (hand-made)" if os.path.exists(os.path.join(p, "scenes.py")) else "autoplan"}')
+    beats = json.load(open(os.path.join(p, 'beats.json'))).get('beats', {})
+    missing = [k for k, v in beats.items() if not v.strip()]
+    print('  beats: ' + ('all 6 written' if not missing else 'MISSING ' + ', '.join(missing)))
+
+
+def cmd_plan(p, force):
+    out = os.path.join(p, 'scenes.py')
+    if os.path.exists(out) and not force:
+        sys.exit(f'{out} exists (pass --force to overwrite)')
+    code = ("import json, os, project, autoplan\n"
+            "tts = json.load(open(os.path.join(project.B, 'tts', 'index.json')))\n"
+            "ip = os.path.join(project.P, 'assets', 'images.json')\n"
+            "imgs = json.load(open(ip)) if os.path.exists(ip) else {}\n"
+            f"open({out!r}, 'w').write(autoplan.to_python(autoplan.plan(tts, imgs, project.STYLE, project.BRIEF)))\n"
+            "print('wrote', " + repr(out) + ")\n")
+    env = dict(os.environ, DOC_PROJECT=p, PYTHONPATH=ENGINE)
+    return subprocess.run([sys.executable, '-c', code], env=env, cwd=ENGINE).returncode
+
+
+def cmd_cleanup(p, everything):
+    img = os.path.join(p, 'assets', 'img')
+    n = len(os.listdir(img)) if os.path.isdir(img) else 0
+    shutil.rmtree(img, ignore_errors=True); os.makedirs(img, exist_ok=True)
+    shutil.rmtree(os.path.join(p, 'build'), ignore_errors=True)
+    if everything:
+        shutil.rmtree(os.path.join(p, 'output'), ignore_errors=True)
+    print(f'deleted {n} images and the build cache' + (' and output/' if everything else ' (output/ kept)'))
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ('-h', '--help'):
+        print(__doc__); return 0
+    c, rest = sys.argv[1], sys.argv[2:]
+    if c == 'new':
+        return cmd_new(rest)
+    if c == 'styles':
+        for s in list_styles():
+            print(f'{s:12} {json.load(open(os.path.join(STUDIO, "styles", s + ".json"))).get("about", "")}')
+        return 0
+    if not rest:
+        sys.exit(f'usage: make.py {c} <slug>')
+    p = proj(rest[0]); extra = rest[1:]
+    if c == 'images':
+        sub = extra[0] if extra else 'list'
+        return subprocess.run([sys.executable, os.path.join(STUDIO, 'tools', 'commons.py'), sub, p, *extra[1:]]).returncode
+    if c == 'status':
+        return cmd_status(p)
+    if c == 'cleanup':
+        return cmd_cleanup(p, '--all' in extra)
+    if engine(p, 'tts.py'):
+        sys.exit('TTS failed')
+    if c == 'plan':
+        return cmd_plan(p, '--force' in extra)
+    flags = {'check': ['--check'], 'stills': ['--stills'], 'render': []}.get(c)
+    if c == 'preview':
+        flags = ['--preview', extra[0] if extra and extra[0].isdigit() else '8']
+    if flags is None:
+        sys.exit(f'unknown command {c}\n' + __doc__)
+    if '--force-beats' in extra:
+        flags.append('--force-beats')
+    if '--only' in extra:
+        flags += ['--only', extra[extra.index('--only') + 1]]
+    return engine(p, 'build.py', *flags)
+
+
+if __name__ == '__main__':
+    sys.exit(main() or 0)

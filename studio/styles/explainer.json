@@ -1,0 +1,11 @@
+{
+  "about": "Bright, curious explainer: cool blue accents, light grain, quicker read, calmer music.",
+  "palette": {"BG": [12, 16, 24], "PANEL": [20, 27, 38], "RED": [255, 120, 70], "AMBER": [255, 205, 80], "CYAN": [90, 210, 255]},
+  "grain": 2.5,
+  "photo": {"sat": 0.95, "dark": 0.97},
+  "voice": "en-US-BrianNeural",
+  "rate": "+0%",
+  "film_wpm": 158,
+  "audio": {"music_gain": 0.45, "sfx_gain": 0.7},
+  "default_moods": ["calm", "calm", "hope", "tension", "calm", "hope", "tension", "calm", "hope"]
+}

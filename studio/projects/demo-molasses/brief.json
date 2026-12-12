@@ -1,0 +1,13 @@
+{
+ "title": "The Boston Molasses Flood",
+ "subtitle": "Boston, 15 January 1919",
+ "slug": "demo-molasses",
+ "minutes": 1.2,
+ "style": "history",
+ "description": "Demo: the 1919 Boston molasses disaster in a minute.",
+ "sources": [
+  "Wikipedia, \"Great Molasses Flood\""
+ ],
+ "credits": [],
+ "style_overrides": {}
+}
