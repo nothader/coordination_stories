@@ -86,14 +86,14 @@ def r_compartments(ctx, t):
         lvl = 0
         if i in design and t_design <= t < t_hit:
             pp = ease(prog(t, t_design, 1.0)) * (1 - ease(prog(t, t_hit - 0.6, 0.6)))
-            d.rectangle([cx0 + 3, ybot - (ybot - wl) * pp, cx0 + cw - 3, ybot - 3], fill=rgba(CYAN, 0.35 * a))
+            d.rectangle([cx0 + 3, min(ybot - 3, ybot - (ybot - wl) * pp), cx0 + cw - 3, ybot - 3], fill=rgba(CYAN, 0.35 * a))
             if i == design[0]:
                 label_box(L, (cx0 - 10, ybot + 30), 'DESIGN LIMIT: ANY 2 ADJACENT', size=24, accent=CYAN, alpha=a * pp, mono=True)
         if i in flood and t >= t_flood:
             k = flood.index(i)
             pp = ease(prog(t, t_flood + k * 0.35, 2.5))
             top = ybot - (ybot - (ytop + 20)) * pp
-            d.rectangle([cx0 + 3, top, cx0 + cw - 3, ybot - 3], fill=rgba(RED, 0.45 * a))
+            d.rectangle([cx0 + 3, min(top, ybot - 3), cx0 + cw - 3, ybot - 3], fill=rgba(RED, 0.45 * a))
     # rock & gash
     if t >= t_hit:
         p = ease_out(prog(t, t_hit, 0.8))
