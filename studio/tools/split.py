@@ -3,12 +3,13 @@
 
   split.py <video.mp4> <site_dir> --slug costa-concordia --title "HARMONY" [--extra desc.txt subs.srt]
 
-Writes <site_dir>/videos/<slug>/partNN.bin (31 MiB each, the artifact per-file ceiling is 32 MiB),
+Writes <site_dir>/videos/<slug>/partNNN.zip (one stored, uncompressed 31 MiB slice each; artifact assets
+are capped at 32 MiB a file and accept archives),
 a <slug>.json manifest, and updates <site_dir>/manifest.json (the list the page shows).
 The page fetches the parts, checks every part hash and the whole-file hash, and saves one .mp4:
 no re-encoding anywhere, so the download is bit-for-bit the render.
 """
-import argparse, hashlib, json, os, shutil
+import argparse, hashlib, json, os, shutil, zipfile
 
 PART = 31 * 1024 * 1024
 
@@ -27,8 +28,9 @@ def main():
             chunk = f.read(PART)
             if not chunk:
                 break
-            n += 1; name = f'part{n:03d}.bin'
-            open(os.path.join(out, name), 'wb').write(chunk)
+            n += 1; name = f'part{n:03d}.zip'
+            with zipfile.ZipFile(os.path.join(out, name), 'w', zipfile.ZIP_STORED) as z:
+                z.writestr(f'part{n:03d}.bin', chunk)
             whole.update(chunk)
             parts.append(dict(name=name, size=len(chunk), sha256=hashlib.sha256(chunk).hexdigest()))
     extras = []

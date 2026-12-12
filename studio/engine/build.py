@@ -398,6 +398,26 @@ def write_credits(tl):
     open(os.path.join(OUT, 'script_as_cut.md'), 'w').write(f"# {BRIEF.get('title', project.SLUG)} (as cut)\n" + '\n'.join(sc_lines))
 
 
+def deliver(master, final, total):
+    """Delivery encode sized for the Downloads page (1 GiB per page by default; brief 'delivery_max_mib').
+    H.264 up to 12 Mbps when that fits (YouTube's 1080p range); otherwise HEVC, about twice as efficient,
+    with its peak rate capped so the whole file stays inside the budget."""
+    budget = BRIEF.get('delivery_max_mib', 990) * 1048576 * 8
+    vbits = budget / max(total, 1) - 300_000          # leave room for 256 kb/s audio + container
+    vk = int(min(12_000_000, vbits) / 1000)
+    common = ['-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', final]
+    if vk >= 11_000:
+        print(f'delivery encode: H.264, up to {vk} kb/s', flush=True)
+        cmd = ['-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', f'{vk}k', '-bufsize', f'{2 * vk}k']
+    else:
+        print(f'delivery encode: HEVC, capped at {vk} kb/s to fit {budget / 8 / 1048576:.0f} MiB', flush=True)
+        cmd = ['-c:v', 'libx265', '-preset', 'medium', '-crf', '20', '-tag:v', 'hvc1',
+               '-x265-params', f'vbv-maxrate={vk}:vbv-bufsize={vk}:log-level=error']
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', master, *cmd, *common], check=True)
+    size = os.path.getsize(final)
+    print(f'delivered {size / 1048576:.0f} MiB ({size * 8 / total / 1e6:.1f} Mb/s)', flush=True)
+
+
 # ---------------------------------------------------------------------------------------------
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
@@ -439,10 +459,7 @@ if __name__ == '__main__':
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', os.path.join(B, 'concat.txt'),
                     '-i', os.path.join(B, 'mix.wav'), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest',
                     '-movflags', '+faststart', master], check=True)
-    # delivery encode: YouTube-friendly 1080p (~8-12 Mbps; film grain would otherwise push it past 30 Mbps)
-    print('delivery encode...', flush=True)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', master, '-c:v', 'libx264', '-preset', 'medium', '-crf', '21',
-                    '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', final], check=True)
+    deliver(master, final, total)
     os.remove(master)
     write_srt(tl); write_credits(tl)
     print('done:', final)

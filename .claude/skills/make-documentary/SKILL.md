@@ -74,19 +74,25 @@ duration, then commit and push the project (text files only; images, build/ and 
 
 ## 7. Deliver through the Downloads page (never send the video in chat)
 ```
-python3 studio/make.py publish <slug>       # -> studio/downloads_site/videos/<slug>/partNNN.bin + manifests
+python3 studio/make.py publish <slug>       # -> studio/downloads_site/videos/<slug>/partNNN.zip + manifests
 ```
-Parts are byte-exact 31 MiB slices with SHA-256 per part and for the whole file; nothing is re-encoded.
-Publish `studio/downloads_site/` as ONE artifact (the user's Downloads page) with the artifacts
-`publish_files` tool, in patch mode, at most 64 MiB per call (2 parts per call):
-1. First time: `index.html` + `manifest.json` + the video's `manifest.json` and text extras; then
-   `declare_capabilities` with `{downloads: true}`. Later videos: republish to the same slug (find it with
-   `list_artifacts`, query "Documentary downloads"), never a new artifact.
-2. Then every `partNNN.bin`, two per call, `as` = `videos/<slug>/partNNN.bin`.
-3. Publish the updated top-level `manifest.json` LAST, so the page never lists a video with missing parts.
-Send the user the page link. The page fetches all parts, verifies every hash, joins them and saves
-`<slug>.mp4` through the downloads capability. Remove a superseded video's parts with `remove`.
+`render` already sized the file for this: H.264 when it fits, else HEVC capped to `delivery_max_mib`
+(default 990; one Downloads page holds 1 GiB of assets in total). Parts are byte-exact 31 MiB slices,
+each in a stored (uncompressed) zip, with SHA-256 per part and for the whole file; nothing is re-encoded.
+The Downloads page is ONE private artifact, "Documentary downloads" (find its slug with `list_artifacts`,
+query "Documentary downloads"; create it once from `studio/downloads_site/index.html` with
+`publish_files`, then `declare_capabilities` `{downloads: {}, assets: {}}`).
+1. Check room: `list_assets` usage. If the new film does not fit, ask the user which old film to remove,
+   then `delete_asset` its parts and drop it from `manifest.json`.
+2. Publish the film's text files (`videos/<slug>/*.txt`) with `publish_files`.
+3. `upload_asset` the parts, two per call (64 MiB a call), names `<slug>-partNNN.zip`.
+4. `python3 studio/tools/attach_urls.py studio/downloads_site/videos/<slug>/manifest.json
+   partNNN.zip=/_blob/<id>@<sha256> ...` with the id and sha256 each upload returned (it refuses a
+   mismatch).
+5. Publish `videos/<slug>/manifest.json`, then the top-level `manifest.json` LAST, so the page never lists
+   a film with missing parts. Send the user the page link.
+The page fetches every part, verifies each hash and the whole file, joins them and saves `<slug>.mp4`.
 
 ## 8. Clean up (always, after the video is delivered)
 `python3 studio/make.py cleanup <slug>` deletes the downloaded images and build cache; also delete the
-local `downloads_site/videos/<slug>/part*.bin`, relay copies on the user's computer and scratch downloads.
+local `downloads_site/videos/<slug>/part*.zip`, relay copies on the user's computer and scratch downloads.

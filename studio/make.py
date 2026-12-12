@@ -165,7 +165,7 @@ def cmd_cleanup(p, everything):
     b = json.load(open(os.path.join(p, 'brief.json')))
     dsv = os.path.join(STUDIO, 'downloads_site', 'videos', b.get('slug') or os.path.basename(p))
     for f in (os.listdir(dsv) if os.path.isdir(dsv) else []):
-        if f.endswith('.bin'):
+        if f.startswith('part') and f.endswith('.zip'):
             os.remove(os.path.join(dsv, f))  # parts already live on the Downloads page
     if everything:
         shutil.rmtree(os.path.join(p, 'output'), ignore_errors=True)

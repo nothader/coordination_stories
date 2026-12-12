@@ -84,6 +84,18 @@ async function load() {
   }
 }
 
+// Each part is a zip holding one stored (uncompressed) entry: read the local header, return the bytes.
+function unzipStored(buf) {
+  const v = new DataView(buf);
+  if (v.getUint32(0, true) !== 0x04034b50) throw new Error('not a zip part');
+  if (v.getUint16(8, true) !== 0) throw new Error('compressed part');
+  const n = v.getUint16(26, true), x = v.getUint16(28, true);
+  let size = v.getUint32(18, true);
+  const start = 30 + n + x;
+  if (size === 0xffffffff || size === 0) size = buf.byteLength - start - 22; // zip64 / streamed sizes (not produced by split.py)
+  return buf.slice(start, start + size);
+}
+
 async function saveFile(name, data, status) {
   await ready;
   if (!dl) { status.textContent = 'Saving is not available in this view. Open this page on claude.ai in a desktop browser.'; status.className = 'status bad'; return false; }
@@ -111,9 +123,9 @@ async function getVideo(card) {
           let buf = null;
           for (let attempt = 1; attempt <= 4 && !buf; attempt++) {
             try {
-              const r = await fetch(`videos/${encodeURIComponent(m.slug)}/${p.name}`, {cache: 'no-store'});
+              const r = await fetch(p.url || `videos/${encodeURIComponent(m.slug)}/${p.name}`, {cache: 'no-store'});
               if (!r.ok) throw new Error('HTTP ' + r.status);
-              const b = await r.arrayBuffer();
+              const b = unzipStored(await r.arrayBuffer());
               cells[i].className = 'got';
               if (b.byteLength !== p.size || hex(await crypto.subtle.digest('SHA-256', b)) !== p.sha256) throw new Error('checksum');
               buf = b;

@@ -4,4 +4,4 @@ projects/*/output/*.mp4
 projects/*/output/*.wav
 projects/*/render.log
 __pycache__/
-downloads_site/videos/*/part*.bin
+downloads_site/videos/*/part*

@@ -1,0 +1,47 @@
+{
+ "slug": "demo-molasses",
+ "title": "The Boston Molasses Flood",
+ "filename": "demo-molasses.mp4",
+ "size": 118961224,
+ "sha256": "d3e10c35d0f4c8277306e6da834cc37f912cc5085987c4b74096fac377d929aa",
+ "parts": [
+  {
+   "name": "part001.zip",
+   "size": 32505856,
+   "sha256": "3840fd8da92f52239089990e95a641176d4ec19038769c5fba17030b45a34b2a",
+   "url": "/_blob/df06ffbb1a813fccfa0cdd0ae794a299"
+  },
+  {
+   "name": "part002.zip",
+   "size": 32505856,
+   "sha256": "503cc460b6760081965c1ca3b17cf1c75096c9a45633c78f63cb4f31ad3e9a5e",
+   "url": "/_blob/e6f3cc9478caf417b0d4ea70e44ae142"
+  },
+  {
+   "name": "part003.zip",
+   "size": 32505856,
+   "sha256": "1c81fc6f89bb2d092241347cfd60e87e084e5caed29567a19a97ce9c74d87e6e",
+   "url": "/_blob/f40d1d060a620215acc3e5c0e204105c"
+  },
+  {
+   "name": "part004.zip",
+   "size": 21443656,
+   "sha256": "458ef042ca7d5889d6a2a7894ea1e3d76db795f95e0b98ed85ddcaa181c68c24",
+   "url": "/_blob/fa170c194e40e01a49d6d91636f05d8c"
+  }
+ ],
+ "extras": [
+  {
+   "name": "youtube_description.txt",
+   "label": "youtube_description.txt"
+  },
+  {
+   "name": "demo-molasses.srt.txt",
+   "label": "demo-molasses.srt"
+  },
+  {
+   "name": "CREDITS.txt",
+   "label": "CREDITS.txt"
+  }
+ ]
+}
