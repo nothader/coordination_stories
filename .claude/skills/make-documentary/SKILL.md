@@ -89,7 +89,7 @@ per part and for the whole file; nothing is re-encoded.
    partNNN.zip=/_blob/<id>@<sha256> ...` with the id and sha256 each upload returned (it refuses a mismatch).
 4. Publish `videos/<slug>/manifest.json`, then the top-level `manifest.json` LAST, so the page never shows
    the film before every part is there. Send the user the page link.
-The page fetches every part, verifies each hash and the whole file, joins them and saves `<slug>.mp4`.
+The page fetches 8 parts at a time, checks each part's size, joins them, then shows a "Save to device" button (the save must come from a fresh click). Hashes are checked at upload time by attach_urls.py, not in the browser.
 
 ## 8. Clean up (always, after the video is delivered)
 `python3 studio/make.py cleanup <slug>` deletes the downloaded images and build cache; also delete the
