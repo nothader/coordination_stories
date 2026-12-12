@@ -1,14 +1,15 @@
 {
- "title": "HARMONY: The Night the Costa Concordia Went Down",
- "subtitle": "The night the Costa Concordia went down",
- "slug": "costa-concordia",
- "minutes": 25,
- "style": "fern",
- "description": "A ship named for harmony, undone in a single night by a coordination failure.",
- "sources": [
-  "Wikipedia, \"Costa Concordia disaster\" and \"Costa Concordia\"",
-  "court records as reported therein"
- ],
- "credits": [],
- "style_overrides": {}
+  "title": "HARMONY: The Night the Costa Concordia Went Down",
+  "subtitle": "The night the Costa Concordia went down",
+  "slug": "costa-concordia",
+  "minutes": 25,
+  "style": "fern",
+  "description": "A ship named for harmony, undone in a single night by a coordination failure.",
+  "sources": [
+    "Wikipedia, \"Costa Concordia disaster\" and \"Costa Concordia\"",
+    "court records as reported therein"
+  ],
+  "credits": [],
+  "style_overrides": {},
+  "download_page": "https://claude.ai/artifact/QFmLgdXf5bYopEkYnvFGrM (slug bc51ed54-286f-4b53-9a1c-e712b34d082a)"
 }

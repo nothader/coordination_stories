@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentary downloads</title>
+<meta name="claude:search" content="A private downloads page for finished documentary renders. Each video is stored as numbered parts; one button fetches every part, checks its SHA-256 checksum, joins them in order and saves the full MP4, bit-for-bit identical to the render. Dark film-archive look with progress bars and verification status.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0b0e12);--panel:light-dark(#ffffff,#141a21);--ink:light-dark(#14161a,#eceef0);--dim:light-dark(#5c6470,#8c96a2);--line:light-dark(#dcd8cf,#26303b);--red:light-dark(#d4231a,#ff4036);--ok:light-dark(#16804b,#5adc8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{background:#0b0e12;color:#eceef0;padding:44px 20px 36px;border-bottom:4px solid var(--red)}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:44px;line-height:1.05;font-weight:800;margin:0 0 12px}
+header p{margin:0;color:#a9b2bc;max-width:62ch}
+main{padding:28px 20px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:18px}
+.card h2{margin:0 0 4px;font-size:24px;line-height:1.2}
+.meta{color:var(--dim);font:14px/1.5 'JetBrains Mono',monospace}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{font:600 16px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:16px}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+.status{margin-top:10px;font:14px/1.5 'JetBrains Mono',monospace;color:var(--dim);overflow-wrap:anywhere}
+.status.ok{color:var(--ok)}.status.bad{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:3px;margin-top:12px}
+.grid span{height:14px;border-radius:2px;background:var(--line)}
+.grid span.got{background:var(--dim)}.grid span.ok{background:var(--ok)}.grid span.bad{background:var(--red)}
+.note{color:var(--dim);font-size:14px;margin-top:22px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1 id="h">Download</h1>
+<p>Each film is stored in parts. Download rebuilds the original file: every part and the whole video are checked against SHA-256 checksums taken at render time, so what you save is bit-for-bit the render.</p>
+</div></header>
+<main><div class="wrap">
+<div id="list"><p class="meta">Loading…</p></div>
+<p class="note" id="note">Keep this tab open until the save prompt appears. Large films take a few minutes, depending on your connection.</p>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/hash-wasm@4.11.0/dist/sha256.umd.min.js"></script>
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mib = n => (n / 1048576).toFixed(1) + ' MiB';
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const list = document.getElementById('list');
+let dl = null;
+const ready = (window.claude ? window.claude.use('downloads') : Promise.resolve(null)).then(x => { dl = x; return x; }).catch(() => null);
+
+async function load() {
+  let idx;
+  try { idx = await (await fetch('manifest.json', {cache: 'no-store'})).json(); }
+  catch (e) { list.innerHTML = '<p class="status bad">No films published yet.</p>'; return; }
+  if (!idx.length) { list.innerHTML = '<p class="meta">No films published yet.</p>'; return; }
+  if (idx.length === 1) document.getElementById('h').textContent = idx[0].title;
+  list.innerHTML = idx.map(v => `
+    <section class="card" id="v-${esc(v.slug)}">
+      <h2>${esc(v.title)}</h2>
+      <div class="meta">${esc(v.slug)}.mp4 · ${mib(v.size)} · ${v.parts} parts</div>
+      <div class="row">
+        <button class="main" data-act="video" data-slug="${esc(v.slug)}">Download full video</button>
+        <span class="extras" data-slug="${esc(v.slug)}"></span>
+      </div>
+      <div class="bar"><i></i></div>
+      <div class="grid"></div>
+      <div class="status">Ready.</div>
+    </section>`).join('');
+  for (const v of idx) {
+    try {
+      const m = await (await fetch(`videos/${encodeURIComponent(v.slug)}/manifest.json`, {cache: 'no-store'})).json();
+      const card = document.getElementById('v-' + v.slug);
+      card._m = m;
+      card.querySelector('.grid').innerHTML = m.parts.map(() => '<span></span>').join('');
+      card.querySelector('.extras').innerHTML = (m.extras || []).map(x =>
+        `<button data-act="extra" data-slug="${esc(v.slug)}" data-name="${esc(x.name)}">${esc(x.label)}</button>`).join(' ');
+    } catch (e) {}
+  }
+}
+
+// Each part is a zip holding one stored (uncompressed) entry: read the local header, return the bytes.
+function unzipStored(buf) {
+  const v = new DataView(buf);
+  if (v.getUint32(0, true) !== 0x04034b50) throw new Error('not a zip part');
+  if (v.getUint16(8, true) !== 0) throw new Error('compressed part');
+  const n = v.getUint16(26, true), x = v.getUint16(28, true);
+  let size = v.getUint32(18, true);
+  const start = 30 + n + x;
+  if (size === 0xffffffff || size === 0) size = buf.byteLength - start - 22; // zip64 / streamed sizes (not produced by split.py)
+  return buf.slice(start, start + size);
+}
+
+async function saveFile(name, data, status) {
+  await ready;
+  if (!dl) { status.textContent = 'Saving is not available in this view. Open this page on claude.ai in a desktop browser.'; status.className = 'status bad'; return false; }
+  try { await dl.save({filename: name, data}); return true; }
+  catch (e) {
+    const code = e && e.code;
+    status.textContent = code === 'declined' ? 'Save cancelled. Press the button again to retry; parts already fetched are kept.'
+      : code === 'rate_limited' ? 'A save prompt is already open.'
+      : 'Could not save (' + (code || 'error') + ').';
+    status.className = 'status bad'; return false;
+  }
+}
+
+async function getVideo(card) {
+  const m = card._m, btn = card.querySelector('[data-act=video]'), bar = card.querySelector('.bar i');
+  const cells = card.querySelectorAll('.grid span'), status = card.querySelector('.status');
+  if (!m) return;
+  btn.disabled = true; status.className = 'status';
+  try {
+    if (!card._blob) {
+      const bufs = new Array(m.parts.length); let got = 0, next = 0;
+      const worker = async () => {
+        while (next < m.parts.length) {
+          const i = next++, p = m.parts[i];
+          let buf = null;
+          for (let attempt = 1; attempt <= 4 && !buf; attempt++) {
+            try {
+              const r = await fetch(p.url || `videos/${encodeURIComponent(m.slug)}/${p.name}`, {cache: 'no-store'});
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              const b = unzipStored(await r.arrayBuffer());
+              cells[i].className = 'got';
+              if (b.byteLength !== p.size || hex(await crypto.subtle.digest('SHA-256', b)) !== p.sha256) throw new Error('checksum');
+              buf = b;
+            } catch (e) { cells[i].className = 'bad'; if (attempt === 4) throw new Error(`part ${i + 1} failed after 4 tries (${e.message})`); }
+          }
+          bufs[i] = buf; cells[i].className = 'ok'; got += p.size;
+          bar.style.width = (100 * got / m.size).toFixed(1) + '%';
+          status.textContent = `Fetched and verified ${mib(got)} of ${mib(m.size)}`;
+        }
+      };
+      await Promise.all([worker(), worker(), worker()]);
+      status.textContent = 'All parts verified. Checking the whole file…';
+      const h = await hashwasm.createSHA256(); h.init();
+      for (const b of bufs) h.update(new Uint8Array(b));
+      const whole = h.digest('hex');
+      if (whole !== m.sha256) throw new Error('whole-file checksum mismatch');
+      card._blob = new Blob(bufs, {type: 'video/mp4'});
+      if (card._blob.size !== m.size) throw new Error('size mismatch');
+    }
+    status.textContent = `Verified: ${mib(m.size)}, SHA-256 ${m.sha256.slice(0, 16)}… matches the render. Choose where to save.`;
+    status.className = 'status ok';
+    if (await saveFile(m.filename, card._blob, status)) {
+      status.textContent = `Saved ${m.filename} (${mib(m.size)}), verified bit-for-bit: SHA-256 ${m.sha256}`;
+      status.className = 'status ok';
+    }
+  } catch (e) {
+    status.textContent = 'Stopped: ' + e.message + '. Nothing was saved. Press the button to try again.';
+    status.className = 'status bad';
+  } finally { btn.disabled = false; }
+}
+
+async function getExtra(card, name) {
+  const status = card.querySelector('.status');
+  try {
+    const t = await (await fetch(`videos/${encodeURIComponent(card._m.slug)}/${encodeURIComponent(name)}`, {cache: 'no-store'})).text();
+    if (await saveFile(name, t, status)) { status.textContent = 'Saved ' + name; status.className = 'status ok'; }
+  } catch (e) { status.textContent = 'Could not fetch ' + name; status.className = 'status bad'; }
+}
+
+list.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const card = b.closest('.card');
+  if (b.dataset.act === 'video') getVideo(card);
+  else if (b.dataset.act === 'extra') getExtra(card, b.dataset.name);
+});
+load();
+}
+</script>
+</body>
+</html>
