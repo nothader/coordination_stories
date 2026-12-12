@@ -104,11 +104,11 @@ def _to_jpeg(path, max_side=3840):
     try:
         from PIL import Image
     except ImportError:
-        if shutil.which('sips'):  # macOS
-            subprocess.run(['sips', '-s', 'format', 'jpeg', '-Z', str(max_side), '-s', 'formatOptions', '92', path, '--out', path], capture_output=True)
-        return
+        return  # no PIL (the Mac relay): keep the original bytes; import-zip converts them here, rotation included
+    from PIL import ImageOps
+    Image.MAX_IMAGE_PIXELS = None
     im = Image.open(path); im.load()
-    im = im.convert('RGB')
+    im = ImageOps.exif_transpose(im).convert('RGB')  # phone photos store rotation in EXIF
     if max(im.size) > max_side:
         s = max_side / max(im.size); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     im.save(path, 'JPEG', quality=92)

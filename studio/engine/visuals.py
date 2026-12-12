@@ -308,7 +308,8 @@ def land():
     global _land
     if _land is None:
         d = json.load(open(project.asset('land.json')))
-        _land = ([np.array(p, dtype=np.float64) for p in d['land']], [np.array(p, dtype=np.float64) for p in d['detail']])
+        _land = ([np.array(p, dtype=np.float64) for p in d['land']], [np.array(p, dtype=np.float64) for p in d['detail']],
+                 [np.array(p, dtype=np.float64) for p in d.get('lakes', [])])
     return _land
 
 
@@ -344,7 +345,7 @@ def interp_view(keys, t):
 
 
 def draw_land(img, v, detail_level):
-    polys, detail = land()
+    polys, detail, lakes = land()
     lo0, lo1, la0, la1 = v.bounds()
     d = ImageDraw.Draw(img)
     use = list(polys)
@@ -371,6 +372,12 @@ def draw_land(img, v, detail_level):
     img.alpha_composite(shallow)
     for pts in drawn:
         d.polygon(pts, fill=LAND + (255,), outline=LAND_EDGE + (255,))
+    for p in lakes:
+        if p[:, 0].max() < lo0 or p[:, 0].min() > lo1 or p[:, 1].max() < la0 or p[:, 1].min() > la1:
+            continue
+        q = [tuple(x) for x in v.arr(p)]
+        if len(q) >= 3:
+            d.polygon(q, fill=SEA + (255,), outline=LAND_EDGE + (255,))
 
 
 def r_map(ctx, t):
@@ -409,6 +416,9 @@ def r_map(ctx, t):
         if rt.get('ship') and p > 0:
             (x, y), ang = point_along(pts, p)
             ship_icon(L, x, y, ang, rt.get('ship_size', 16), col, fadeall)
+        if rt.get('plane') and p > 0:
+            (x, y), ang = point_along(pts, p)
+            plane_icon(L, x, y, ang, rt.get('plane_size', 22), col, fadeall)
         if rt.get('label') and p > 0.15:
             lx, ly = pts[min(len(pts) - 1, rt.get('label_at', len(pts) // 2))]
             label_box(L, (lx + rt.get('lx', 20), ly + rt.get('ly', -24)), rt['label'], size=24, accent=col,
@@ -479,4 +489,15 @@ def ship_icon(L, x, y, ang, size, col, a=1.0):
     pts = [(size * 1.6, 0), (size * 0.6, -size * 0.55), (-size, -size * 0.55), (-size, size * 0.55), (size * 0.6, size * 0.55)]
     ca, sa = math.cos(ang), math.sin(ang)
     P = [(x + px * ca - py * sa, y + px * sa + py * ca) for px, py in pts]
+    d.polygon(P, fill=rgba(INK, a), outline=rgba(col, a))
+
+
+def plane_icon(L, x, y, ang, size, col, a=1.0):
+    """Top-view jet silhouette pointing along ang."""
+    d = ImageDraw.Draw(L)
+    k = size / 22
+    pts = [(24, 0), (14, -3), (2, -3), (-4, -20), (-9, -20), (-6, -3), (-16, -3), (-21, -9), (-24, -9), (-22, 0),
+           (-24, 9), (-21, 9), (-16, 3), (-6, 3), (-9, 20), (-4, 20), (2, 3), (14, 3)]
+    ca, sa = math.cos(ang), math.sin(ang)
+    P = [(x + (px * ca - py * sa) * k, y + (px * sa + py * ca) * k) for px, py in pts]
     d.polygon(P, fill=rgba(INK, a), outline=rgba(col, a))

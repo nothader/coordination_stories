@@ -416,8 +416,8 @@ def r_people(ctx, t):
     total = s.get('total', 4229)
     per = s.get('per', 10)  # one dot per N people
     n = math.ceil(total / per)
-    cols = 66
-    x0, y0, g = 180, 260, 23
+    cols = s.get('cols', 66)
+    x0, y0, g = s.get('x0', 180), s.get('y0', 260), s.get('grid', 23)
     groups = s.get('groups', [])  # (count, color, at, label)
     t_all = ctx.T(s.get('at', 0.3))
     for i in range(n):
@@ -432,18 +432,22 @@ def r_people(ctx, t):
                 col = {'red': RED, 'amber': AMBER, 'cyan': CYAN, 'white': INK}[colname]; ca = 1.0 * ease(prog(t, ctx.T(at) + (i - acc) * 0.01, 0.3)) + 0.5 * (1 - ease(prog(t, ctx.T(at) + (i - acc) * 0.01, 0.3)))
             acc += k
         if appear > 0:
-            rr = 7 if per > 1 else 9
+            rr = s.get('dot', 7 if per > 1 else 9)
             d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=rgba(col, ca * appear * a))
-    ly = y0 + (n // cols + 1) * g + 40
+    ly = y0 + math.ceil(n / cols) * g + 40
     for cnt, colname, at, lab in groups:
         if t >= ctx.T(at):
             col = {'red': RED, 'amber': AMBER, 'cyan': CYAN, 'white': INK}[colname]
             label_box(L, (x0, ly), lab, size=26, accent=col, alpha=a * ease(prog(t, ctx.T(at), 0.4)), mono=True)
             ly += 70
-    draw_text(L, (W - 180, y0 - 50), f'1 dot = {per} people' if per > 1 else '1 dot = 1 person', size=20, color=DIM, alpha=a, anchor='ra', mono=True)
+    draw_text(L, (W - 180, y0 - max(50, s.get('dot', 0) + 40)), f'1 dot = {per} people' if per > 1 else '1 dot = 1 person', size=20, color=DIM, alpha=a, anchor='ra', mono=True)
     im.alpha_composite(L)
     return im
 
 
 RENDERERS = dict(scale=r_scale, compartments=r_compartments, pivot=r_pivot, list=r_list, network=r_network,
                  timeline=r_timeline, parbuckle=r_parbuckle, cheese=r_cheese, bars=r_bars, people=r_people)
+
+# aviation illustrations (jet, envelope, altitude, everest, storm, rings, sequence, fracture)
+from aviation import RENDERERS as _AVIATION
+RENDERERS.update(_AVIATION)

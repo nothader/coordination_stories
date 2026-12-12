@@ -322,7 +322,7 @@ def build_audio(tl, total):
                 cache['whoosh'] = A.sfx_whoosh()
             A.place(sfx, cache['whoosh'], max(0, sc['start'] - 0.5), 0.18)
         if sc.get('amb'):
-            clip = A.amb_ocean(sc['dur'] + 1) if sc['amb'] == 'ocean' else A.amb_room(sc['dur'] + 1)
+            clip = A.AMB.get(sc['amb'], A.amb_room)(sc['dur'] + 1)
             f = int(0.8 * SR); clip[:f] *= np.linspace(0, 1, f)[:, None]; clip[-f:] *= np.linspace(1, 0, f)[:, None]
             A.place(amb, clip, sc['start'], STYLE['audio']['amb_gain'])
         if sc['vis'] == 'quote':

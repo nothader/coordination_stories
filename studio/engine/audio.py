@@ -190,6 +190,57 @@ def amb_room(dur):  # low hum / engine room tone
     return norm(stereo(x), 0.4)
 
 
+def amb_jet(dur):  # cabin at altitude: broadband air noise + faint turbine whine
+    tt = t_arr(dur)
+    x = lp(noise(len(tt)), 900) * 0.7 + bp(noise(len(tt)), 2500, 4500) * 0.05
+    x += np.sin(2 * np.pi * 3150 * tt * (1 + 0.0008 * np.sin(2 * np.pi * 0.2 * tt))) * 0.012
+    return norm(stereo(x), 0.4)
+
+
+def amb_rain(dur):
+    tt = t_arr(dur)
+    drops = hp(noise(len(tt)), 2500) * (0.7 + 0.3 * lp(np.abs(noise(len(tt))), 3))
+    x = drops * 0.4 + lp(noise(len(tt)), 400) * 0.5
+    st = np.stack([x, np.roll(x, 2200)], 1)
+    return norm(st, 0.45)
+
+
+def amb_storm(dur):
+    x = amb_rain(dur)
+    rng = np.random.default_rng(11)
+    for k in range(max(1, int(dur / 9))):
+        th = sfx_thunder(6.0, seed=int(rng.integers(1e6)))
+        i = int(rng.uniform(0, max(dur - 6, 0.1)) * SR)
+        seg = x[i:i + len(th)]; seg += th[:len(seg)] * 0.8
+    return norm(x, 0.5)
+
+
+def sfx_thunder(dur=6.0, seed=0):
+    tt = t_arr(dur)
+    r = np.random.default_rng(seed)
+    n = r.normal(0, 1, len(tt))
+    x = lp(n, 120) * 3 + lp(n, 600) * np.exp(-tt * 3) * 0.8
+    x *= np.exp(-tt * 0.7) * (1 - np.exp(-tt * 30))
+    return norm(reverb(x, 4.0, 0.5, seed % 7), 0.8)
+
+
+def sfx_clacker(dur=3.0):  # generic overspeed warning: rapid mechanical clacks
+    tt = t_arr(dur)
+    x = np.zeros_like(tt)
+    k = t_arr(0.03)
+    click = bp(noise(len(k)), 900, 4000) * np.exp(-k * 160)
+    for b in np.arange(0, dur - 0.05, 1 / 9):
+        i = int(b * SR); x[i:i + len(click)] += click[:len(x) - i]
+    return norm(x * env_adsr(len(tt), 0.01, 0.1, 1.0, 0.2), 0.55)
+
+
+def sfx_wind(dur=4.0):  # rushing air, rising
+    tt = t_arr(dur)
+    n = noise(len(tt))
+    x = bp(n, 300, 3000) * (tt / dur) ** 1.2 + lp(n, 250) * 0.6 * (tt / dur)
+    return norm(stereo(x * env_adsr(len(tt), 0.3, 0.1, 1.0, 0.4)), 0.7)
+
+
 # =====================================================================================
 # MUSIC
 # =====================================================================================
@@ -282,7 +333,10 @@ def music_bed(dur, mood='calm', bar=8.0, pulse=False, seed=0, level=1.0):
 
 
 SFX = dict(boom=sfx_boom, hit=sfx_hit, whoosh=sfx_whoosh, riser=sfx_riser, tick=sfx_tick, static=sfx_static,
-           horn=sfx_horn, creak=sfx_creak, heartbeat=sfx_heartbeat, type=sfx_type)
+           horn=sfx_horn, creak=sfx_creak, heartbeat=sfx_heartbeat, type=sfx_type,
+           thunder=sfx_thunder, clacker=sfx_clacker, wind=sfx_wind)
+
+AMB = dict(ocean=amb_ocean, room=amb_room, jet=amb_jet, rain=amb_rain, storm=amb_storm)
 
 
 def place(bus, clip, t, gain=1.0):
