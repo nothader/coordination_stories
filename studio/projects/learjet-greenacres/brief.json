@@ -62,5 +62,52 @@
   "#PlaneCrash",
   "#Documentary",
   "#Aviation"
- ]
+ ],
+ "thumbnails": [
+  {
+   "source": "output/learjet-greenacres.mp4",
+   "time": 168,
+   "crop": [
+    540,
+    110,
+    1920,
+    886
+   ],
+   "lines": [
+    "TWO",
+    "*MINUTES*"
+   ],
+   "align": "left",
+   "valign": "top",
+   "chip": "1 NOV 2026 · 9 ON BOARD",
+   "text_width": 0.42,
+   "ring": [
+    1170,
+    338,
+    95
+   ]
+  },
+  {
+   "source": "output/learjet-greenacres.mp4",
+   "time": 482,
+   "crop": [
+    385,
+    215,
+    1490,
+    837
+   ],
+   "lines": [
+    "TOO",
+    "*FAST*"
+   ],
+   "align": "right",
+   "valign": "bottom",
+   "chip": "35,000 FT · OVERSPEED",
+   "text_width": 0.36
+  }
+ ],
+ "download_page": {
+  "url": "https://claude.ai/artifact/1DX4zTCGcsfBQwxQ4fnBoY",
+  "slug": "01bf74af-2c90-4b44-9c4d-e88f4a486d7b"
+ }
 }
