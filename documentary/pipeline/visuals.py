@@ -39,7 +39,7 @@ def caption_chip(layer, t, spec, ctx):
     if not cap:
         return
     a = ease(prog(t, 0.3, 0.6)) * (1 - ease(prog(t, ctx.dur - 0.5, 0.5)))
-    label_box(layer, (70, 64), cap, size=26, accent=spec.get('chip_color', RED), alpha=a, mono=True, weight='Medium')
+    label_box(layer, (70, 64), cap, size=26, accent=spec.get('chip_color') or RED, alpha=a, mono=True, weight='Medium')
 
 
 def credit(layer, t, s, ctx):
