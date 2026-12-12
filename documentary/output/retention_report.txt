@@ -1,0 +1,8 @@
+[OK] BREAK lands at 15.4s
+       CLIMB: A Ship Called Harm(1) > The Salute(2) > 21:45(4) > "An Electrical Fai(5) > The Drift(6) > Abandon Ship(7) > The Island(7) > "Vada a bordo"(8) > Thirty-Two(9) > Raising a Giant(8) > Blame(9) > Anatomy of a Coord(10) > Harmony(10)
+[WARN] CLIMB plateaus at "The Island" (stakes 7): same tension as the beat before
+[WARN] CLIMB drops at "Raising a Giant" (stakes 8 after 9): this beat must cost more than the last
+[WARN] CLIMB plateaus at "Blame" (stakes 9): same tension as the beat before
+[WARN] Pacing plateau: 160s at one intensity, ending at 6.7 min. Vary the beat.
+[OK] TURN at 22.3 min (83% of runtime)
+[OK] LAND: 4.0s after the final line
