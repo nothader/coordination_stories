@@ -9,6 +9,7 @@
   make.py stills   <slug>           # 3 stills per scene in build/stills (fast visual QA)
   make.py preview  <slug> [N]       # first N scenes with audio -> output/preview.mp4
   make.py render   <slug> [--force-beats]
+  make.py publish  <slug>           # split output/<slug>.mp4 into checksummed parts for the Downloads page
   make.py cleanup  <slug> [--all]   # delete images + build cache (keeps output/ unless --all)
   make.py styles                    # list style presets
 
@@ -186,6 +187,12 @@ def main():
         return cmd_status(p)
     if c == 'cleanup':
         return cmd_cleanup(p, '--all' in extra)
+    if c == 'publish':
+        b = json.load(open(os.path.join(p, 'brief.json'))); slug = b.get('slug') or os.path.basename(p)
+        o = os.path.join(p, 'output')
+        extra_files = [os.path.join(o, f) for f in ('youtube_description.txt', f'{slug}.srt', 'CREDITS.txt') if os.path.exists(os.path.join(o, f))]
+        return subprocess.run([sys.executable, os.path.join(STUDIO, 'tools', 'split.py'), os.path.join(o, f'{slug}.mp4'),
+                               os.path.join(STUDIO, 'downloads_site'), '--slug', slug, '--title', b['title'], '--extra', *extra_files]).returncode
     if engine(p, 'tts.py'):
         sys.exit('TTS failed')
     if c == 'plan':
