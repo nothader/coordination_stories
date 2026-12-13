@@ -81,20 +81,19 @@
    ]
   },
   {
-   "source": "output/maduro-raid.mp4",
-   "time": 535,
+   "source": "output/thumb_B_src.jpg",
    "crop": [
-    180,
-    120,
-    1560,
-    896
+    0,
+    0,
+    1920,
+    1080
    ],
    "lines": [
     "THEY TOOK",
     "*MADURO*"
    ],
    "align": "left",
-   "valign": "top",
+   "valign": "bottom",
    "chip": "CARACAS · 3 JAN 2026",
    "text_width": 0.5
   }
