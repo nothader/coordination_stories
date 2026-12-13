@@ -123,8 +123,11 @@ def fetch(a):
         if os.path.exists(dest) and not a.force:
             continue
         rel = x['url'].split('/commons/', 1)[1]; name = rel.split('/')[-1]
-        tries = [x['url']] if x['w'] <= a.width else []
-        tries += [f'https://upload.wikimedia.org/wikipedia/commons/thumb/{rel}/{w}px-{name}' for w in (a.width, 1920, 1280) if w < x['w']]
+        if a.cdn:  # Wikimedia throttles cloud IPs (429): fetch the same file through a public image CDN
+            tries = [f'https://i0.wp.com/upload.wikimedia.org/wikipedia/commons/{rel}' + (f'?w={a.width}' if x['w'] > a.width else '')]
+        else:
+            tries = [x['url']] if x['w'] <= a.width else []
+            tries += [f'https://upload.wikimedia.org/wikipedia/commons/thumb/{rel}/{w}px-{name}' for w in (a.width, 1920, 1280) if w < x['w']]
         ok = any(_get(u, dest) for u in tries)
         if ok:
             _to_jpeg(dest); print(f'ok   {i:03d} {x["title"][5:70]}', flush=True)
@@ -188,7 +191,9 @@ if __name__ == '__main__':
     s.add_argument('--group', default='misc'); s.add_argument('--limit', type=int, default=40); s.add_argument('--min-width', type=int, default=1000)
     s.set_defaults(fn=search)
     f = sp.add_parser('fetch'); f.add_argument('project'); f.add_argument('--ids'); f.add_argument('--width', type=int, default=3840)
-    f.add_argument('--force', action='store_true'); f.set_defaults(fn=fetch)
+    f.add_argument('--force', action='store_true')
+    f.add_argument('--cdn', action='store_true', help='fetch through i0.wp.com when Wikimedia returns 429 to this IP')
+    f.set_defaults(fn=fetch)
     u = sp.add_parser('urls'); u.add_argument('project'); u.add_argument('--ids'); u.set_defaults(fn=urls)
     z = sp.add_parser('import-zip'); z.add_argument('project'); z.add_argument('src'); z.set_defaults(fn=import_zip)
     r = sp.add_parser('relay-upload'); r.add_argument('project'); r.set_defaults(fn=relay_upload)

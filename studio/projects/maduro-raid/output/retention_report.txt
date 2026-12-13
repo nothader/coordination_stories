@@ -1,0 +1,8 @@
+[WARN] beat "ending" is longer than one line; tighten it
+[WARN] beat "before" is longer than one line; tighten it
+[WARN] beat "break" is longer than one line; tighten it
+[WARN] beat "climb" is longer than one line; tighten it
+[OK] BREAK lands at 0.5s
+       CLIMB: The Bus Driver(1) > The Indictment(2) > The Buildup(3) > Waiting for the We(4) > The Last Time(5) > Lights Out(6) > Fort Tiuna(7) > Out Over the Water(8) > The Morning After(9) > Seven Cents(10) > The Soldier(9) > A Secret or a Gues(9) > The Price(2)
+[OK] TURN at 20.1 min (71% of runtime)
+[OK] LAND: 3.0s after the final line

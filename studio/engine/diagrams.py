@@ -451,3 +451,7 @@ RENDERERS = dict(scale=r_scale, compartments=r_compartments, pivot=r_pivot, list
 # aviation illustrations (jet, envelope, altitude, everest, storm, rings, sequence, fracture)
 from aviation import RENDERERS as _AVIATION
 RENDERERS.update(_AVIATION)
+
+# operation / market illustrations (odds, circles)
+from ops import RENDERERS as _OPS
+RENDERERS.update(_OPS)

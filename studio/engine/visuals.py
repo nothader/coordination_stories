@@ -86,7 +86,7 @@ def draw_annotation(L, a, t, ctx, P):
     if fade <= 0:
         return
     p = prog(t, t0, a.get('d', 0.7))
-    col = {'red': RED, 'amber': AMBER, 'cyan': CYAN, 'white': INK, 'green': GREEN}[a.get('color', 'red')]
+    col = {'red': RED, 'amber': AMBER, 'cyan': CYAN, 'white': INK, 'green': GREEN, 'dim': DIM}[a.get('color', 'red')]
     if kind == 'circle':
         c = P(*a['xy']); r = a.get('r', 0.08) * W
         circle_mark(L, c, r, col, ease_out(p), alpha=fade)
