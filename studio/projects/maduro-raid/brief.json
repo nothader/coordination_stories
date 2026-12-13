@@ -55,5 +55,52 @@
   "#Venezuela",
   "#Documentary",
   "#Maduro"
- ]
+ ],
+ "thumbnails": [
+  {
+   "source": "output/maduro-raid.mp4",
+   "time": 1336,
+   "crop": [
+    600,
+    180,
+    1920,
+    920
+   ],
+   "lines": [
+    "SEVEN",
+    "*CENTS*"
+   ],
+   "align": "left",
+   "valign": "bottom",
+   "chip": "13 BETS · ≈$33,000 · ALLEGED",
+   "text_width": 0.42,
+   "ring": [
+    1150,
+    283,
+    85
+   ]
+  },
+  {
+   "source": "output/maduro-raid.mp4",
+   "time": 535,
+   "crop": [
+    180,
+    120,
+    1560,
+    896
+   ],
+   "lines": [
+    "THEY TOOK",
+    "*MADURO*"
+   ],
+   "align": "left",
+   "valign": "top",
+   "chip": "CARACAS · 3 JAN 2026",
+   "text_width": 0.5
+  }
+ ],
+ "download_page": {
+  "url": "https://claude.ai/artifact/HxYCv6ge9DXTzkQQ3T7LsQ",
+  "slug": "89535b60-c13b-43a6-b42d-71749802af27"
+ }
 }

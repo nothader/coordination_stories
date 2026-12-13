@@ -1,0 +1,219 @@
+{
+ "slug": "maduro-raid",
+ "title": "The Night They Took Maduro",
+ "filename": "maduro-raid.mp4",
+ "size": 1032477515,
+ "sha256": "b4cd01f69c8ea61925e86b01246ccbc5335b71c5ac376f5679c1232b1150851a",
+ "parts": [
+  {
+   "name": "part001.zip",
+   "size": 32505856,
+   "sha256": "3b4548b294208b58a4c079a8bc8ddffed66526bcdd0d429ecdd9e0718edefa8e",
+   "url": "/_blob/0b30f6ae913a62504c134d55072aec6a"
+  },
+  {
+   "name": "part002.zip",
+   "size": 32505856,
+   "sha256": "640799c46783da81fd288834f8b0c582ab43a31cb120e35e279864ac1aef0e08",
+   "url": "/_blob/0e16b3a81ce00b697bdee7a69df06d93"
+  },
+  {
+   "name": "part003.zip",
+   "size": 32505856,
+   "sha256": "4885f6c3b0105f11610c8f8d1756ab6db7afee8ebe60949a68902475ca40ee51",
+   "url": "/_blob/ea451d888953a9be6674bceda0c882da"
+  },
+  {
+   "name": "part004.zip",
+   "size": 32505856,
+   "sha256": "72b5a855a8f4c7b8575abe5a57fdefcca602e2ca983d5144691ad1a6d7c53d73",
+   "url": "/_blob/f2f5daa2a3fb9dbc7e876b57b4b0750e"
+  },
+  {
+   "name": "part005.zip",
+   "size": 32505856,
+   "sha256": "7f115e2f9a510c7ca0f15366307506eff507776a66c7345854fd7cb1f3a46435",
+   "url": "/_blob/b0876d696e343e371744efb3bd25f25b"
+  },
+  {
+   "name": "part006.zip",
+   "size": 32505856,
+   "sha256": "a832d60d61d1a27cb419ed720af180adcc03921fd404036c60576325b4249c21",
+   "url": "/_blob/5b0742546ef6db4ba7951a0753fcf906"
+  },
+  {
+   "name": "part007.zip",
+   "size": 32505856,
+   "sha256": "f66db025cc3fc905540e3717e8de3d4fb784c24831761ab8e95bed9282c3f7e9",
+   "url": "/_blob/36908220428c099aaeb8c9840efa2013"
+  },
+  {
+   "name": "part008.zip",
+   "size": 32505856,
+   "sha256": "e841d8c4cc7b18f5d87eb95b868fc378c81ff5e4475ea41f330afb58a168e742",
+   "url": "/_blob/864df3bc2fee269a3942ba2e2e9bb435"
+  },
+  {
+   "name": "part009.zip",
+   "size": 32505856,
+   "sha256": "bf53505d844232a3d744efb5f6932c46897778643a07eb1c8be4510a2ef3300b",
+   "url": "/_blob/3d199314009532366947174651641a40"
+  },
+  {
+   "name": "part010.zip",
+   "size": 32505856,
+   "sha256": "515c19b0d3742d15991b9a04415a31e6beb570b785de2937d32e6e22f058cdf8",
+   "url": "/_blob/028fe3be0542648ec1483c6adf674e94"
+  },
+  {
+   "name": "part011.zip",
+   "size": 32505856,
+   "sha256": "a26c80142d06476cf1e35241b126d773a620a209f96281abfada8712e5f3908c",
+   "url": "/_blob/63a781482cc952127800e8e452526710"
+  },
+  {
+   "name": "part012.zip",
+   "size": 32505856,
+   "sha256": "5a32e181254624699fd81e9c66fc6f4c9602aa736dee700620145d85dfe68b71",
+   "url": "/_blob/b65f94e697c11540f3eb42b52370c577"
+  },
+  {
+   "name": "part013.zip",
+   "size": 32505856,
+   "sha256": "1577f3bc62fc7215982d5c466e5e91a9ae59824ff0870fbd6cd7383875dd1b9c",
+   "url": "/_blob/5371b84de912f3df6ef4574c07a03292"
+  },
+  {
+   "name": "part014.zip",
+   "size": 32505856,
+   "sha256": "6ef0ab8af2cfa33784ce64d8a90213f6a642e2ad1f7f6b833556623006679147",
+   "url": "/_blob/ea56b1c2f21bb4be635830f8dd3df69d"
+  },
+  {
+   "name": "part015.zip",
+   "size": 32505856,
+   "sha256": "b8b42bd8a79c0032472d01614bbbbb87c803856b795e8d81326dca48ddf8fbfc",
+   "url": "/_blob/147d53583675326dcb079e45009b94e1"
+  },
+  {
+   "name": "part016.zip",
+   "size": 32505856,
+   "sha256": "a53a734097afb1e32dcfa935dc07bbc125dd983a66ed232d85a9ac8483c05fb2",
+   "url": "/_blob/4e7dcee0b7a5395a1eefe57c1f712c5e"
+  },
+  {
+   "name": "part017.zip",
+   "size": 32505856,
+   "sha256": "28f592bab203fe24c907a1445f0be3b887723d5d0e64e29d3b9b3ede920e85b2",
+   "url": "/_blob/c1a2144007df2d8cd5fbaee444cd0565"
+  },
+  {
+   "name": "part018.zip",
+   "size": 32505856,
+   "sha256": "3b0f2aac23dbfe634463c2eb305bf79f8255f51c2ffc1a676fff6a3ea207039c",
+   "url": "/_blob/d908e81c5b4d611c605fbf2be4c0a117"
+  },
+  {
+   "name": "part019.zip",
+   "size": 32505856,
+   "sha256": "0f5a57b5026a6274722096908c55bbcdf2ffc54e59c12e3a74c4db0326d9e4e8",
+   "url": "/_blob/51aee8cfb0121eabb0afce65542fda79"
+  },
+  {
+   "name": "part020.zip",
+   "size": 32505856,
+   "sha256": "6a5fa9d8c31ee104e6df9d4e2383c6f807d50e5fda29d0c3e7285cef8a64f558",
+   "url": "/_blob/e116dbf5e417428ede2097d5f82ae329"
+  },
+  {
+   "name": "part021.zip",
+   "size": 32505856,
+   "sha256": "1d3234101ba9c2ded4cb0801de591ce45eb625fb4219eefbd0bcc82c1ae06429",
+   "url": "/_blob/fa1b9cec49292ed7053da563c9203a15"
+  },
+  {
+   "name": "part022.zip",
+   "size": 32505856,
+   "sha256": "dc7df82e2177902459137c215f367edc210b3a213a617fd41744cbfe8dd2a2ce",
+   "url": "/_blob/de0f5268a93f9cce3132f81f8c0f3584"
+  },
+  {
+   "name": "part023.zip",
+   "size": 32505856,
+   "sha256": "d3e32ffac2eda7429841b486e9cbd8ffe9103acb3177b83b4de743fc13295cba",
+   "url": "/_blob/b19eca8133cc0e3a467ad6774734e377"
+  },
+  {
+   "name": "part024.zip",
+   "size": 32505856,
+   "sha256": "74fa7f5fbb88edf6a38d2288fe4d8c3025af363fe2464d1ced2550b9b6cd0ef6",
+   "url": "/_blob/080e4a7cc32f4bec510e38515ca9e51a"
+  },
+  {
+   "name": "part025.zip",
+   "size": 32505856,
+   "sha256": "65cc82887d6e6476d06a9d2ab0f218c917f57aa75f61a8b37d9aa04816cee2e3",
+   "url": "/_blob/b7e2eb9ba92b0628f5f3d6c44907b075"
+  },
+  {
+   "name": "part026.zip",
+   "size": 32505856,
+   "sha256": "f9081c9fbb8e97a4af7c63be3bb0bde3c265cdbc2f46a5fcd003fa29d9f965b8",
+   "url": "/_blob/c79de95f0c5724311fee56698de4c681"
+  },
+  {
+   "name": "part027.zip",
+   "size": 32505856,
+   "sha256": "ba252c633055d6eb29c7278f51fd1b83ec05e8f46ab8483d6d9b9da4bef4eeff",
+   "url": "/_blob/6d8bbd7b002b47194c0e0cc65a2426e0"
+  },
+  {
+   "name": "part028.zip",
+   "size": 32505856,
+   "sha256": "87fa4d5071178c409cc70ac7bf17845d6866e9d96939f1c1b6df53ae1fded190",
+   "url": "/_blob/369e2faf8795df5e4c21af1434d13ed4"
+  },
+  {
+   "name": "part029.zip",
+   "size": 32505856,
+   "sha256": "7b6365829ffaff53d6d0a1b4a2b78167b891d89d107e37b0b40d8e14ff20d2e9",
+   "url": "/_blob/136b8ae1f7936ee68eb7307ad35a1014"
+  },
+  {
+   "name": "part030.zip",
+   "size": 32505856,
+   "sha256": "e3519fd047de3435d4811a61331c549d47624588475cdeddcee8e61b893b603d",
+   "url": "/_blob/2f2c6a079302cdb3b0462a189450e7a9"
+  },
+  {
+   "name": "part031.zip",
+   "size": 32505856,
+   "sha256": "3b37605d302835322a2f8d55d7d000cbca81d532479e49de320d752cd3cf853d",
+   "url": "/_blob/2c23f4dc811027e9b6b89044513d93fb"
+  },
+  {
+   "name": "part032.zip",
+   "size": 24795979,
+   "sha256": "a66cb4ae73bf792bfc627b6ab5fdab32f983f5ee011ca42068c36a890a4e8bfc",
+   "url": "/_blob/c087f9cd9904967ce32e2fee0f935bcc"
+  }
+ ],
+ "extras": [
+  {
+   "name": "youtube_description.txt",
+   "label": "youtube_description.txt"
+  },
+  {
+   "name": "tags.txt",
+   "label": "tags.txt"
+  },
+  {
+   "name": "maduro-raid.srt.txt",
+   "label": "maduro-raid.srt"
+  },
+  {
+   "name": "CREDITS.txt",
+   "label": "CREDITS.txt"
+  }
+ ]
+}
