@@ -300,7 +300,9 @@ def build_audio(tl, total):
             groups.append([m, sc['start'], sc['end']])
     for gi, (m, s, e) in enumerate(groups):
         s0 = max(0, s - 1.5); e0 = e + 1.5
-        bed = A.music_bed(e0 - s0, m, pulse=(m in ('tension', 'dread')), seed=gi * 13, level=1.0)
+        mu = STYLE.get('music', {})
+        bed = A.music_bed(e0 - s0, m, bar=mu.get('bar', 8.0), pulse=(m in ('tension', 'dread')) and mu.get('pulse', True),
+                          seed=gi * 13 + mu.get('seed', 0), level=1.0, transpose=mu.get('transpose', 0), bright_mul=mu.get('bright', 1.0))
         A.place(music, bed, s0, STYLE['audio']['music_gain'])
     # sfx + ambience
     cache = {}

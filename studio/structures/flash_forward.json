@@ -1,0 +1,53 @@
+{
+ "about": "Open on the worst moment, jump back to the calm, climb back to it, then reveal what it meant.",
+ "cold_open": "Drop into the breaking moment mid-action (present tense, 3-5 lines), freeze, cut to the title.",
+ "chapter_names": "Short noun phrases: ONE: THE MAN WHO..., TWO: THE PLAN",
+ "device": "A recurring freeze-frame: the cold-open moment returns once per chapter, a little further along each time.",
+ "motif": "One object or sound that comes back (a clock, a radio call, a door) and finally pays off in the turn.",
+ "voice": "Calm, deliberate, short declarative lines. Let silences sit before the big lines.",
+ "ending": "Return to the cold-open image, now understood differently. Last line is a fact, not a moral.",
+ "chapters": [
+  {
+   "heading": "COLD OPEN",
+   "mood": "dread",
+   "stakes": null,
+   "beat": "break",
+   "hint": "(The moment everything breaks, in the first two or three lines.)"
+  },
+  {
+   "heading": "CHAPTER ONE: (WHO THEY WERE)",
+   "mood": "calm",
+   "stakes": 1,
+   "beat": "before",
+   "hint": "(The normal: who, where, why it mattered.)"
+  },
+  {
+   "heading": "CHAPTER TWO: (FIRST CRACK)",
+   "mood": "tension",
+   "stakes": 3,
+   "beat": null,
+   "hint": "(Each chapter costs more than the one before.)"
+  },
+  {
+   "heading": "CHAPTER THREE: (POINT OF NO RETURN)",
+   "mood": "tension",
+   "stakes": 6,
+   "beat": null,
+   "hint": "(Back at the cold-open moment, now with full context.)"
+  },
+  {
+   "heading": "CHAPTER FOUR: (THE TURN)",
+   "mood": "dread",
+   "stakes": 8,
+   "beat": "turn",
+   "hint": "(The idea that reframes everything, 70-85% in.)"
+  },
+  {
+   "heading": "EPILOGUE",
+   "mood": "sad",
+   "stakes": 9,
+   "beat": "land",
+   "hint": "(End on the peak. One last line, then black.)"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{"about": "Deep navy, coral marks with cyan data, dot grid, giant chapter numerals. Clean and modern.",
+ "style_overrides": {
+  "palette": {"BG": [8, 14, 30], "PANEL": [14, 24, 46], "INK": [234, 240, 250], "DIM": [128, 146, 176], "FAINT": [48, 64, 96],
+              "RED": [255, 110, 90], "AMBER": [255, 200, 90], "CYAN": [90, 210, 255],
+              "SEA": [9, 20, 44], "LAND": [28, 44, 76], "LAND_EDGE": [90, 120, 170]},
+  "fonts": {"sans": "Inter-", "mono": "JetBrainsMono", "display": "InterDisplay"},
+  "bg": {"pattern": "dots", "step": 48, "glow": [70, 110, 200], "glow_alpha": 55},
+  "chapter": "number", "grain": 3.0, "vignette": 0.35,
+  "photo": {"sat": 0.85, "dark": 0.9, "contrast": 1.08, "tint": [0.95, 1.0, 1.08]},
+  "music": {"transpose": 2, "bar": 7.0, "bright": 1.15},
+  "voice": "en-US-BrianNeural", "rate": "-4%"}}

@@ -1,0 +1,53 @@
+{
+ "about": "Question-led. The narrator is solving it with the viewer; every chapter opens a question and closes on a clue.",
+ "cold_open": "State the question nobody could answer, with the one piece of evidence that does not fit.",
+ "chapter_names": "Questions or exhibits: \"WHO SENT IT?\", \"EXHIBIT C: THE RECEIPT\"",
+ "device": "An evidence board: a running list or network card that grows by one item each chapter.",
+ "motif": "The unanswered question, repeated word for word, until the turn answers it.",
+ "voice": "First person plural (\"we\", \"let's look\"), curious and precise. Name every source on screen.",
+ "ending": "The answer, the evidence behind it, and what is still unknown, stated plainly.",
+ "chapters": [
+  {
+   "heading": "COLD OPEN",
+   "mood": "tension",
+   "stakes": null,
+   "beat": "break",
+   "hint": "(The question and the piece that does not fit.)"
+  },
+  {
+   "heading": "CHAPTER ONE: (WHAT WE KNEW)",
+   "mood": "calm",
+   "stakes": 1,
+   "beat": "before",
+   "hint": "(The official story, told straight.)"
+  },
+  {
+   "heading": "CHAPTER TWO: (THE FIRST CLUE)",
+   "mood": "tension",
+   "stakes": 3,
+   "beat": null,
+   "hint": "(A detail that breaks the official story.)"
+  },
+  {
+   "heading": "CHAPTER THREE: (FOLLOW THE ...)",
+   "mood": "tension",
+   "stakes": 5,
+   "beat": null,
+   "hint": "(Documents, money, timeline: the trail.)"
+  },
+  {
+   "heading": "CHAPTER FOUR: (THE ANSWER)",
+   "mood": "dread",
+   "stakes": 8,
+   "beat": "turn",
+   "hint": "(The clue that explains all the others.)"
+  },
+  {
+   "heading": "EPILOGUE",
+   "mood": "sad",
+   "stakes": 9,
+   "beat": "land",
+   "hint": "(What it cost, and the open question left.)"
+  }
+ ]
+}

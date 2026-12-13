@@ -12,7 +12,7 @@
   make.py package  <slug>           # thumbnails + tags.txt + title options from brief.json (fern/outlier look)
   make.py publish  <slug>           # split output/<slug>.mp4 into checksummed parts for the Downloads page
   make.py cleanup  <slug> [--all]   # delete images + build cache (keeps output/ unless --all)
-  make.py styles                    # list style presets
+  make.py styles                    # list style presets, looks and script structures (new rotates looks/structures/voices)
   make.py research                  # YouTube outliers (recent + all-time) -> research/outliers_<date>.md
 
 Slug = folder under studio/projects/. Each render step voices new/changed paragraphs first.
@@ -93,11 +93,66 @@ Write short, spoken sentences. Quotes in "double quotes" become quote cards, big
 """
 
 
+LOOKS = os.path.join(STUDIO, 'looks')
+STRUCTURES = os.path.join(STUDIO, 'structures')
+
+
+def _names(d):
+    return sorted(f[:-5] for f in os.listdir(d) if f.endswith('.json'))
+
+
+def _recent_choices(n=3):
+    """Looks, structures and voices of the n most recently created projects (older briefs count as ember/flash_forward)."""
+    briefs = []
+    for d in os.listdir(PROJECTS):
+        f = os.path.join(PROJECTS, d, 'brief.json')
+        if os.path.exists(f):
+            b = json.load(open(f))
+            briefs.append((b.get('created') or '', os.path.getmtime(f), b))
+    briefs.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    out = dict(look=[], structure=[], voice=[])
+    for _, _, b in briefs[:n]:
+        out['look'].append(b.get('look', 'ember'))
+        out['structure'].append(b.get('structure', 'flash_forward'))
+        out['voice'].append((b.get('style_overrides') or {}).get('voice', 'en-US-AndrewNeural'))
+    return out
+
+
+def _choose(options, avoid, seed):
+    """First option (in a seed-shuffled order) not used recently; least recently used if all were."""
+    import random
+    order = list(options); random.Random(seed).shuffle(order)
+    fresh = [o for o in order if o not in avoid]
+    if fresh:
+        return fresh[0]
+    return max(order, key=lambda o: avoid.index(o))  # oldest use
+
+
+def structure_template(title, style, minutes, words, sname, look):
+    st = json.load(open(os.path.join(STRUCTURES, sname + '.json')))
+    head = NARRATION_TEMPLATE.split('## COLD OPEN')[0].format(title=title, style=style, minutes=minutes, words=words)
+    head += (f'<!--\nSTRUCTURE: {sname}. {st["about"]}\n'
+             f'  Cold open:  {st["cold_open"]}\n  Chapters:   {st["chapter_names"]}\n'
+             f'  Device:     {st["device"]}\n  Motif:      {st["motif"]}\n  Voice:      {st["voice"]}\n'
+             f'  Ending:     {st["ending"]}\nLOOK: {look}. Keep the beats (before/break/climb/turn/land) and the fact rules.\n-->\n\n')
+    body = []
+    for c in st['chapters']:
+        meta = f'mood={c["mood"]}' + (f' stakes={c["stakes"]}' if c.get('stakes') else '')
+        body.append(f'## {c["heading"]}\n<!-- {meta} -->\n')
+        if c.get('beat'):
+            body.append(f'<!-- beat={c["beat"]} -->')
+        body.append(c['hint'] + '\n')
+    return head + '\n'.join(body)
+
+
 def cmd_new(argv):
-    import argparse
+    import argparse, datetime, hashlib
     ap = argparse.ArgumentParser(prog='make.py new')
     ap.add_argument('title'); ap.add_argument('--minutes', type=float, default=20); ap.add_argument('--style', default='fern')
     ap.add_argument('--subtitle', default=''); ap.add_argument('--slug')
+    ap.add_argument('--look', help=f'visual look ({", ".join(_names(LOOKS))}); default: rotate, avoiding the last 3 films')
+    ap.add_argument('--structure', help=f'script structure ({", ".join(_names(STRUCTURES))}); default: rotate')
+    ap.add_argument('--voice', help='edge-tts voice; default: the look\'s voice, rotated away from recent films')
     a = ap.parse_args(argv)
     slug = a.slug or slugify(a.title)
     p = os.path.join(PROJECTS, slug)
@@ -105,16 +160,32 @@ def cmd_new(argv):
         sys.exit(f'{p} already exists')
     if not os.path.exists(os.path.join(STUDIO, 'styles', a.style + '.json')):
         print(f'note: no style preset "{a.style}"; using defaults. Presets: {", ".join(list_styles())}')
+    recent = _recent_choices()
+    seed = int(hashlib.md5(slug.encode()).hexdigest()[:8], 16)
+    look = a.look or _choose(_names(LOOKS), recent['look'], seed)
+    structure = a.structure or _choose(_names(STRUCTURES), recent['structure'], seed + 1)
+    for kind, name, d in (('look', look, LOOKS), ('structure', structure, STRUCTURES)):
+        if not os.path.exists(os.path.join(d, name + '.json')):
+            sys.exit(f'no {kind} "{name}": {", ".join(_names(d))}')
+    ov = json.load(open(os.path.join(LOOKS, look + '.json')))['style_overrides']
+    voices = [json.load(open(os.path.join(LOOKS, l + '.json')))['style_overrides'].get('voice') for l in _names(LOOKS)]
+    if a.voice:
+        ov['voice'] = a.voice
+    elif ov.get('voice') in recent['voice']:
+        ov['voice'] = _choose([v for v in voices if v], recent['voice'], seed + 2)
     os.makedirs(os.path.join(p, 'assets', 'img'))
     _, st = style_of_dict(a.style)
     words = int(a.minutes * st.get('film_wpm', 150) * 0.9)
     brief = dict(title=a.title, subtitle=a.subtitle, slug=slug, minutes=a.minutes, style=a.style, description='',
-                 sources=[], credits=[], style_overrides={})
+                 created=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S'), look=look, structure=structure,
+                 sources=[], credits=[], style_overrides=ov)
     json.dump(brief, open(os.path.join(p, 'brief.json'), 'w'), indent=1)
-    open(os.path.join(p, 'narration.md'), 'w').write(NARRATION_TEMPLATE.format(title=a.title, style=a.style, minutes=a.minutes, words=words))
+    open(os.path.join(p, 'narration.md'), 'w').write(structure_template(a.title, a.style, a.minutes, words, structure, look))
     json.dump(dict(beats=dict(ending='', before='', **{'break': ''}, climb='', turn='', land=''), paras={}),
               open(os.path.join(p, 'beats.json'), 'w'), indent=1)
-    print(f'created {p}\n  target: {a.minutes:g} min ~ {words} words | style: {a.style} | voice: {st.get("voice")}')
+    print(f'created {p}\n  target: {a.minutes:g} min ~ {words} words | style: {a.style}\n'
+          f'  look: {look} | structure: {structure} | voice: {ov.get("voice")} {ov.get("rate", "")}\n'
+          f'  (recent films used looks {recent["look"]}, structures {recent["structure"]})')
 
 
 def style_of_dict(name):
@@ -208,6 +279,13 @@ def main():
     if c == 'styles':
         for s in list_styles():
             print(f'{s:12} {json.load(open(os.path.join(STUDIO, "styles", s + ".json"))).get("about", "")}')
+        print('\nLOOKS (visual identity, rotated per film; --look to force)')
+        for s in _names(LOOKS):
+            print(f'  {s:14} {json.load(open(os.path.join(LOOKS, s + ".json"))).get("about", "")}')
+        print('\nSTRUCTURES (script shape, rotated per film; --structure to force)')
+        for s in _names(STRUCTURES):
+            print(f'  {s:14} {json.load(open(os.path.join(STRUCTURES, s + ".json"))).get("about", "")}')
+        print('\nRecent films:', _recent_choices())
         return 0
     if not rest:
         sys.exit(f'usage: make.py {c} <slug>')

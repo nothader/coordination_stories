@@ -1,0 +1,53 @@
+{
+ "about": "Dramatic irony: start with an ordinary day the viewer knows is not ordinary; climb through small normal details.",
+ "cold_open": "One plain, specific detail of the morning, then a single line that tells the viewer what is coming.",
+ "chapter_names": "Plain and human: \"A TUESDAY\", \"THE SHIFT\", \"THE CALL\"",
+ "device": "Stat or clock cards that track something mundane (temperature, passengers, coffee orders) that turns ominous.",
+ "motif": "An ordinary object or habit from the first scene that returns in the last.",
+ "voice": "Warm and close, present tense, small details. Keep the dread under the surface.",
+ "ending": "Return to the ordinary object; land on the people.",
+ "chapters": [
+  {
+   "heading": "COLD OPEN",
+   "mood": "calm",
+   "stakes": null,
+   "beat": "break",
+   "hint": "(The ordinary detail, then the line that warns the viewer.)"
+  },
+  {
+   "heading": "CHAPTER ONE: (AN ORDINARY DAY)",
+   "mood": "calm",
+   "stakes": 1,
+   "beat": "before",
+   "hint": "(People, routine, what they cared about.)"
+  },
+  {
+   "heading": "CHAPTER TWO: (SMALL THINGS)",
+   "mood": "tension",
+   "stakes": 3,
+   "beat": null,
+   "hint": "(Small things that were not small.)"
+  },
+  {
+   "heading": "CHAPTER THREE: (THE MOMENT)",
+   "mood": "dread",
+   "stakes": 7,
+   "beat": null,
+   "hint": "(When the ordinary breaks.)"
+  },
+  {
+   "heading": "CHAPTER FOUR: (WHY)",
+   "mood": "dread",
+   "stakes": 8,
+   "beat": "turn",
+   "hint": "(The cause, reframing the small things.)"
+  },
+  {
+   "heading": "EPILOGUE",
+   "mood": "sad",
+   "stakes": 9,
+   "beat": "land",
+   "hint": "(The ordinary object; the people.)"
+  }
+ ]
+}

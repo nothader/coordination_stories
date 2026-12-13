@@ -1,0 +1,53 @@
+{
+ "about": "The story told against a clock. Every chapter is a timestamp; the gaps between them shrink.",
+ "cold_open": "A countdown readout and the last calm sentence before zero (\"At 3:41 a.m., everything was still normal.\").",
+ "chapter_names": "Timestamps or T-minus: \"T-MINUS 90 DAYS\", \"03:41\", \"02:17 A.M.\"",
+ "device": "Use clock / timeline cards at every chapter start; the time between chapters gets shorter (days, hours, minutes, seconds).",
+ "motif": "The clock itself. Say the time aloud at each chapter start.",
+ "voice": "Clipped, present tense inside the final hours. Sentences get shorter as time runs out.",
+ "ending": "Zero, then the aftermath measured in years (\"Four years later...\") and a final timestamp.",
+ "chapters": [
+  {
+   "heading": "COLD OPEN",
+   "mood": "dread",
+   "stakes": null,
+   "beat": "break",
+   "hint": "(The final minute before zero, stopped one line short.)"
+  },
+  {
+   "heading": "(T-MINUS MONTHS)",
+   "mood": "calm",
+   "stakes": 1,
+   "beat": "before",
+   "hint": "(How it looked when there was plenty of time.)"
+  },
+  {
+   "heading": "(T-MINUS DAYS)",
+   "mood": "tension",
+   "stakes": 3,
+   "beat": null,
+   "hint": "(The warnings nobody added up.)"
+  },
+  {
+   "heading": "(T-MINUS HOURS)",
+   "mood": "tension",
+   "stakes": 6,
+   "beat": null,
+   "hint": "(Decisions that could no longer be undone.)"
+  },
+  {
+   "heading": "(T-MINUS MINUTES)",
+   "mood": "dread",
+   "stakes": 8,
+   "beat": "turn",
+   "hint": "(The reveal of why the clock was running at all.)"
+  },
+  {
+   "heading": "(AFTER ZERO)",
+   "mood": "sad",
+   "stakes": 9,
+   "beat": "land",
+   "hint": "(The cost, then a last timestamp and black.)"
+  }
+ ]
+}

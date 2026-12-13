@@ -21,7 +21,7 @@ When the user only says **"new video"** (or similar, with no topic), do the whol
    Never another channel's title, script or framing - the topic, told our way.
 3. Length 25-40 min (default 32; longer only if the story holds it), style `fern`.
 4. Run sections 0-8 below to the end: render, package (thumbnails, tags, titles), the film's own
-   Downloads page, cleanup, commit and push. Then send ONE message: the topic and why (outlier numbers),
+   Downloads page, cleanup, commit and push. Then send ONE message: the topic and why (outlier numbers), the look and structure used,
    the download link, and the thumbnails. Do not stop for confirmation in between.
 
 ## 0. Set up
@@ -31,6 +31,20 @@ python3 studio/make.py new "<Title>" --minutes <N> --style <style> --subtitle "<
 ```
 This creates `studio/projects/<slug>/` with `brief.json`, `narration.md` (template + word target),
 `beats.json`. Fill `brief.json`: `description` (one line for YouTube), `sources` (list), `credits`.
+
+### Every film looks and reads differently (same foundation)
+`new` picks a **look** (`studio/looks/*.json`: palette, map colours, fonts, background pattern, chapter-card
+variant, photo grade, grain, music key and tempo, voice) and a **script structure** (`studio/structures/*.json`:
+cold-open recipe, chapter naming, signature device, motif, narration voice, ending), rotating away from
+the last 3 films, and a voice not used recently. `--look`, `--structure`, `--voice` force one when the topic
+clearly suits it (archive for old history, signal for hacks/money trails, arctic for disasters at sea or
+in the mountains, dossier for scams/cults/courts, two_threads for chases, countdown for time-critical
+events, investigation for mysteries). The structure's notes are at the top of `narration.md`; the skeleton
+chapters follow it. Fixed in every film, whatever the look and structure: the beat sheet (before, break in
+the first 30 s, climbing stakes, turn at 70-85 %, land on the peak), facts and sources, free-licence images.
+Also vary inside the film, never copy the last film's patterns: a different kind of hook (question, number,
+quote, sound, image), different sentence rhythm, and a different mix of graphics (lean on the structure's
+device: clocks for countdown, network/people cards for dossier, split maps for two_threads).
 
 ## 1. Research (facts first)
 - Read the primary sources (Wikipedia + its references, official reports, court records). Note dates,
@@ -47,12 +61,16 @@ were: open on the opposite of the ending), `break` (interrupt the normal; in the
 
 ## 3. Script (`narration.md`)
 - Words = minutes x style `film_wpm` x 0.9 (make.py prints the target). `make.py status <slug>` checks it.
-- `## COLD OPEN` (the break moment, flash-forward), chapters `## CHAPTER ONE: TITLE`, `## EPILOGUE`.
+- `## COLD OPEN` first, then the chapters the structure names (e.g. `## CHAPTER ONE: TITLE`, `## FILE 01: NAME`,
+  `## T-MINUS DAYS`), then the last section (`## EPILOGUE`, `## CASE STATUS`, ...). Follow the structure's
+  cold-open recipe, device, motif and ending; write in its narration voice.
 - Under each heading: `<!-- mood=calm|hope|sad|tension|dread stakes=1-10 -->`; stakes rise until the turn.
 - Above beat paragraphs: `<!-- beat=break -->`, `before`, `turn`, `land`.
 - One paragraph = one narration clip: 1-3 short spoken sentences. "Quoted lines" become quote cards;
   big numbers become counting stat cards; short punchy sentences become red on-photo labels.
 - Fact-check the finished script against the sources once more.
+- In `scenes.py`, chapter cards take their design from the look (rule, number, timecode, stamp); don't
+  hard-code colours: use the named colours (red, amber, cyan, white, dim), which the look remaps.
 
 ## 4. Images (free licences only)
 ```

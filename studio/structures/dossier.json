@@ -1,0 +1,53 @@
+{
+ "about": "Built as a file: each chapter is one person, place or document, opened like a case file.",
+ "cold_open": "Open the file: a name, a date, a redacted line, and the single fact that makes it a story.",
+ "chapter_names": "\"FILE 01: (NAME)\", \"FILE 02: (THE COMPANY)\", \"FILE 03: (THE MONEY)\"",
+ "device": "A people / network card that adds the new file to the web each chapter.",
+ "motif": "The redacted line from the cold open; revealed in the turn.",
+ "voice": "Dry, exact, slightly ironic. Numbers and dates said in full.",
+ "ending": "Close the file: status of every person, the last one is the sting.",
+ "chapters": [
+  {
+   "heading": "COLD OPEN",
+   "mood": "tension",
+   "stakes": null,
+   "beat": "break",
+   "hint": "(The file, the redacted line, the fact.)"
+  },
+  {
+   "heading": "FILE 01: (THE MAIN PERSON)",
+   "mood": "calm",
+   "stakes": 1,
+   "beat": "before",
+   "hint": "(Who they were before.)"
+  },
+  {
+   "heading": "FILE 02: (THE ORGANISATION / PLACE)",
+   "mood": "tension",
+   "stakes": 3,
+   "beat": null,
+   "hint": "(How the machine worked.)"
+  },
+  {
+   "heading": "FILE 03: (THE MONEY / THE EVIDENCE)",
+   "mood": "tension",
+   "stakes": 6,
+   "beat": null,
+   "hint": "(What it was really for.)"
+  },
+  {
+   "heading": "FILE 04: (THE REDACTED LINE)",
+   "mood": "dread",
+   "stakes": 8,
+   "beat": "turn",
+   "hint": "(Unredact it.)"
+  },
+  {
+   "heading": "CASE STATUS",
+   "mood": "sad",
+   "stakes": 9,
+   "beat": "land",
+   "hint": "(Where everyone is now; the last status is the sting.)"
+  }
+ ]
+}

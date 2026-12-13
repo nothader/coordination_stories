@@ -1,0 +1,11 @@
+{"about": "Cold slate blue, desaturated photos, one orange accent, thin rules. For disasters, weather, sea and mountains.",
+ "style_overrides": {
+  "palette": {"BG": [14, 18, 22], "PANEL": [24, 30, 36], "INK": [238, 242, 245], "DIM": [140, 152, 162], "FAINT": [64, 74, 84],
+              "RED": [255, 122, 40], "AMBER": [255, 190, 80], "CYAN": [150, 210, 235],
+              "SEA": [16, 26, 34], "LAND": [46, 54, 60], "LAND_EDGE": [120, 134, 144]},
+  "fonts": {"sans": "Inter-", "mono": "JetBrainsMono", "display": "InterDisplay"},
+  "bg": {"pattern": "lines", "step": 90, "alpha": 8, "glow": [110, 140, 170], "glow_alpha": 35},
+  "chapter": "rule", "grain": 4.0, "vignette": 0.45,
+  "photo": {"sat": 0.5, "dark": 0.9, "contrast": 1.05, "tint": [0.94, 1.0, 1.07]},
+  "music": {"transpose": 3, "bar": 10.0, "bright": 0.85},
+  "voice": "en-GB-ThomasNeural", "rate": "-6%"}}

@@ -2,7 +2,7 @@
 
 ctx has: dur, spec (dict), T(x) time resolver, frame index, etc.
 """
-import math, json, os
+import math, json, os, re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from gfx import *
@@ -15,20 +15,31 @@ _bg_cache = {}
 
 
 def dark_bg(style='plain'):
+    """Background for graphics. The look sets the pattern (grid / dots / lines / none) and the glow colour."""
     if style in _bg_cache:
         return _bg_cache[style].copy()
+    bgs = STYLE.get('bg', {})
     im = Image.new('RGBA', (W, H), BG + (255,))
     d = ImageDraw.Draw(im)
     if style in ('grid', 'diagram'):
-        for x in range(0, W, 60):
-            d.line([(x, 0), (x, H)], fill=(255, 255, 255, 9 if x % 240 else 16), width=1)
-        for y in range(0, H, 60):
-            d.line([(0, y), (W, y)], fill=(255, 255, 255, 9 if y % 240 else 16), width=1)
+        pat, step, a1, a2 = bgs.get('pattern', 'grid'), bgs.get('step', 60), bgs.get('alpha', 9), bgs.get('alpha_major', 16)
+        if pat == 'grid':
+            for x in range(0, W, step):
+                d.line([(x, 0), (x, H)], fill=(255, 255, 255, a1 if x % (step * 4) else a2), width=1)
+            for y in range(0, H, step):
+                d.line([(0, y), (W, y)], fill=(255, 255, 255, a1 if y % (step * 4) else a2), width=1)
+        elif pat == 'dots':
+            for x in range(step // 2, W, step):
+                for y in range(step // 2, H, step):
+                    d.ellipse([x - 1.5, y - 1.5, x + 1.5, y + 1.5], fill=(255, 255, 255, a2 + 10))
+        elif pat == 'lines':
+            for y in range(0, H, step):
+                d.line([(0, y), (W, y)], fill=(255, 255, 255, a1), width=1)
     # soft radial light
     glow = Image.new('L', (W, H), 0)
-    ImageDraw.Draw(glow).ellipse([W * 0.15, -H * 0.4, W * 0.85, H * 0.9], fill=40)
+    ImageDraw.Draw(glow).ellipse([W * 0.15, -H * 0.4, W * 0.85, H * 0.9], fill=bgs.get('glow_alpha', 40))
     glow = glow.filter(ImageFilter.GaussianBlur(220))
-    light = Image.new('RGBA', (W, H), (60, 90, 120, 0)); light.putalpha(glow)
+    light = Image.new('RGBA', (W, H), tuple(bgs.get('glow', (60, 90, 120))) + (0,)); light.putalpha(glow)
     im.alpha_composite(light)
     _bg_cache[style] = im
     return im.copy()
@@ -128,23 +139,49 @@ def draw_annotation(L, a, t, ctx, P):
 # CHAPTER CARD
 # =====================================================================================
 def r_chapter(ctx, t):
+    """Chapter card. The look picks the variant: rule (default), number (giant numeral), timecode, stamp."""
     s = ctx.spec
-    im = dark_bg('plain')
+    variant = STYLE.get('chapter', 'rule')
+    im = dark_bg('grid' if variant == 'timecode' else 'plain')
     L = new_layer(); d = ImageDraw.Draw(L)
     fade = 1 - ease(prog(t, ctx.dur - 0.6, 0.6))
-    p1 = ease_out(prog(t, 0.2, 0.9))
-    num = s.get('num', '')
-    draw_text(L, (W / 2, H / 2 - 90), num.upper(), size=30, weight='Medium', color=RED, alpha=p1 * fade,
-              anchor='mm', tracking=10, mono=True)
-    lw = 520 * ease_out(prog(t, 0.5, 1.0))
-    d.line([(W / 2 - lw, H / 2 - 50), (W / 2 + lw, H / 2 - 50)], fill=rgba(FAINT, fade), width=2)
-    p2 = ease_out(prog(t, 0.8, 1.0))
-    title = s['title']
-    draw_text(L, (W / 2, H / 2 + 30 + 20 * (1 - p2)), title, size=96 if len(title) < 22 else 76, weight='Bold',
-              alpha=p2 * fade, anchor='mm')
-    if s.get('sub'):
-        draw_text(L, (W / 2, H / 2 + 130), s['sub'], size=30, color=DIM, alpha=ease(prog(t, 1.4, 0.8)) * fade,
-                  anchor='mm')
+    p1 = ease_out(prog(t, 0.2, 0.9)); p2 = ease_out(prog(t, 0.8, 1.0))
+    num, title = s.get('num', ''), s['title']
+    tsize = 96 if len(title) < 22 else 76
+    words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen']
+    n = next((i + 1 for i, w in enumerate(words) if num.lower().endswith(' ' + w)), None)
+    if n is None and re.search(r'(\d+)\s*$', num):
+        n = int(re.search(r'(\d+)\s*$', num).group(1))
+    if variant == 'number' and n:
+        draw_text(L, (300, H / 2 + 40), f'{n:02d}', size=420, weight='Black', color=RED, alpha=0.9 * p1 * fade, anchor='lm', display=True)
+        d.line([(300 + 560 * p1, H / 2 - 110), (300 + 560 * p1, H / 2 + 170)], fill=rgba(FAINT, fade), width=3)
+        draw_text(L, (930, H / 2 + 10 + 20 * (1 - p2)), title, size=tsize - 10, weight='Bold', alpha=p2 * fade, anchor='lm', display=True)
+        if s.get('sub'):
+            draw_text(L, (930, H / 2 + 90), s['sub'], size=30, color=DIM, alpha=ease(prog(t, 1.4, 0.8)) * fade, anchor='lm')
+    elif variant == 'timecode':
+        tc = f"{(n or 0):02d}:00:00" if n else num.upper()
+        draw_text(L, (140, 150), tc, size=40, weight='Bold', color=RED, alpha=p1 * fade, mono=True)
+        draw_text(L, (140, 205), num.upper(), size=24, color=DIM, alpha=p1 * fade, mono=True, tracking=6)
+        draw_text(L, (140, H / 2 + 60), title.upper(), size=tsize + 10, weight='Black', alpha=p2 * fade, anchor='lm', display=True)
+        d.rectangle([140, H / 2 + 140, 140 + 900 * ease_out(prog(t, 0.6, 1.2)), H / 2 + 148], fill=rgba(RED, fade))
+    elif variant == 'stamp':
+        draw_text(L, (W / 2, H / 2 - 120), num.upper(), size=28, weight='Bold', color=INK, alpha=0.7 * p1 * fade, anchor='mm', mono=True, tracking=12)
+        tw = font(tsize, 'Bold', False, True).getlength(title.upper()) + 80
+        box = [W / 2 - tw / 2, H / 2 - 60, W / 2 + tw / 2, H / 2 + 80]
+        d.rectangle(box, outline=rgba(RED, p2 * fade), width=5)
+        draw_text(L, (W / 2, H / 2 + 10), title.upper(), size=tsize, weight='Bold', color=RED, alpha=p2 * fade, anchor='mm', display=True)
+        if s.get('sub'):
+            draw_text(L, (W / 2, H / 2 + 140), s['sub'], size=30, color=DIM, alpha=ease(prog(t, 1.4, 0.8)) * fade, anchor='mm')
+    else:
+        draw_text(L, (W / 2, H / 2 - 90), num.upper(), size=30, weight='Medium', color=RED, alpha=p1 * fade,
+                  anchor='mm', tracking=10, mono=True)
+        lw = 520 * ease_out(prog(t, 0.5, 1.0))
+        d.line([(W / 2 - lw, H / 2 - 50), (W / 2 + lw, H / 2 - 50)], fill=rgba(FAINT, fade), width=2)
+        draw_text(L, (W / 2, H / 2 + 30 + 20 * (1 - p2)), title, size=tsize, weight='Bold',
+                  alpha=p2 * fade, anchor='mm', display=True)
+        if s.get('sub'):
+            draw_text(L, (W / 2, H / 2 + 130), s['sub'], size=30, color=DIM, alpha=ease(prog(t, 1.4, 0.8)) * fade,
+                      anchor='mm')
     im.alpha_composite(L)
     return im
 
@@ -152,10 +189,10 @@ def r_chapter(ctx, t):
 # =====================================================================================
 # TITLE (main title)
 # =====================================================================================
-def fit_size(text, size, maxw, weight='Regular', tracking=0, floor=48):
+def fit_size(text, size, maxw, weight='Regular', tracking=0, floor=48, display=False):
     """Largest font size <= size at which text (with tracking) fits in maxw pixels."""
     while size > floor:
-        f = font(size, weight)
+        f = font(size, weight, False, display)
         if f.getlength(text) + tracking * max(0, len(text) - 1) <= maxw:
             break
         size -= 6
@@ -174,7 +211,7 @@ def r_title(ctx, t):
     fade = 1 - ease(prog(t, ctx.dur - 1.0, 1.0))
     p = ease_out(prog(t, 0.5, 1.6))
     trk = int(30 * (1 - p) + 18)
-    draw_text(L, (W / 2, H / 2 - 20), s['title'], size=fit_size(s['title'], 190, W - 240, 'Black', 18), weight='Black',
+    draw_text(L, (W / 2, H / 2 - 20), s['title'], size=fit_size(s['title'], 190, W - 240, 'Black', 18, display=True), weight='Black', display=True,
               alpha=p * fade, anchor='mm', tracking=trk)
     draw_text(L, (W / 2, H / 2 + 110), s.get('sub', ''), size=34, weight='Medium', color=DIM,
               alpha=ease(prog(t, 1.6, 1.0)) * fade, anchor='mm', tracking=6)
@@ -389,11 +426,12 @@ def r_map(ctx, t):
     d = ImageDraw.Draw(img)
     lo0, lo1, la0, la1 = v.bounds()
     step = 1.0 if v.span > 4 else (0.1 if v.span > 0.6 else 0.01)
+    pat = STYLE.get('bg', {}).get('map_grid', STYLE.get('bg', {}).get('pattern', 'grid'))  # grid | lines | none
     g = math.floor(lo0 / step) * step
-    while g < lo1:
+    while g < lo1 and pat == 'grid':
         x, _ = v(g, 0); d.line([(x, 0), (x, H)], fill=(255, 255, 255, 10)); g += step
     g = math.floor(la0 / step) * step
-    while g < la1:
+    while g < la1 and pat in ('grid', 'lines'):
         _, y = v(0, g); d.line([(0, y), (W, y)], fill=(255, 255, 255, 10)); g += step
     draw_land(img, v, 0)
     L = new_layer()

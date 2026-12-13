@@ -1,0 +1,11 @@
+{"about": "Green-black terminal, mono-heavy labels, timecode chapters. For hacks, leaks, surveillance, money trails.",
+ "style_overrides": {
+  "palette": {"BG": [6, 12, 9], "PANEL": [12, 22, 16], "INK": [222, 240, 228], "DIM": [120, 150, 132], "FAINT": [44, 66, 52],
+              "RED": [255, 80, 70], "AMBER": [230, 220, 80], "CYAN": [90, 240, 170], "GREEN": [90, 240, 140],
+              "SEA": [7, 16, 12], "LAND": [22, 40, 30], "LAND_EDGE": [70, 130, 96]},
+  "fonts": {"sans": "Inter-", "mono": "JetBrainsMono", "display": "JetBrainsMono"},
+  "bg": {"pattern": "grid", "step": 40, "alpha": 8, "alpha_major": 18, "glow": [40, 140, 90], "glow_alpha": 40},
+  "chapter": "timecode", "grain": 6.0, "vignette": 0.5,
+  "photo": {"sat": 0.6, "dark": 0.86, "contrast": 1.1, "tint": [0.95, 1.04, 0.98]},
+  "music": {"transpose": -3, "bar": 6.0, "bright": 0.9},
+  "voice": "en-US-ChristopherNeural", "rate": "-3%"}}

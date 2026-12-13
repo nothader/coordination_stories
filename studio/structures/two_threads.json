@@ -1,0 +1,53 @@
+{
+ "about": "Two lines of the story (two people, two places, hunter and hunted) cut back and forth until they meet.",
+ "cold_open": "One line from each thread, same moment, different places. End on the instant before they collide.",
+ "chapter_names": "Named after the thread: \"THE PILOT\", \"THE TOWER\", alternating; the last chapter joins both names.",
+ "device": "A split map or two-lane timeline that shows where each thread is; it narrows as they converge.",
+ "motif": "A shared clock or place that both threads keep passing.",
+ "voice": "Match each thread's mood: one cool and procedural, one human and close.",
+ "ending": "The two threads become one; land on what one side never knew.",
+ "chapters": [
+  {
+   "heading": "COLD OPEN",
+   "mood": "dread",
+   "stakes": null,
+   "beat": "break",
+   "hint": "(Thread A, thread B, the moment before they meet.)"
+  },
+  {
+   "heading": "CHAPTER ONE: (THREAD A)",
+   "mood": "calm",
+   "stakes": 1,
+   "beat": "before",
+   "hint": "(Who A is and what they want.)"
+  },
+  {
+   "heading": "CHAPTER TWO: (THREAD B)",
+   "mood": "calm",
+   "stakes": 2,
+   "beat": null,
+   "hint": "(Who B is, unaware of A.)"
+  },
+  {
+   "heading": "CHAPTER THREE: (A, CLOSER)",
+   "mood": "tension",
+   "stakes": 5,
+   "beat": null,
+   "hint": "(Cut between them faster.)"
+  },
+  {
+   "heading": "CHAPTER FOUR: (WHERE THEY MEET)",
+   "mood": "dread",
+   "stakes": 8,
+   "beat": "turn",
+   "hint": "(The collision, and what it means.)"
+  },
+  {
+   "heading": "EPILOGUE",
+   "mood": "sad",
+   "stakes": 9,
+   "beat": "land",
+   "hint": "(What one side never knew.)"
+  }
+ ]
+}

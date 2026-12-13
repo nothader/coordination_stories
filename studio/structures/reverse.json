@@ -1,0 +1,53 @@
+{
+ "about": "Start at the end state (the wreck, the verdict, the empty house), then peel back one layer per chapter.",
+ "cold_open": "The aftermath in plain facts, and the question \"how does anyone end up here?\"",
+ "chapter_names": "Going backwards: \"THE VERDICT\", \"ONE YEAR EARLIER\", \"FIVE YEARS EARLIER\"",
+ "device": "A timeline card that rewinds at each chapter start; the date counts backwards.",
+ "motif": "One object found in the aftermath, traced back to where it came from.",
+ "voice": "Reflective. Each chapter ends on a \"but to understand that, we have to go back further.\"",
+ "ending": "The very first decision, small and ordinary; land on how little it took.",
+ "chapters": [
+  {
+   "heading": "COLD OPEN",
+   "mood": "sad",
+   "stakes": null,
+   "beat": "break",
+   "hint": "(The aftermath, plainly.)"
+  },
+  {
+   "heading": "CHAPTER ONE: (THE END)",
+   "mood": "tension",
+   "stakes": 2,
+   "beat": "before",
+   "hint": "(The final state, in detail; who they had been.)"
+  },
+  {
+   "heading": "CHAPTER TWO: (EARLIER)",
+   "mood": "tension",
+   "stakes": 4,
+   "beat": null,
+   "hint": "(The step that led to it.)"
+  },
+  {
+   "heading": "CHAPTER THREE: (EARLIER STILL)",
+   "mood": "tension",
+   "stakes": 6,
+   "beat": null,
+   "hint": "(The choice behind that step.)"
+  },
+  {
+   "heading": "CHAPTER FOUR: (THE FIRST DECISION)",
+   "mood": "dread",
+   "stakes": 8,
+   "beat": "turn",
+   "hint": "(The origin; it reframes everything.)"
+  },
+  {
+   "heading": "EPILOGUE",
+   "mood": "sad",
+   "stakes": 9,
+   "beat": "land",
+   "hint": "(How little it took. Black.)"
+  }
+ ]
+}

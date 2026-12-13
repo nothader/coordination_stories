@@ -1,0 +1,10 @@
+{"about": "Near-black with red/amber marks, 60 px grid, Inter. The original fern look.",
+ "style_overrides": {
+  "palette": {"BG": [9, 12, 16], "PANEL": [16, 21, 28], "RED": [255, 64, 54], "AMBER": [255, 178, 36], "CYAN": [80, 200, 255],
+              "SEA": [11, 22, 32], "LAND": [34, 44, 52], "LAND_EDGE": [88, 104, 116]},
+  "fonts": {"sans": "Inter-", "mono": "JetBrainsMono", "display": "InterDisplay"},
+  "bg": {"pattern": "grid", "glow": [60, 90, 120]},
+  "chapter": "rule", "grain": 5.0, "vignette": 0.42,
+  "photo": {"sat": 0.8, "dark": 0.9, "contrast": 1.06, "tint": [0.98, 1.0, 1.04]},
+  "music": {"transpose": 0, "bar": 8.0, "bright": 1.0},
+  "voice": "en-US-AndrewNeural", "rate": "-6%"}}

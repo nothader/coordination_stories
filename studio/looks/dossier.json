@@ -1,0 +1,11 @@
+{"about": "Charcoal, crimson and highlighter-yellow marks, no grid, stamped chapter titles. For scams, cults, courtrooms, people stories.",
+ "style_overrides": {
+  "palette": {"BG": [17, 17, 18], "PANEL": [28, 28, 30], "INK": [244, 242, 236], "DIM": [150, 148, 142], "FAINT": [70, 70, 72],
+              "RED": [228, 44, 72], "AMBER": [250, 214, 40], "CYAN": [120, 190, 255],
+              "SEA": [20, 20, 22], "LAND": [48, 48, 50], "LAND_EDGE": [120, 118, 112]},
+  "fonts": {"sans": "Inter-", "mono": "JetBrainsMono", "display": "InterDisplay"},
+  "bg": {"pattern": "none", "glow": [120, 110, 80], "glow_alpha": 30},
+  "chapter": "stamp", "grain": 5.0, "vignette": 0.4,
+  "photo": {"sat": 0.7, "dark": 0.9, "contrast": 1.08, "tint": [1.02, 1.0, 0.96]},
+  "music": {"transpose": 5, "bar": 8.0, "bright": 1.05},
+  "voice": "en-AU-WilliamMultilingualNeural", "rate": "-5%"}}

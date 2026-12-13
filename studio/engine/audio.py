@@ -297,13 +297,14 @@ def pad_voice(freq, n, bright=1.0, seed=0):
     return x
 
 
-def music_bed(dur, mood='calm', bar=8.0, pulse=False, seed=0, level=1.0):
-    """Generate a stereo music bed of given mood and duration."""
+def music_bed(dur, mood='calm', bar=8.0, pulse=False, seed=0, level=1.0, transpose=0, bright_mul=1.0):
+    """Generate a stereo music bed of given mood and duration (transpose in semitones; the look sets it)."""
     n = int(dur * SR)
     out = np.zeros((n, 2))
     prog = CHORDS[mood]
     nb = int(np.ceil(dur / bar)) + 1
-    bright = {'calm': 0.6, 'tension': 0.5, 'dread': 0.25, 'hope': 1.0, 'sad': 0.45}[mood]
+    bright = {'calm': 0.6, 'tension': 0.5, 'dread': 0.25, 'hope': 1.0, 'sad': 0.45}[mood] * bright_mul
+    base = BASE_D * 2 ** (transpose / 12)
     for b in range(nb):
         root, iv = prog[b % len(prog)]
         start = int(b * bar * SR)
@@ -311,7 +312,7 @@ def music_bed(dur, mood='calm', bar=8.0, pulse=False, seed=0, level=1.0):
         if start >= n:
             break
         seg = np.zeros(L)
-        rf = BASE_D * 2 ** (NOTE[root] / 12)
+        rf = base * 2 ** (NOTE[root] / 12)
         for k, i in enumerate(iv):
             f = rf * 2 ** (i / 12) * 2  # pad octave
             seg += pad_voice(f, L, bright, seed + b * 10 + k) * 0.18
@@ -329,7 +330,7 @@ def music_bed(dur, mood='calm', bar=8.0, pulse=False, seed=0, level=1.0):
         step = bar / 4
         for k in range(int(dur / step)):
             root, iv = prog[int(k * step / bar) % len(prog)]
-            rf = BASE_D * 2 ** (NOTE[root] / 12) * 4
+            rf = base * 2 ** (NOTE[root] / 12) * 4
             f = rf * 2 ** (r.choice(iv) / 12) * (2 if r.random() < 0.3 else 1)
             ln = int(2.5 * SR); tt = np.arange(ln) / SR
             note = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt)) * np.exp(-tt * 2.2) * 0.12

@@ -1,5 +1,5 @@
 """Drawing primitives for the documentary renderer (PIL based, 1920x1080)."""
-import math, json, os, random
+import math, json, os, random, re
 from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -26,19 +26,43 @@ def _find(prefix):
                     yield os.path.join(root, f)
 
 
+_FONTS = STYLE.get('fonts', {})
+_HEAVY = {'Black': ['Black', 'ExtraBold', 'Bold'], 'ExtraBold': ['ExtraBold', 'Bold'], 'SemiBold': ['SemiBold', 'Bold'],
+          'Medium': ['Medium', 'Regular'], 'Light': ['Light', 'Regular']}
+
+
+def _pick(cands, weight):
+    """Exact weight, then the nearest heavier/lighter one the family has, then Regular (files like DejaVuSerif.ttf)."""
+    for w in _HEAVY.get(weight, [weight]) + ['Regular']:
+        hit = [c for c in cands if re.search(rf'[-_]{w}\.(ttf|otf)$', os.path.basename(c))]
+        if hit:
+            return hit[0]
+    plain = [c for c in cands if not re.search(r'(Bold|Italic|Oblique|Light|Medium|Black|Thin)', os.path.basename(c))]
+    return (plain or cands)[0]
+
+
+def _family(prefix, exclude=('Italic', 'Oblique')):
+    return sorted(c for c in _find(prefix) if not any(x in os.path.basename(c) for x in exclude))
+
+
 def _find_mono():
-    return _find('JetBrainsMono')
+    return _find(_FONTS.get('mono', 'JetBrainsMono'))
 
 
 @lru_cache(None)
-def font(size, weight='Regular', mono=False):
+def font(size, weight='Regular', mono=False, display=False):
+    """Sans (body/labels), mono (chips, data) and display (titles) families come from the style's 'fonts'.
+    A family missing on this machine falls back to Inter / JetBrains Mono."""
     if mono:
-        cands = sorted(_find_mono())
-        pick = [c for c in cands if f'-{weight}.' in c] or [c for c in cands if '-Regular.' in c] or cands
-        return ImageFont.truetype(pick[0], size)
-    cands = sorted(c for c in _find('Inter-') if 'Display' not in c and 'Italic' not in c)
-    pick = [c for c in cands if f'-{weight}.' in c] or [c for c in cands if '-Regular.' in c] or cands
-    return ImageFont.truetype(pick[0], size)
+        cands = _family(_FONTS.get('mono', 'JetBrainsMono')) or _family('JetBrainsMono')
+    elif display and _FONTS.get('display') and _family(_FONTS['display']):
+        cands = _family(_FONTS['display'])
+    else:
+        pre = _FONTS.get('sans', 'Inter-')
+        cands = _family(pre, ('Italic', 'Oblique') + (('Display',) if pre == 'Inter-' else ()))
+        if not cands:
+            cands = _family('Inter-', ('Italic', 'Oblique', 'Display'))
+    return ImageFont.truetype(_pick(cands, weight), size)
 
 
 # ---- easing --------------------------------------------------------------------------
@@ -85,7 +109,7 @@ _GRAIN = [(_rng.normal(0, 1, (H // 2, W // 2)).astype(np.float32)) for _ in rang
 def vignette():
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     d = np.sqrt(((x - W / 2) / (W / 2)) ** 2 + ((y - H / 2) / (H / 2)) ** 2)
-    v = 1 - 0.42 * np.clip(d - 0.45, 0, 1) ** 1.6
+    v = 1 - STYLE.get('vignette', 0.42) * np.clip(d - 0.45, 0, 1) ** 1.6
     return v[..., None]
 
 
@@ -119,9 +143,9 @@ def wrap(d, s, f, maxw):
 
 
 def draw_text(layer, xy, s, size=40, weight='Regular', color=INK, alpha=1.0, anchor='la', mono=False,
-              tracking=0, shadow=True):
+              tracking=0, shadow=True, display=False):
     d = ImageDraw.Draw(layer)
-    f = font(size, weight, mono)
+    f = font(size, weight, mono, display)
     if tracking:
         # manual letter spacing
         x, y = xy
@@ -317,7 +341,9 @@ def img_to_frame(box, nx, ny, im):
     return x, y
 
 
-def grade(img, sat=0.85, contrast=1.06, tint=(0.98, 1.0, 1.04), dark=0.92):
+def grade(img, sat=0.85, contrast=None, tint=None, dark=0.92):
+    contrast = STYLE.get('photo', {}).get('contrast', 1.06) if contrast is None else contrast
+    tint = STYLE.get('photo', {}).get('tint', (0.98, 1.0, 1.04)) if tint is None else tint
     a = np.asarray(img, dtype=np.float32) / 255
     g = a.mean(axis=2, keepdims=True)
     a = g + (a - g) * sat
