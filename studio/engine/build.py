@@ -431,6 +431,11 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(B, 'seg'), exist_ok=True); os.makedirs(OUT, exist_ok=True)
     tl, total = layout()
     print(f'{len(tl)} scenes, {total/60:.1f} min')
+    import audio as _A  # fail fast on sound names the mixer does not have (before hours of frames)
+    _bad = sorted({f"sfx '{x[1]}'" for sc in tl for x in (sc.get('sfx') or []) if x[1] not in _A.SFX} |
+                  {f"amb '{sc['amb']}'" for sc in tl if sc.get('amb') and sc['amb'] not in _A.AMB})
+    if _bad:
+        sys.exit('unknown sounds in scenes.py: ' + ', '.join(_bad) + f'\n  sfx: {sorted(_A.SFX)}\n  amb: {sorted(_A.AMB)}')
     ok, rep = beats.check(tl, total)
     open(os.path.join(OUT, 'retention_report.txt'), 'w').write('\n'.join(rep) + '\n')
     if a.check:

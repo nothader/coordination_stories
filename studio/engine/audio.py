@@ -241,6 +241,36 @@ def sfx_wind(dur=4.0):  # rushing air, rising
     return norm(stereo(x * env_adsr(len(tt), 0.3, 0.1, 1.0, 0.4)), 0.7)
 
 
+def sfx_gunfire(dur=3.0, seed=4):  # distant small-arms bursts: short cracks with a valley echo
+    rnd = np.random.default_rng(seed)
+    n = int(dur * SR); x = np.zeros(n)
+    shot = lp(noise(int(0.12 * SR)), 3500) * np.exp(-np.arange(int(0.12 * SR)) / SR * 45)
+    t = 0.05
+    while t < dur - 0.3:
+        for _ in range(rnd.integers(3, 8)):          # one burst
+            i = int(t * SR); m = min(len(shot), n - i)
+            x[i:i + m] += shot[:m] * rnd.uniform(0.5, 1.0); t += rnd.uniform(0.07, 0.11)
+        t += rnd.uniform(0.35, 0.9)                   # gap between bursts
+    x = lp(x, 2200)
+    return norm(reverb(x, 2.8, 0.45), 0.6)
+
+
+def amb_heli(dur):  # helicopter: low rotor thump (~5 Hz blade pass) over turbine noise
+    tt = t_arr(dur)
+    thump = (0.5 + 0.5 * np.cos(2 * np.pi * 5.2 * tt)) ** 6
+    x = lp(noise(len(tt)), 220) * (0.25 + 1.2 * thump) + bp(noise(len(tt)), 1800, 3200) * 0.05
+    x += np.sin(2 * np.pi * 2400 * tt) * 0.006
+    return norm(stereo(x), 0.45)
+
+
+def amb_wind(dur):  # steady night wind over hills
+    tt = t_arr(dur)
+    n = noise(len(tt))
+    gust = 0.6 + 0.4 * lp(np.abs(noise(len(tt))), 0.5) / 0.05
+    x = bp(n, 200, 1500) * np.clip(gust, 0.3, 1.4) * 0.5 + lp(n, 150) * 0.4
+    return norm(stereo(x), 0.35)
+
+
 # =====================================================================================
 # MUSIC
 # =====================================================================================
@@ -334,9 +364,9 @@ def music_bed(dur, mood='calm', bar=8.0, pulse=False, seed=0, level=1.0):
 
 SFX = dict(boom=sfx_boom, hit=sfx_hit, whoosh=sfx_whoosh, riser=sfx_riser, tick=sfx_tick, static=sfx_static,
            horn=sfx_horn, creak=sfx_creak, heartbeat=sfx_heartbeat, type=sfx_type,
-           thunder=sfx_thunder, clacker=sfx_clacker, wind=sfx_wind)
+           thunder=sfx_thunder, clacker=sfx_clacker, wind=sfx_wind, gunfire=sfx_gunfire)
 
-AMB = dict(ocean=amb_ocean, room=amb_room, jet=amb_jet, rain=amb_rain, storm=amb_storm)
+AMB = dict(ocean=amb_ocean, room=amb_room, jet=amb_jet, rain=amb_rain, storm=amb_storm, heli=amb_heli, wind=amb_wind)
 
 
 def place(bus, clip, t, gain=1.0):
