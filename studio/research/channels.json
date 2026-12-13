@@ -1,0 +1,61 @@
+{
+ "about": "Channels scanned by tools/outliers.py for proven documentary topics. Edit freely.",
+ "channels": [
+  {
+   "handle": "fern-tv",
+   "about": "investigative documentaries, maps + 3D"
+  },
+  {
+   "handle": "JCS",
+   "about": "criminal psychology, interrogations"
+  },
+  {
+   "handle": "LEMMiNO",
+   "about": "mysteries, deep dives"
+  },
+  {
+   "handle": "MagnatesMedia",
+   "about": "business scandals"
+  },
+  {
+   "handle": "Nexpo",
+   "about": "internet mysteries"
+  },
+  {
+   "handle": "Wendoverproductions",
+   "about": "logistics, aviation, geography"
+  },
+  {
+   "handle": "johnnyharris",
+   "about": "geopolitics with maps"
+  },
+  {
+   "handle": "RealLifeLore",
+   "about": "geography, geopolitics"
+  },
+  {
+   "handle": "MrBallen",
+   "about": "strange, dark true stories"
+  },
+  {
+   "handle": "coffeezilla",
+   "about": "fraud investigations"
+  },
+  {
+   "handle": "ThatChapter",
+   "about": "true crime"
+  },
+  {
+   "handle": "PlainlyDifficult",
+   "about": "disasters"
+  },
+  {
+   "handle": "BrightSunFilms",
+   "about": "abandoned places, failed projects"
+  },
+  {
+   "handle": "MustardChannel",
+   "about": "aviation and engineering history"
+  }
+ ]
+}

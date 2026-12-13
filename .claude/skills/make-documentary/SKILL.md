@@ -1,6 +1,6 @@
 ---
 name: make-documentary
-description: Make a finished narrated documentary video (maps, diagrams, annotations, score) from a three-field brief - a title, a target length and a style - using the studio/ pipeline in this repo. Use whenever the user sends a video title/topic with a duration and/or style, or asks for a new documentary.
+description: Make a finished narrated documentary video (maps, diagrams, annotations, score) from a three-field brief - a title, a target length and a style - using the studio/ pipeline in this repo. Use whenever the user sends a video title/topic with a duration and/or style, asks for a new documentary, or just says "new video" (then pick the topic yourself from outlier research and deliver a 25-40 min film).
 ---
 
 # Make a documentary from a brief
@@ -9,6 +9,20 @@ The user sends only: **title** (or topic), **duration** (minutes), **style** (`f
 `history`, `explainer`, or a description you map to the closest preset). Everything else is your job,
 start to finish, without asking more questions unless the topic itself is ambiguous.
 Everything runs in the cloud session. Never render on the user's computer.
+
+## "new video" (no brief at all)
+When the user only says **"new video"** (or similar, with no topic), do the whole thing without asking:
+1. `python3 studio/make.py research` - outliers across the channels in `studio/research/channels.json`
+   (RECENT = what pulls now, ALL-TIME = proven topics). Skip anything under "Already made".
+2. Pick ONE topic. Prefer, in order: a recent real event (last ~12 months) in a genre that is
+   outlier-proven (heists, raids, scams, disasters, manhunts, mysteries, crashes); enough public sources
+   (Wikipedia article with references, court/agency records); enough free images on Commons
+   (`make.py images <slug> search` returns 40+ usable); a story with a clear break, climb and turn.
+   Never another channel's title, script or framing - the topic, told our way.
+3. Length 25-40 min (default 32; longer only if the story holds it), style `fern`.
+4. Run sections 0-8 below to the end: render, package (thumbnails, tags, titles), the film's own
+   Downloads page, cleanup, commit and push. Then send ONE message: the topic and why (outlier numbers),
+   the download link, and the thumbnails. Do not stop for confirmation in between.
 
 ## 0. Set up
 ```
@@ -22,7 +36,7 @@ This creates `studio/projects/<slug>/` with `brief.json`, `narration.md` (templa
 - Read the primary sources (Wikipedia + its references, official reports, court records). Note dates,
   numbers, names, quotes with who said them. Cross-check every number you will put on screen.
 - No defamation: state findings as findings ("a court ruled..."), not opinion.
-- If the user gave no topic, find a YouTube outlier (views / channel median, `yt-dlp --flat-playlist
+- If the user gave no topic, run `make.py research` (see "new video" above); by hand: views / channel median, `yt-dlp --flat-playlist
   --print "%(view_count)s|%(title)s|%(id)s"`) and pick a story that fits the style.
 
 ## 2. Beats before script (retention)
@@ -48,7 +62,8 @@ python3 studio/make.py images <slug> list
 python3 studio/make.py images <slug> fetch --ids 3,5,9   # originals capped at 3840 px
 ```
 `--group` = a word from the chapter title it belongs to (autoplan matches groups to chapters).
-Only CC0/PD/CC BY/CC BY-SA are kept. If downloads fail with 429 (Wikimedia throttles cloud IPs) and the
+Only CC0/PD/CC BY/CC BY-SA are kept. If downloads fail with 429, first try
+`make.py images <slug> fetch --cdn --ids ...` (same Commons file through the i0.wp.com image CDN). If that fails too (Wikimedia throttles cloud IPs) and the
 user's computer is attached: write `make.py images <slug> urls --ids ...` to a file there, run
 `studio/tools/relay_fetch.py` there (stdlib only), then `make.py images <slug> import-zip <url>` here and
 delete the relay folder there. The relay host deletes the zip after 1 hour. Otherwise use what downloaded;

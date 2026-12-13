@@ -13,6 +13,7 @@
   make.py publish  <slug>           # split output/<slug>.mp4 into checksummed parts for the Downloads page
   make.py cleanup  <slug> [--all]   # delete images + build cache (keeps output/ unless --all)
   make.py styles                    # list style presets
+  make.py research                  # YouTube outliers (recent + all-time) -> research/outliers_<date>.md
 
 Slug = folder under studio/projects/. Each render step voices new/changed paragraphs first.
 """
@@ -202,6 +203,8 @@ def main():
     c, rest = sys.argv[1], sys.argv[2:]
     if c == 'new':
         return cmd_new(rest)
+    if c == 'research':
+        return subprocess.run([sys.executable, os.path.join(STUDIO, 'tools', 'outliers.py'), *rest]).returncode
     if c == 'styles':
         for s in list_styles():
             print(f'{s:12} {json.load(open(os.path.join(STUDIO, "styles", s + ".json"))).get("about", "")}')
