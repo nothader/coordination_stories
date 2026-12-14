@@ -442,6 +442,18 @@ def r_map(ctx, t):
         if a <= 0: continue
         cx, cy = v(z['lon'], z['lat']); r = z['km'] / 111.0 * v.ky
         ImageDraw.Draw(L).ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba(AMBER, 0.7 * a), width=2)
+    # areas: filled polygons (search zones), dict(pts, color, at, until, label, fill=0.22)
+    for ar in s.get('areas', []):
+        t0 = ctx.T(ar.get('at', 0)); a = ease(prog(t, t0, 0.8)) * fadeall
+        if 'until' in ar: a *= 1 - ease(prog(t, ctx.T(ar['until']), 0.5))
+        if a <= 0: continue
+        col = {'red': RED, 'cyan': CYAN, 'amber': AMBER, 'white': INK, 'dim': DIM, 'green': GREEN}[ar.get('color', 'amber')]
+        P = [v(lo, la) for lo, la in ar['pts']]
+        ImageDraw.Draw(L).polygon(P, fill=rgba(col, ar.get('fill', 0.22) * a), outline=rgba(col, 0.9 * a))
+        if ar.get('label'):
+            cx = sum(p[0] for p in P) / len(P); cy = sum(p[1] for p in P) / len(P)
+            label_box(L, (cx + ar.get('lx', 0), cy + ar.get('ly', 0)), ar['label'], size=ar.get('size', 22), accent=col,
+                      alpha=a, anchor=ar.get('anchor', 'm'), mono=True, weight='Medium')
     # routes
     for rt in s.get('routes', []):
         t0, t1 = ctx.T(rt.get('at', 0)), ctx.T(rt.get('until', ctx.dur * 0.8))

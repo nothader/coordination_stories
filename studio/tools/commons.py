@@ -88,13 +88,15 @@ def _index(proj):
 
 
 def _get(url, dest):
-    for n in range(8):
-        r = subprocess.run(['curl', '-s', '-L', '-A', UA, '-o', dest + '.part', '-w', '%{http_code}', url], capture_output=True, text=True)
+    cdn = 'upload.wikimedia.org' not in url.split('/')[2]
+    for n in range(2 if cdn else 8):  # a CDN error is final for that size; don't wait minutes on it
+        r = subprocess.run(['curl', '-s', '-L', '-A', UA, '--max-time', '180', '-o', dest + '.part', '-w', '%{http_code}', url],
+                           capture_output=True, text=True)
         if r.stdout == '200':
             os.replace(dest + '.part', dest); return True
         if r.stdout not in ('429', '500', '502', '503', '504'):
             break
-        time.sleep(15 * (n + 1))
+        time.sleep(5 if cdn else 15 * (n + 1))
     if os.path.exists(dest + '.part'):
         os.remove(dest + '.part')
     return False
@@ -124,7 +126,10 @@ def fetch(a):
             continue
         rel = x['url'].split('/commons/', 1)[1]; name = rel.split('/')[-1]
         if a.cdn:  # Wikimedia throttles cloud IPs (429): fetch the same file through a public image CDN
-            tries = [f'https://i0.wp.com/upload.wikimedia.org/wikipedia/commons/{rel}' + (f'?w={a.width}' if x['w'] > a.width else '')]
+            base = f'upload.wikimedia.org/wikipedia/commons/{rel}'
+            tries = [f'https://i0.wp.com/{base}' + (f'?w={a.width}' if x['w'] > a.width else ''),
+                     f'https://i0.wp.com/{base}?w=2560', f'https://i0.wp.com/{base}?w=1920',
+                     f'https://images.weserv.nl/?url={base}&w=2560']  # very large originals fail on i0 at full size
         else:
             tries = [x['url']] if x['w'] <= a.width else []
             tries += [f'https://upload.wikimedia.org/wikipedia/commons/thumb/{rel}/{w}px-{name}' for w in (a.width, 1920, 1280) if w < x['w']]

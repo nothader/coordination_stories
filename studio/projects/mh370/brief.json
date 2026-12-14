@@ -1,0 +1,196 @@
+{
+  "title": "Good Night, Malaysian Three Seven Zero",
+  "subtitle": "SOUTHERN INDIAN OCEAN · 8 MARCH 2014",
+  "slug": "mh370",
+  "minutes": 32.0,
+  "style": "fern",
+  "description": "On 8 March 2014 a Boeing 777 said good night to air traffic control and vanished. Twelve years and three searches later, a ship is back on the seventh arc. The evidence, followed step by step.",
+  "created": "2026-12-14T01:04:59",
+  "look": "arctic",
+  "structure": "investigation",
+  "sources": [
+    "Malaysian ICAO Annex 13 Safety Investigation Team for MH370, Safety Investigation Report (30 July 2018)",
+    "Australian Transport Safety Bureau, The Operational Search for MH370 (3 October 2017)",
+    "Factual Information, Malaysian Ministry of Transport (8 March 2015)",
+    "CSIRO drift analysis reports (2016-2017)",
+    "Ocean Infinity, 'Conclusion of the search for Malaysian Airlines flight MH370' (8 March 2026)",
+    "AVweb, 'Renewed MH370 Search Concludes Without Findings' (9 March 2026)",
+    "Al Jazeera, 'Search for missing Malaysia Airlines flight MH370 resumes' (7 December 2026)",
+    "New York magazine, report on the captain's flight simulator data (22 July 2016)",
+    "Wikipedia: Malaysia Airlines Flight 370; Search for MH370; Marine debris of MH370; MH370 satellite communications"
+  ],
+  "credits": [],
+  "style_overrides": {
+    "palette": {
+      "BG": [
+        14,
+        18,
+        22
+      ],
+      "PANEL": [
+        24,
+        30,
+        36
+      ],
+      "INK": [
+        238,
+        242,
+        245
+      ],
+      "DIM": [
+        140,
+        152,
+        162
+      ],
+      "FAINT": [
+        64,
+        74,
+        84
+      ],
+      "RED": [
+        255,
+        122,
+        40
+      ],
+      "AMBER": [
+        255,
+        190,
+        80
+      ],
+      "CYAN": [
+        150,
+        210,
+        235
+      ],
+      "SEA": [
+        16,
+        26,
+        34
+      ],
+      "LAND": [
+        46,
+        54,
+        60
+      ],
+      "LAND_EDGE": [
+        120,
+        134,
+        144
+      ]
+    },
+    "fonts": {
+      "sans": "Inter-",
+      "mono": "JetBrainsMono",
+      "display": "InterDisplay"
+    },
+    "bg": {
+      "pattern": "lines",
+      "step": 90,
+      "alpha": 8,
+      "glow": [
+        110,
+        140,
+        170
+      ],
+      "glow_alpha": 35
+    },
+    "chapter": "rule",
+    "grain": 4.0,
+    "vignette": 0.45,
+    "photo": {
+      "sat": 0.5,
+      "dark": 0.9,
+      "contrast": 1.05,
+      "tint": [
+        0.94,
+        1.0,
+        1.07
+      ]
+    },
+    "music": {
+      "transpose": 3,
+      "bar": 10.0,
+      "bright": 0.85
+    },
+    "voice": "en-GB-ThomasNeural",
+    "rate": "-6%"
+  },
+  "thumbnails": [
+    {
+      "source": "assets/img/019.jpg",
+      "crop": [
+        0,
+        125,
+        1200,
+        800
+      ],
+      "lines": [
+        "STILL",
+        "*MISSING*"
+      ],
+      "align": "left",
+      "valign": "bottom",
+      "chip": "9M-MRO · 239 ON BOARD · 8 MARCH 2014",
+      "text_width": 0.5
+    },
+    {
+      "source": "output/mh370.mp4",
+      "time": 0,
+      "crop": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "lines": [
+        "WHERE IS",
+        "*MH370*?"
+      ],
+      "align": "left",
+      "valign": "bottom",
+      "chip": "7TH ARC · SOUTHERN INDIAN OCEAN",
+      "text_width": 0.45
+    }
+  ],
+  "title_options": [
+    "Good Night, Malaysian Three Seven Zero: The Plane That Vanished",
+    "239 People Disappeared. Twelve Years Later, the Search Is Still On.",
+    "How Seven Satellite Handshakes Found an Ocean, but Not a Plane",
+    "\"Good Night, Malaysian Three Seven Zero\" | What Really Happened to MH370",
+    "The Last Patch of Sea: Inside the Hunt for MH370"
+  ],
+  "hashtags": [
+    "#MH370",
+    "#Documentary",
+    "#AviationMystery"
+  ],
+  "tags": [
+    "mh370",
+    "malaysia airlines flight 370",
+    "mh370 documentary",
+    "mh370 search",
+    "mh370 2026",
+    "9m-mro",
+    "mh370 seventh arc",
+    "inmarsat handshakes",
+    "mh370 debris",
+    "mh370 flaperon",
+    "ocean infinity mh370",
+    "mh370 new search",
+    "zaharie ahmad shah",
+    "fariq abdul hamid",
+    "igari waypoint",
+    "southern indian ocean",
+    "kuala lumpur to beijing",
+    "boeing 777",
+    "missing plane",
+    "aviation mystery",
+    "plane disappearance",
+    "atsb search",
+    "air crash investigation",
+    "aviation documentary",
+    "unsolved mysteries",
+    "mystery documentary",
+    "true story documentary"
+  ]
+}

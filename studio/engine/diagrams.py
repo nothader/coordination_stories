@@ -455,3 +455,4 @@ RENDERERS.update(_AVIATION)
 # operation / market illustrations (odds, circles)
 from ops import RENDERERS as _OPS
 RENDERERS.update(_OPS)
+from evidence import RENDERERS as _EV; RENDERERS.update(_EV)
