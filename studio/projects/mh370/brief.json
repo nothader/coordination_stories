@@ -117,30 +117,12 @@
   },
   "thumbnails": [
     {
-      "source": "assets/img/019.jpg",
+      "source": "output/thumb_src.jpg",
       "crop": [
         0,
-        125,
-        1200,
-        800
-      ],
-      "lines": [
-        "STILL",
-        "*MISSING*"
-      ],
-      "align": "left",
-      "valign": "bottom",
-      "chip": "9M-MRO · 239 ON BOARD · 8 MARCH 2014",
-      "text_width": 0.5
-    },
-    {
-      "source": "output/mh370.mp4",
-      "time": 790,
-      "crop": [
-        520,
         0,
         1920,
-        788
+        1080
       ],
       "lines": [
         "WHERE IS",
@@ -148,8 +130,7 @@
       ],
       "align": "left",
       "valign": "bottom",
-      "chip": "7TH ARC · 08:19 · LAST SIGNAL",
-      "text_width": 0.45
+      "text_width": 0.5
     }
   ],
   "title_options": [
