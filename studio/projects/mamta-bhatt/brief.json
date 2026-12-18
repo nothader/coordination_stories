@@ -119,35 +119,118 @@
   },
   "thumbnails": [
     {
-      "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/335.jpg",
+      "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/456.jpg",
       "crop": [
-        300,
-        300,
-        3400,
-        2500
+        0,
+        220,
+        1250,
+        920
       ],
+      "blur": 12,
+      "dim": 0.85,
+      "bg_brightness": 0.55,
       "lines": [
-        "4:13 A.M."
+        "HIS *4:13 A.M.*",
+        "SEARCH"
       ],
       "text_color": "yellow",
       "glow": true,
-      "align": "right",
-      "valign": "bottom",
-      "chip": "HIS SEARCH: \"DIAGRAM OF BRAIN\"",
-      "dim": 0.5
+      "align": "left",
+      "valign": "top",
+      "max_size": 104,
+      "text_width": 0.62,
+      "searches": {
+        "rows": [
+          [
+            "4:13 AM",
+            "diagram of brain",
+            true
+          ],
+          [
+            "4:30 AM",
+            "chicken farm near me",
+            false
+          ]
+        ],
+        "xy": [
+          60,
+          310
+        ],
+        "w": 800,
+        "angle": 2
+      },
+      "photos": [
+        {
+          "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/433.jpg",
+          "crop": [
+            250,
+            60,
+            3000,
+            1050
+          ],
+          "xy": [
+            850,
+            330
+          ],
+          "w": 390,
+          "angle": 6,
+          "caption": "THE SAW · FILE PHOTO"
+        }
+      ]
     },
     {
       "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/177.jpg",
+      "crop": [
+        0,
+        0,
+        3840,
+        2160
+      ],
+      "dim": 0.6,
       "lines": [
         "NO BODY.",
         "*GUILTY*"
       ],
-      "text_color": "cyan",
-      "glow": true,
+      "text_color": "white",
       "align": "left",
       "valign": "top",
-      "chip": "PRINCE WILLIAM COUNTY · NOV 2026",
-      "dim": 0.55
+      "max_size": 150,
+      "text_width": 0.5,
+      "chip": "VIRGINIA · NOV 2026",
+      "photos": [
+        {
+          "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/433.jpg",
+          "crop": [
+            250,
+            60,
+            3000,
+            1050
+          ],
+          "xy": [
+            800,
+            90
+          ],
+          "w": 400,
+          "angle": 7,
+          "caption": "THE SAW · FILE PHOTO"
+        },
+        {
+          "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/452.jpg",
+          "crop": [
+            0,
+            0,
+            3840,
+            1666
+          ],
+          "xy": [
+            760,
+            420
+          ],
+          "w": 420,
+          "angle": -5,
+          "caption": "KNIVES · FILE PHOTO"
+        }
+      ]
     }
   ],
   "title_options": [

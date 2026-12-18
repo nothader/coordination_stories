@@ -198,7 +198,9 @@ Titles: match what the current trends file shows (Dec 2026 doc-channel winners: 
 77%, a number in 40%, CAPS on one word in 20%, almost never a question).
 Thumbnails: design from the current contact sheet, then make two different ones (A/B). Dec 2026 doc-channel
 winners: one or two big clear faces (official or family-released photos, two side by side: `panels`), a
-bodycam/interrogation frame with a REC viewfinder (`rec`), a pinned evidence photo (`photos`), a red arrow or
+bodycam/interrogation frame with a REC viewfinder (`rec`), a pinned evidence photo (`photos`, with a
+`caption` such as "THE SAW · FILE PHOTO" for stand-ins), a big search-history card when searches are evidence
+(`searches`, red ring on the damning row), a red arrow or
 ring on the one detail, 0-5 words in yellow or cyan with a glow (`text_color`, `glow`) or white with one word
 on a red block; mid brightness, not murky. Faces only from free/public-record sources (official portraits,
 mugshots that are US government works, photos the family released under a free licence). No victims' faces

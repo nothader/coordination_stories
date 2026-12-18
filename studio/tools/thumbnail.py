@@ -20,7 +20,12 @@ spec = {
   "photos": [{"source": ..., "crop": [...], "xy": [x, y], "w": 360, "angle": -6, "pin": true}]
             (evidence-photo insets: white border, drop shadow, red pin),
   "shade": false                      (skip the dark text-side gradient, e.g. for split faces with no words)
+  "searches": {"rows": [["4:13 AM", "diagram of brain", true], ...], "xy": [x, y], "w": 760, "title": "Search history"}
+            (a big unbranded search-history card; true = red ring on that row: for a case built on searches),
+  "bg_brightness": 1.0   (darken the whole picture under cards),
+  "blur": 0   (blur the background picture, e.g. when it is only atmosphere behind cards)
 }
+photos also take "caption": "THE SAW · FILE PHOTO" (written on the card's bottom strip).
 What wins in doc channels (research/trends_*.md): one or two big clear faces, a red arrow or ring on the one
 detail, 0-5 words, REC frames for bodycam/interrogation cases, pinned photos for cold cases.
 """
@@ -107,7 +112,11 @@ def evidence_photos(im, spec):
         ph = src.crop((int(x0), int(y0), int(x1), int(y1)))
         w = int(p.get('w', 360)); h = int(w * ph.height / ph.width)
         ph = ImageEnhance.Contrast(ph.resize((w, h), Image.LANCZOS)).enhance(1.15)
-        b = 14; card = Image.new('RGBA', (w + 2 * b, h + 2 * b + 26), (245, 242, 235, 255)); card.paste(ph, (b, b))
+        b = 14; cap = p.get('caption'); strip = 52 if cap else 26
+        card = Image.new('RGBA', (w + 2 * b, h + 2 * b + strip), (245, 242, 235, 255)); card.paste(ph, (b, b))
+        if cap:
+            cd = ImageDraw.Draw(card); cf = ImageFont.truetype(MONO, 24)
+            cd.text(((w + 2 * b - cd.textlength(cap, font=cf)) / 2, h + b + 12), cap, font=cf, fill=(30, 30, 30))
         card = card.rotate(p.get('angle', -5), expand=True, resample=Image.BICUBIC)
         sh = Image.new('RGBA', card.size, (0, 0, 0, 0)); sh.putalpha(card.split()[3].point(lambda a: int(a * 0.6)))
         sh = sh.filter(ImageFilter.GaussianBlur(10))
@@ -119,7 +128,41 @@ def evidence_photos(im, spec):
             d.ellipse((px - 6, py - 9, px + 1, py - 2), fill=(255, 150, 150))
 
 
+def search_card(im, spec):
+    sc = spec.get('searches')
+    if not sc:
+        return
+    rows = sc['rows']; x, y = sc.get('xy', (56, 220)); w = sc.get('w', 760)
+    rh = sc.get('row_h', 104); hh = 64; h = hh + rh * len(rows) + 16
+    card = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 22, fill=(250, 250, 252, 255))
+    d.rounded_rectangle((0, 0, w - 1, hh), 22, fill=(232, 234, 238, 255)); d.rectangle((0, hh - 22, w - 1, hh), fill=(232, 234, 238, 255))
+    tf = ImageFont.truetype(MONO, 28)
+    d.text((28, 16), sc.get('title', 'Search history'), font=tf, fill=(70, 74, 82))
+    qf = ImageFont.truetype(BLACK, sc.get('size', 54)); mf = ImageFont.truetype(MONO, 34)
+    rings = []
+    for i, (t, q, hl) in enumerate(rows):
+        ry = hh + 8 + i * rh
+        if i: d.line((24, ry, w - 24, ry), fill=(220, 222, 226), width=2)
+        cx, cy = 52, ry + rh // 2   # magnifier
+        d.ellipse((cx - 17, cy - 21, cx + 13, cy + 9), outline=(110, 114, 122), width=5); d.line((cx + 9, cy + 5, cx + 22, cy + 18), fill=(110, 114, 122), width=7)
+        tw = d.textlength(t, font=mf); qs = sc.get('size', 54); qf = ImageFont.truetype(BLACK, qs)
+        while d.textlength(q, font=qf) > w - 96 - tw - 60 and qs > 30:
+            qs -= 2; qf = ImageFont.truetype(BLACK, qs)
+        d.text((96, cy - qs * 0.63), q, font=qf, fill=(20, 22, 28)); d.text((w - 30 - tw, cy - 20), t, font=mf, fill=(200, 30, 30) if hl else (110, 114, 122))
+        if hl: rings.append((86, ry + 12, 106 + d.textlength(q, font=qf), ry + rh - 8))
+    sh = Image.new('RGBA', (w + 60, h + 60), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((30, 30, w + 30, h + 30), 22, fill=(0, 0, 0, 170))
+    sh = sh.filter(ImageFilter.GaussianBlur(16)); card = card.rotate(sc.get('angle', 0), expand=True, resample=Image.BICUBIC)
+    im.paste(sh, (int(x) - 22, int(y) - 14), sh); im.paste(card, (int(x), int(y)), card)
+    d = ImageDraw.Draw(im)
+    for (a, b, c, e) in rings:
+        for k in range(9):
+            d.ellipse((x + a - 18 - k, y + b - 10 - k, x + c + 14 + k, y + e + 10 + k), outline=RED)
+
+
 def grade(im, spec):
+    if spec.get('blur'):
+        im = im.filter(ImageFilter.GaussianBlur(spec['blur']))
     im = ImageEnhance.Contrast(im).enhance(1.25)
     im = ImageEnhance.Color(im).enhance(1.15)
     im = im.filter(ImageFilter.UnsharpMask(2, 80, 2))
@@ -143,6 +186,8 @@ def grade(im, spec):
         v.line((0, y, W, y), fill=int(255 * dim * max(0, t - 0.35) / 0.65))
     from PIL import ImageChops
     shade = ImageChops.lighter(grad, vg)
+    if spec.get('bg_brightness'):
+        im = ImageEnhance.Brightness(im).enhance(spec['bg_brightness'])
     if spec.get('shade') is False:
         return im
     return Image.composite(Image.new('RGB', (W, H), (6, 8, 11)), im, shade)
@@ -214,6 +259,7 @@ def make(spec, out):
     im = panels(spec)
     im = grade(im, spec)
     evidence_photos(im, spec)
+    search_card(im, spec)
     if spec.get('rec'):
         rec_frame(im)
     draw_marks(im, spec)
