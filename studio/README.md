@@ -6,8 +6,8 @@ floor plans, animated maps and timelines, a procedural score with sound design, 
 ready YouTube description, delivered on its own download page.
 
 ```
-python3 studio/make.py research                  # true-crime outliers -> research/outliers_<date>.md
-python3 studio/make.py new "The Vanishing of <Name>" --minutes 32 --subtitle "<town, state · date>"
+python3 studio/make.py research                  # what is winning now -> research/trends_<date>.md
+python3 studio/make.py new "The Vanishing of <Name>" --subtitle "<town, state · date>"   # 31 min default (28-34)
 python3 studio/make.py images <slug> search --query "<place> courthouse" --group trial
 python3 studio/make.py images <slug> fetch --cdn --ids 0,2,8
 python3 studio/make.py check   <slug>     # voice + retention beat check
@@ -31,7 +31,9 @@ runs all of it, including research, beats, the script and the true-crime rules (
 | `looks/` | per-film visual identity (palette, fonts, background, chapter cards, grade, music key, voice): ember, archive, arctic, cobalt, dossier, signal |
 | `structures/` | per-film script shape: trial, cold_case, investigation, two_threads, countdown, dossier, reverse, flash_forward, ordinary |
 | `examples/scenes_reference.py` | every scene type with example values |
-| `research/channels.json` | true-crime channels scanned by `tools/outliers.py` |
+| `research/channels.json` | true-crime channels scanned by `tools/outliers.py` (type doc = format to beat, news = hot cases) |
+| `research/made.json` | films already made (appended by `publish`), so research never repeats a case |
+| `research/trends_<date>.md` | outliers (30 days / 3-6 months / all-time), hot cases, title and thumbnail patterns |
 | `tools/commons.py` | Wikimedia Commons search / fetch (free licences only; `--cdn` when Wikimedia throttles), relay upload + import |
 | `tools/relay_fetch.py` | stdlib-only downloader for a machine Wikimedia doesn't throttle |
 | `tools/thumbnail.py` | YouTube thumbnails from a render frame or image |

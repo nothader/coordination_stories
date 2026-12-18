@@ -1,0 +1,29 @@
+{
+ "about": "Films already made (make.py publish appends). research skips these cases.",
+ "films": [
+  {
+   "slug": "costa-concordia",
+   "title": "Costa Concordia",
+   "case": "Costa Concordia disaster (2012)",
+   "date": "2026-11"
+  },
+  {
+   "slug": "learjet-greenacres",
+   "title": "Learjet 60 crash, Greenacres, Florida",
+   "case": "Florida Learjet crash",
+   "date": "2026-12"
+  },
+  {
+   "slug": "maduro-raid",
+   "title": "The capture of Maduro",
+   "case": "Maduro capture",
+   "date": "2026-12"
+  },
+  {
+   "slug": "mh370",
+   "title": "Where is MH370?",
+   "case": "MH370",
+   "date": "2026-12"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Studio: one command per step, from a three-field brief to a finished documentary.
 
-  make.py new "The Vanishing of <Name>" --minutes 32 --subtitle "<town, state · date>"
+  make.py new "The Vanishing of <Name>" [--minutes 31] --subtitle "<town, state · date>"
   make.py status   <slug>           # script length vs target, images, beat check
   make.py images   <slug> ...       # = tools/commons.py (search / list / fetch / import-zip)
   make.py clips    <slug> ...       # = tools/clips.py: free video clips (Commons, Internet Archive) + add found media
@@ -14,13 +14,15 @@
   make.py publish  <slug>           # split output/<slug>.mp4 into checksummed parts for the Downloads page
   make.py cleanup  <slug> [--all]   # delete images + build cache (keeps output/ unless --all)
   make.py styles                    # list the style, looks and script structures (new rotates looks/structures/voices)
-  make.py research                  # YouTube outliers (recent + all-time) -> research/outliers_<date>.md
+  make.py research                  # what is winning: outliers (30 d / 3-6 mo / all-time), hot cases, title +
+                                    # thumbnail patterns of doc channels -> research/trends_<date>.md
 
 Slug = folder under studio/projects/. Each render step voices new/changed paragraphs first.
 """
-import json, os, re, shutil, subprocess, sys
+import datetime, json, os, re, shutil, subprocess, sys
 
 STUDIO = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_MINUTES, MINUTES_RANGE = 31, (28, 34)   # "new video": 28-34 min (doc-channel winners run 30-41)
 ENGINE = os.path.join(STUDIO, 'engine')
 PROJECTS = os.path.join(STUDIO, 'projects')
 
@@ -149,7 +151,7 @@ def structure_template(title, style, minutes, words, sname, look):
 def cmd_new(argv):
     import argparse, datetime, hashlib
     ap = argparse.ArgumentParser(prog='make.py new')
-    ap.add_argument('title'); ap.add_argument('--minutes', type=float, default=32); ap.add_argument('--style', default='truecrime')
+    ap.add_argument('title'); ap.add_argument('--minutes', type=float, default=DEFAULT_MINUTES); ap.add_argument('--style', default='truecrime')
     ap.add_argument('--subtitle', default=''); ap.add_argument('--slug')
     ap.add_argument('--look', help=f'visual look ({", ".join(_names(LOOKS))}); default: rotate, avoiding the last 3 films')
     ap.add_argument('--structure', help=f'script structure ({", ".join(_names(STRUCTURES))}); default: rotate')
@@ -201,6 +203,18 @@ def list_styles():
     return sorted(f[:-5] for f in os.listdir(os.path.join(STUDIO, 'styles')) if f.endswith('.json') and f != 'default.json')
 
 
+MADE = os.path.join(STUDIO, 'research', 'made.json')
+
+
+def record_made(b, slug):
+    """Keep a permanent list of films made (projects get cleaned up; research must still skip their cases)."""
+    m = json.load(open(MADE)) if os.path.exists(MADE) else {'films': []}
+    if not any(f.get('slug') == slug for f in m['films']):
+        m['films'].append(dict(slug=slug, title=b.get('title', ''), case=b.get('case', b.get('title', '')),
+                               date=datetime.date.today().isoformat()))
+        json.dump(m, open(MADE, 'w'), indent=1, ensure_ascii=False)
+
+
 def cmd_status(p):
     b, st = style_of(p)
     md = open(os.path.join(p, 'narration.md')).read()
@@ -211,6 +225,9 @@ def cmd_status(p):
     imgs = len([f for f in os.listdir(os.path.join(p, 'assets', 'img')) if f.endswith('.jpg')]) if os.path.isdir(os.path.join(p, 'assets', 'img')) else 0
     print(f'{b["title"]}  [{b.get("style")}]')
     print(f'  script: {words} words -> ~{est:.1f} min (target {b.get("minutes")} min)')
+    lo, hi = MINUTES_RANGE
+    if not lo - 0.5 <= est <= hi + 0.5:
+        print(f'  ! outside the default {lo}-{hi} min window: write to {lo}-{hi} min unless the brief asked otherwise')
     print(f'  images: {imgs} downloaded | scenes: {"scenes.py (hand-made)" if os.path.exists(os.path.join(p, "scenes.py")) else "autoplan"}')
     beats = json.load(open(os.path.join(p, 'beats.json'))).get('beats', {})
     missing = [k for k, v in beats.items() if not v.strip()]
@@ -318,6 +335,8 @@ def main():
         r = subprocess.run([sys.executable, os.path.join(STUDIO, 'tools', 'split.py'), os.path.join(o, f'{slug}.mp4'),
                             site, '--slug', slug, '--title', b['title'], '--extra', *extra_files]).returncode
         print(f'page files in {site}' + (f" (existing page: {b['download_page']})" if b.get('download_page') else ' (new page: publish, then save its slug as brief.json download_page)'))
+        if r == 0:
+            record_made(b, slug)
         return r
     if engine(p, 'tts.py'):
         sys.exit('TTS failed')

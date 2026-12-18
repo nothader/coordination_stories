@@ -1,6 +1,6 @@
 ---
 name: make-documentary
-description: Make a finished narrated TRUE-CRIME documentary video (case files, court documents, cell-site maps, crime-scene plans, evidence boards, annotations, score) from a brief - a case or title and a target length - using the studio/ pipeline in this repo. Use whenever the user sends a case/title with a duration, asks for a new documentary, or just says "new video" (then pick the case yourself from true-crime outlier research and deliver a 25-40 min film).
+description: Make a finished narrated TRUE-CRIME documentary video (case files, court documents, cell-site maps, crime-scene plans, evidence boards, annotations, score) from a brief - a case or title and a target length - using the studio/ pipeline in this repo. Use whenever the user sends a case/title with a duration, asks for a new documentary, or just says "new video" (then pick the case yourself from true-crime outlier research and deliver a 28-34 min film).
 ---
 
 # Make a true-crime documentary from a brief
@@ -13,18 +13,31 @@ session. Never render on the user's computer.
 
 ## "new video" (no brief at all)
 When the user only says **"new video"** (or similar, with no case), do the whole thing without asking:
-1. `python3 studio/make.py research` - outliers across the true-crime channels in `studio/research/channels.json`
-   (RECENT = what pulls now, ALL-TIME = proven cases and angles). Skip anything under "Already made".
-2. Pick ONE case. Prefer, in order: a case in the news in the last ~12 months (an arrest, verdict, sentencing,
-   appeal, exoneration, a cold case solved); a case with a clear break, climb and turn; a **public record**
-   to build on (court filings, trial coverage, police statements, a Wikipedia article with references);
-   enough free images on Commons (`make.py images <slug> search` returns 30+ usable: places, courthouses,
-   agency photos, public-domain mugshots or official portraits). Never another channel's title, script or
-   framing - the case, told our way.
-3. Length 25-40 min (default 32; longer only if the case holds it).
-4. Run sections 0-8 below to the end: render, package (thumbnails, tags, titles), the film's own
-   Downloads page, cleanup, commit and push. Then send ONE message: the case and why (outlier numbers), the
-   look and structure used, the download link, and the thumbnails. Do not stop for confirmation in between.
+1. `python3 studio/make.py research` (about 30 s) reads every channel in `studio/research/channels.json` and
+   writes `studio/research/trends_<date>.md`:
+   - RECENT (last 30 days), WINNING (30-180 days ago: the last 3-6 months), ALL-TIME outliers (views / the
+     channel's own median, long-form only), marked D (documentary channel) or N (news / court network);
+   - HOT CASES: names recurring across recent winners. `(MADE)` = we already covered it: skip it, and skip
+     everything under "Already made" (`research/made.json`, appended by `publish`);
+   - what doc-channel winners share: runtime, title shape and words, thumbnail traits;
+   - a contact sheet of winning doc-channel thumbnails in `research/.cache/` (never committed or published).
+     LOOK at it before designing ours.
+   For a case or an angle that came up, `yt-dlp --flat-playlist "ytsearch20:<case>" --print
+   "%(view_count)s|%(duration)s|%(title)s"` shows how crowded it is and what has already been said.
+2. Pick ONE case. Prefer, in order: a HOT CASE, or one in a WINNING / RECENT outlier, where the doc channels
+   have not covered it to death (news networks covering it is good: demand without a definitive documentary);
+   something new in the record in the last ~12 months (an arrest, verdict, sentencing, appeal, exoneration,
+   a cold case solved); a clear break, climb and turn; a **public record** to build on (court filings, trial
+   coverage, police statements, a Wikipedia article with references); enough free images and b-roll
+   (`make.py images` / `make.py clips` searches return 30+ usable). Never another channel's title, script,
+   thumbnail or framing: the case, told our way.
+3. Length: **28-34 min (default 31)**, the band where doc-channel winners sit. `make.py new` defaults to 31;
+   `make.py status` warns outside 28-34. Go outside it only if the user asks.
+4. Title and thumbnail follow what the trends file shows is winning now (see 6b), not a fixed formula.
+5. Run sections 0-8 below to the end: render, package (thumbnails, tags, titles), the film's own
+   Downloads page, cleanup, commit and push. Then send ONE message: the case and why (the outlier numbers and
+   hot-case evidence), the look and structure used, the download link, and the thumbnails. Do not stop for
+   confirmation in between.
 
 ## True-crime rules (every film, no exceptions)
 - **Legal status, exactly.** Say "charged", "accused", "convicted", "acquitted", "never charged", "pleaded
@@ -166,10 +179,16 @@ duration, then commit and push the project (text files only; images, build/ and 
 In `brief.json` add `thumbnails` (1-2 specs, see `studio/tools/thumbnail.py`), `tags` (25-30, most specific
 first: case name, people (by legal status), place, year, then "true crime", "murder case", "cold case",
 "documentary"; never another channel's name), `title_options` (5, outlier-style: a person + a stake, a
-time, a quoted line, "how one detail ..."; never state guilt the record does not) and `hashtags` (3). Pick
-thumbnail frames from the render or a free image: one strong subject (a place, a document, a map, a
-public-domain portrait), 2-3 huge words with one on a red block, a red ring on the detail that matters. No
-victims' faces unless the family made the image public; no gore. Then `make.py package <slug>` writes
+time, a quoted line, "how one detail ..."; never state guilt the record does not) and `hashtags` (3).
+Titles: match what the current trends file shows (Dec 2026 doc-channel winners: ~9 words, a full name in
+77%, a number in 40%, CAPS on one word in 20%, almost never a question).
+Thumbnails: design from the current contact sheet, then make two different ones (A/B). Dec 2026 doc-channel
+winners: one or two big clear faces (official or family-released photos, two side by side: `panels`), a
+bodycam/interrogation frame with a REC viewfinder (`rec`), a pinned evidence photo (`photos`), a red arrow or
+ring on the one detail, 0-5 words in yellow or cyan with a glow (`text_color`, `glow`) or white with one word
+on a red block; mid brightness, not murky. Faces only from free/public-record sources (official portraits,
+mugshots that are US government works, photos the family released under a free licence). No victims' faces
+unless the family made the image public; no gore. Then `make.py package <slug>` writes
 `output/thumbnail_A.jpg` (and `_B`) and `output/tags.txt`. Look at them, then send with SendUserFile.
 
 ## 7. Deliver on the film's own Downloads page (never send the video in chat)

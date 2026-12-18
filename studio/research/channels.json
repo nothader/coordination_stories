@@ -1,73 +1,90 @@
 {
- "about": "True-crime channels scanned by tools/outliers.py for proven case topics (handles checked Dec 2026). Edit freely.",
+ "about": "True-crime channels scanned by tools/outliers.py (handles checked Dec 2026). type 'doc' = narrated documentary channels: they set the format, runtime, title and thumbnail style to beat. type 'news' = networks and court/news channels: they show which CASES are hot right now. Edit freely.",
  "channels": [
   {
    "handle": "JCS",
-   "about": "criminal psychology, interrogation breakdowns"
+   "about": "criminal psychology, interrogation breakdowns",
+   "type": "doc"
   },
   {
    "handle": "MrBallen",
-   "about": "strange, dark true stories"
+   "about": "strange, dark true stories",
+   "type": "doc"
   },
   {
    "handle": "ThatChapter",
-   "about": "true crime deep dives"
+   "about": "true crime deep dives",
+   "type": "doc"
   },
   {
    "handle": "ExploreWithUs",
-   "about": "bodycam and interrogation-led cases"
+   "about": "bodycam and interrogation-led cases",
+   "type": "doc"
   },
   {
    "handle": "CoffeehouseCrime",
-   "about": "case retellings, killers hiding in plain sight"
+   "about": "case retellings, killers hiding in plain sight",
+   "type": "doc"
   },
   {
    "handle": "EleanorNeale",
-   "about": "UK and US murder cases"
+   "about": "UK and US murder cases",
+   "type": "doc"
   },
   {
    "handle": "StephanieHarlowe",
-   "about": "murders, missing persons, serial cases"
+   "about": "murders, missing persons, serial cases",
+   "type": "doc"
   },
   {
    "handle": "KendallRae",
-   "about": "missing persons, justice campaigns"
+   "about": "missing persons, justice campaigns",
+   "type": "doc"
   },
   {
    "handle": "BaileySarian",
-   "about": "true crime storytelling"
+   "about": "true crime storytelling",
+   "type": "doc"
   },
   {
    "handle": "CriminallyListed",
-   "about": "case lists, unsolved and solved"
+   "about": "case lists, unsolved and solved",
+   "type": "doc"
   },
   {
    "handle": "BarelySociable",
-   "about": "dark web and internet crime"
+   "about": "dark web and internet crime",
+   "type": "doc"
   },
   {
    "handle": "coffeezilla",
-   "about": "fraud and scam investigations"
+   "about": "fraud and scam investigations",
+   "type": "doc"
   },
   {
    "handle": "DatelineNBC",
-   "about": "network true crime"
+   "about": "network true crime",
+   "type": "news"
   },
   {
    "handle": "48hours",
-   "about": "network true crime"
+   "about": "network true crime",
+   "type": "news"
   },
   {
    "handle": "OxygenTV",
-   "about": "true crime TV clips"
+   "about": "true crime TV clips",
+   "type": "news"
   },
   {
    "handle": "COURTTV",
-   "about": "trials and verdicts"
+   "about": "trials and verdicts",
+   "type": "news"
   },
   {
    "handle": "LawAndCrime",
-   "about": "court coverage, breaking cases"
+   "about": "court coverage, breaking cases",
+   "type": "news"
   }
  ]
 }

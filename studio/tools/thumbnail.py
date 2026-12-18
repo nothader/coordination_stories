@@ -12,8 +12,17 @@ spec = {
   "align": "left" | "right",  "valign": "top" | "bottom",
   "chip": "13 JAN 2012 · 21:45",
   "ring": [x, y, r]  and/or  "arrow": [x0, y0, x1, y1]   (output 1280x720 pixels),
-  "dim": 0.55  (how dark the side with the text gets)
+  "dim": 0.55  (how dark the side with the text gets),
+  "text_color": "white" | "yellow" | "cyan",  "glow": true   (soft coloured glow behind the words),
+  "panels": [{"source": ..., "time": ..., "crop": [...]}, ...]   (2-3 faces side by side, split by thin bars;
+            the main source becomes the first panel),
+  "rec": true                         (bodycam / camcorder viewfinder: corner brackets, REC dot, battery),
+  "photos": [{"source": ..., "crop": [...], "xy": [x, y], "w": 360, "angle": -6, "pin": true}]
+            (evidence-photo insets: white border, drop shadow, red pin),
+  "shade": false                      (skip the dark text-side gradient, e.g. for split faces with no words)
 }
+What wins in doc channels (research/trends_*.md): one or two big clear faces, a red arrow or ring on the one
+detail, 0-5 words, REC frames for bodycam/interrogation cases, pinned photos for cold cases.
 """
 import json, os, re, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
@@ -57,6 +66,59 @@ def crop169(im, box):
     return im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((W, H), Image.LANCZOS)
 
 
+def panels(spec):
+    """Main picture, or 2-3 sources side by side (faces), each cropped to its own tall slot."""
+    ps = spec.get('panels')
+    if not ps:
+        return crop169(load_source(spec), spec.get('crop'))
+    srcs = [dict(source=spec['source'], time=spec.get('time', 0), crop=spec.get('crop'))] + ps
+    n = len(srcs); pw = W // n; out = Image.new('RGB', (W, H), (0, 0, 0))
+    for i, p in enumerate(srcs):
+        im = load_source(p); x0, y0, x1, y1 = p.get('crop') or (0, 0, im.width, im.height)
+        cx, cy, w, h = (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0
+        ar = pw / H
+        if w / h > ar: w = h * ar
+        else: h = w / ar
+        w, h = min(w, im.width), min(h, im.height)
+        bx = min(max(cx - w / 2, 0), im.width - w); by = min(max(cy - h / 2, 0), im.height - h)
+        out.paste(im.crop((int(bx), int(by), int(bx + w), int(by + h))).resize((pw, H), Image.LANCZOS), (i * pw, 0))
+    d = ImageDraw.Draw(out)
+    for i in range(1, n):
+        d.rectangle((i * pw - 4, 0, i * pw + 4, H), fill=(10, 10, 12))
+    return out
+
+
+def rec_frame(im):
+    d = ImageDraw.Draw(im); m, L, wd = 34, 90, 7
+    for (x, y, sx, sy) in ((m, m, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
+        d.line((x, y, x + sx * L, y), fill=INK, width=wd); d.line((x, y, x, y + sy * L), fill=INK, width=wd)
+    f = ImageFont.truetype(MONO, 40)
+    d.ellipse((m + 40, m + 34, m + 72, m + 66), fill=(230, 30, 30)); d.text((m + 86, m + 26), 'REC', font=f, fill=INK)
+    bx, by = W - m - 150, m + 32
+    d.rectangle((bx, by, bx + 100, by + 40), outline=INK, width=5); d.rectangle((bx + 100, by + 11, bx + 110, by + 29), fill=INK)
+    for k in range(3):
+        d.rectangle((bx + 10 + k * 29, by + 9, bx + 32 + k * 29, by + 31), fill=INK)
+
+
+def evidence_photos(im, spec):
+    import math
+    for p in spec.get('photos', []):
+        src = load_source(p); x0, y0, x1, y1 = p.get('crop') or (0, 0, src.width, src.height)
+        ph = src.crop((int(x0), int(y0), int(x1), int(y1)))
+        w = int(p.get('w', 360)); h = int(w * ph.height / ph.width)
+        ph = ImageEnhance.Contrast(ph.resize((w, h), Image.LANCZOS)).enhance(1.15)
+        b = 14; card = Image.new('RGBA', (w + 2 * b, h + 2 * b + 26), (245, 242, 235, 255)); card.paste(ph, (b, b))
+        card = card.rotate(p.get('angle', -5), expand=True, resample=Image.BICUBIC)
+        sh = Image.new('RGBA', card.size, (0, 0, 0, 0)); sh.putalpha(card.split()[3].point(lambda a: int(a * 0.6)))
+        sh = sh.filter(ImageFilter.GaussianBlur(10))
+        x, y = p.get('xy', (W - card.width - 50, 70))
+        im.paste(sh, (int(x) + 10, int(y) + 14), sh); im.paste(card, (int(x), int(y)), card)
+        if p.get('pin', True):
+            d = ImageDraw.Draw(im); px, py = int(x + card.width / 2), int(y + 18)
+            d.ellipse((px - 15, py - 15, px + 15, py + 15), fill=(200, 25, 25), outline=(90, 0, 0), width=3)
+            d.ellipse((px - 6, py - 9, px + 1, py - 2), fill=(255, 150, 150))
+
+
 def grade(im, spec):
     im = ImageEnhance.Contrast(im).enhance(1.25)
     im = ImageEnhance.Color(im).enhance(1.15)
@@ -81,12 +143,17 @@ def grade(im, spec):
         v.line((0, y, W, y), fill=int(255 * dim * max(0, t - 0.35) / 0.65))
     from PIL import ImageChops
     shade = ImageChops.lighter(grad, vg)
+    if spec.get('shade') is False:
+        return im
     return Image.composite(Image.new('RGB', (W, H), (6, 8, 11)), im, shade)
 
 
 def draw_text(im, spec):
     d = ImageDraw.Draw(im)
-    lines = spec['lines']; left = spec.get('align', 'left') == 'left'; top = spec.get('valign', 'top') == 'top'
+    lines = spec.get('lines') or []
+    if not lines and not spec.get('chip'):
+        return
+    left = spec.get('align', 'left') == 'left'; top = spec.get('valign', 'top') == 'top'
     margin = 56; maxw = W * spec.get('text_width', 0.46)
     size = spec.get('max_size', 150)
     def width(line, f):
@@ -107,9 +174,16 @@ def draw_text(im, spec):
             asc, desc = f.getmetrics()
             if hl:
                 d.rectangle((x, y + size * 0.12, x + tw + 36, y + size * 1.0), fill=RED); x += 18
-            # hard drop shadow, then the type
-            d.text((x + 5, y + 6), txt, font=f, fill=(0, 0, 0))
-            d.text((x, y), txt, font=f, fill=INK)
+            # glow (optional), hard drop shadow, then the type
+            col = dict(white=INK, yellow=(255, 214, 10), cyan=(80, 235, 255))[spec.get('text_color', 'white')] if not hl else INK
+            if spec.get('glow') and not hl:
+                gl = Image.new('L', (W, H), 0); ImageDraw.Draw(gl).text((x, y), txt, font=f, fill=255)
+                gl = gl.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(14))
+                im.paste(Image.new('RGB', (W, H), tuple(int(c * 0.55) for c in col)), (0, 0), gl.point(lambda a: int(a * 0.9)))
+                d = ImageDraw.Draw(im)
+            for k in range(1, 4):
+                d.text((x + 2 + k, y + 3 + k), txt, font=f, fill=(0, 0, 0))
+            d.text((x, y), txt, font=f, fill=col)
             x += tw + (18 if hl else 0)
         y += lh
     if spec.get('chip'):
@@ -137,8 +211,11 @@ def draw_marks(im, spec):
 
 
 def make(spec, out):
-    im = crop169(load_source(spec), spec.get('crop'))
+    im = panels(spec)
     im = grade(im, spec)
+    evidence_photos(im, spec)
+    if spec.get('rec'):
+        rec_frame(im)
     draw_marks(im, spec)
     draw_text(im, spec)
     q = 92
