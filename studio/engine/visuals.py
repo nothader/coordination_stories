@@ -392,7 +392,7 @@ def r_stat(ctx, t):
             txt = val
         a = ease(prog(t, t0, 0.5)) * fade
         draw_text(L, (x, H / 2 - 30), txt, size=it.get('size', 150 if n == 1 else 120), weight='Bold',
-                  color={'red': RED, 'amber': AMBER, 'white': INK, 'cyan': CYAN}[it.get('color', 'white')], alpha=a, anchor='mm', mono=it.get('mono', False))
+                  color={'red': RED, 'amber': AMBER, 'white': INK, 'cyan': CYAN, 'green': GREEN, 'dim': DIM}[it.get('color', 'white')], alpha=a, anchor='mm', mono=it.get('mono', False))
         draw_text(L, (x, H / 2 + 80), it['label'].upper(), size=28, weight='Medium', color=DIM, alpha=a, anchor='mm', tracking=4)
     caption_chip(L, t, s, ctx)
     base.alpha_composite(L)
@@ -436,7 +436,7 @@ def r_quote(ctx, t):
             # reveal per row
             shown = txt[sum(len(r) + 1 for r in wrap(d, ln['text'], f, 1500)[:j]):][:len(row)]
             draw_text(L, (W / 2 - 750, y), shown, size=ln.get('size', 58), weight=ln.get('weight', 'SemiBold'),
-                      color={'red': RED, 'white': INK, 'amber': AMBER, 'dim': DIM}[ln.get('color', 'white')], alpha=fade)
+                      color={'red': RED, 'white': INK, 'amber': AMBER, 'dim': DIM, 'cyan': CYAN, 'green': GREEN}[ln.get('color', 'white')], alpha=fade)
             y += ln.get('size', 58) * 1.3
         y += 24
     if s.get('attrib'):

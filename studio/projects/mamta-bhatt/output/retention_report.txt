@@ -1,0 +1,6 @@
+[OK] BREAK lands at 0.5s
+       CLIMB: The Nurse From Nep(1) > The Missing Person(3) > The People's Case(5) > The Defence(6) > The Defendant Take(8) > Deliberation(9) > Luray(10)
+[WARN] Pacing plateau: 162s at one intensity, ending at 12.2 min. Vary the beat.
+[WARN] Pacing plateau: 162s at one intensity, ending at 18.0 min. Vary the beat.
+[OK] TURN at 20.4 min (71% of runtime)
+[OK] LAND: 5.5s after the final line

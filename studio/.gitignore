@@ -1,4 +1,5 @@
 projects/*/assets/img
+projects/*/assets/clips/
 projects/*/build/
 projects/*/output/*.mp4
 projects/*/output/*.wav

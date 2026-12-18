@@ -1,0 +1,44 @@
+{
+ "0": {
+  "file": "assets/clips/000.mp4",
+  "group": "broll",
+  "title": "Cars driving at night.webm",
+  "artist": "https://www.youtube.com/user/Editor",
+  "lic": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cars_driving_at_night.webm",
+  "short": "https://www.youtube.com/user/Editor / CC BY 3.0 (Wikimedia Commons)",
+  "w": 1920,
+  "h": 1080,
+  "dur": 16.0,
+  "excerpt": [
+   20.0,
+   16.0
+  ]
+ },
+ "900": {
+  "file": "assets/clips/900.mp4",
+  "group": "misc",
+  "title": "Rainy Night",
+  "artist": "Myousry6666",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rainy_Night.webm",
+  "short": "Myousry6666 / CC BY-SA 4.0",
+  "w": 1920,
+  "h": 1080,
+  "dur": 16.0,
+  "added": true
+ },
+ "901": {
+  "file": "assets/clips/901.mp4",
+  "group": "misc",
+  "title": "Raindrops against the window in the night city",
+  "artist": "Vjatseslav Robtsenkov (slavikfi)",
+  "lic": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Raindrops_against_the_window_in_the_night_city,_Las_Palmas.webm",
+  "short": "Vjatseslav Robtsenkov (slavikfi) / CC0",
+  "w": 1280,
+  "h": 720,
+  "dur": 15.2,
+  "added": true
+ }
+}

@@ -1,0 +1,201 @@
+{
+ "title": "The 4:13 A.M. Search",
+ "subtitle": "MANASSAS PARK, VIRGINIA \u00b7 JULY 2024",
+ "slug": "mamta-bhatt",
+ "minutes": 31,
+ "style": "truecrime",
+ "description": "At 4:13 a.m. on July 30, 2024, prosecutors say Naresh Bhatt searched \"diagram of brain\". His wife, nurse Mamta Kafle Bhatt, was never seen again. With no body, the case was built from receipts, cameras, phone records and a saw, until he took the stand himself. The full case as the Prince William County jury heard it, through the November 2026 guilty verdict.",
+ "created": "2026-12-18T18:46:30",
+ "look": "cobalt",
+ "structure": "trial",
+ "sources": [
+  "NBC4 Washington (nbcwashington.com): bond hearing, trial and verdict coverage, 2024-2026",
+  "WJLA 7News: arrest, bond hearing, indictment and trial coverage, 2024-2026",
+  "WTOP / InsideNoVa: charges, indictment and trial reporting",
+  "ABC7 / CNN: arrest and charging coverage, August 2024",
+  "FOX 5 DC and WUSA9: trial testimony and verdict coverage, 2026",
+  "Prince William County Commonwealth's Attorney: statement on the verdict, November 2026",
+  "Manassas Park Police Department: public statements, August 2024"
+ ],
+ "credits": [
+  "Narration: Microsoft Edge neural voice (en-US-BrianNeural)",
+  "Photographs: Wikimedia Commons contributors under CC0 / CC BY / CC BY-SA and public-domain U.S. government works (full list in CREDITS.txt)",
+  "Maps: Natural Earth (public domain), OpenStreetMap contributors (ODbL)",
+  "Documents, timelines and evidence graphics: reconstructions from court testimony as reported; not original court exhibits"
+ ],
+ "style_overrides": {
+  "palette": {
+   "BG": [
+    8,
+    14,
+    30
+   ],
+   "PANEL": [
+    14,
+    24,
+    46
+   ],
+   "INK": [
+    234,
+    240,
+    250
+   ],
+   "DIM": [
+    128,
+    146,
+    176
+   ],
+   "FAINT": [
+    48,
+    64,
+    96
+   ],
+   "RED": [
+    255,
+    110,
+    90
+   ],
+   "AMBER": [
+    255,
+    200,
+    90
+   ],
+   "CYAN": [
+    90,
+    210,
+    255
+   ],
+   "SEA": [
+    9,
+    20,
+    44
+   ],
+   "LAND": [
+    28,
+    44,
+    76
+   ],
+   "LAND_EDGE": [
+    90,
+    120,
+    170
+   ]
+  },
+  "fonts": {
+   "sans": "Inter-",
+   "mono": "JetBrainsMono",
+   "display": "InterDisplay"
+  },
+  "bg": {
+   "pattern": "dots",
+   "step": 48,
+   "glow": [
+    70,
+    110,
+    200
+   ],
+   "glow_alpha": 55
+  },
+  "chapter": "number",
+  "grain": 3.0,
+  "vignette": 0.35,
+  "photo": {
+   "sat": 0.85,
+   "dark": 0.9,
+   "contrast": 1.08,
+   "tint": [
+    0.95,
+    1.0,
+    1.08
+   ]
+  },
+  "music": {
+   "transpose": 2,
+   "bar": 7.0,
+   "bright": 1.15
+  },
+  "voice": "en-US-BrianNeural",
+  "rate": "-9%"
+ },
+ "thumbnails": [
+  {
+   "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/build/stills/001_90.jpg",
+   "crop": [
+    380,
+    300,
+    1300,
+    820
+   ],
+   "lines": [
+    "4:13 A.M."
+   ],
+   "text_color": "yellow",
+   "glow": true,
+   "align": "left",
+   "valign": "bottom",
+   "chip": "30 JULY 2024 \u00b7 HIS SEARCH HISTORY",
+   "dim": 0.45,
+   "arrow": [
+    800,
+    450,
+    630,
+    335
+   ]
+  },
+  {
+   "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/177.jpg",
+   "lines": [
+    "NO BODY.",
+    "*GUILTY*"
+   ],
+   "text_color": "cyan",
+   "glow": true,
+   "align": "left",
+   "valign": "top",
+   "chip": "PRINCE WILLIAM COUNTY \u00b7 NOV 2026",
+   "dim": 0.55
+  }
+ ],
+ "title_options": [
+  "Nurse Mamta Kafle Bhatt Vanished. Then Police Found His 4:13 A.M. Search",
+  "The Husband Who Searched 'Diagram of Brain' at 4:13 A.M.",
+  "Naresh Bhatt Said He Didn't Know Where Mamta Was. Then He TESTIFIED",
+  "No Body, 25 Search Warrants, and One Saw: The Mamta Kafle Bhatt Case",
+  "How a Missing Virginia Nurse Case Ended With Her Husband on the Stand"
+ ],
+ "tags": [
+  "Mamta Kafle Bhatt",
+  "Mamta Bhatt",
+  "Naresh Bhatt",
+  "Naresh Bhatt trial",
+  "Naresh Bhatt verdict",
+  "Mamta Kafle",
+  "Manassas Park",
+  "Manassas Park Virginia",
+  "Prince William County",
+  "Prince William County trial",
+  "Virginia murder trial",
+  "no body murder case",
+  "missing nurse",
+  "Nepali nurse missing",
+  "diagram of brain search",
+  "2024 missing person case",
+  "2026 murder verdict",
+  "first-degree murder",
+  "concealing a dead body",
+  "courtroom testimony",
+  "defendant testifies",
+  "true crime",
+  "true crime documentary",
+  "murder case",
+  "crime documentary",
+  "documentary",
+  "missing person",
+  "forensic evidence"
+ ],
+ "hashtags": [
+  "#TrueCrime",
+  "#MamtaKafleBhatt",
+  "#NareshBhatt"
+ ]
+}
