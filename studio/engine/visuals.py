@@ -14,8 +14,14 @@ import project
 _bg_cache = {}
 
 
+BACKDROP = None   # set by build.frame_for while a card is drawn over a photo/clip (spec img= / clip=)
+
+
 def dark_bg(style='plain'):
-    """Background for graphics. The look sets the pattern (grid / dots / lines / none) and the glow colour."""
+    """Background for graphics. The look sets the pattern (grid / dots / lines / none) and the glow colour.
+    While BACKDROP is set (a card with img= or clip=), the card is drawn over that media frame instead."""
+    if BACKDROP is not None:
+        return BACKDROP.copy()
     if style in _bg_cache:
         return _bg_cache[style].copy()
     bgs = STYLE.get('bg', {})
@@ -366,7 +372,7 @@ def r_stat(ctx, t):
     if s.get('img'):
         im = load_image(s['img'])
         fr, _ = ken_burns(im, t / ctx.dur, 1.1, 1.18)
-        base = grade(fr, sat=0.3, dark=0.32).filter(ImageFilter.GaussianBlur(5)).convert('RGBA')  # keep the number readable
+        base = grade(fr, sat=0.45, dark=s.get('bg_dark', 0.4)).filter(ImageFilter.GaussianBlur(2.5)).convert('RGBA')  # keep the number readable
     else:
         base = dark_bg('grid')
     L = new_layer()
@@ -408,7 +414,7 @@ def r_quote(ctx, t):
     if s.get('img'):
         im = load_image(s['img'])
         fr, _ = ken_burns(im, t / ctx.dur, 1.15, 1.25)
-        base = grade(fr, sat=0.2, dark=0.25).convert('RGBA')
+        base = grade(fr, sat=0.45, dark=s.get('bg_dark', 0.4)).convert('RGBA')
     else:
         base = dark_bg()
     L = new_layer(); d = ImageDraw.Draw(L)
@@ -455,7 +461,7 @@ def r_clock(ctx, t):
     if s.get('img'):
         im = load_image(s['img'])
         fr, _ = ken_burns(im, t / ctx.dur, 1.1, 1.2)
-        base = grade(fr, sat=0.3, dark=0.3).convert('RGBA')
+        base = grade(fr, sat=0.45, dark=s.get('bg_dark', 0.4)).convert('RGBA')
     else:
         base = dark_bg('grid')
     L = new_layer()

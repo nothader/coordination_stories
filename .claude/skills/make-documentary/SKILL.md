@@ -111,6 +111,12 @@ can't fill is where people scroll: fix the story, not the check.
 - Fact-check the finished script against the sources once more, legal status above all.
 
 ## 4. Images (free licences only)
+Search for the case's own things, not moods: each place named in the record, the car model, the stores, the
+tools, the court, a police car of the same force, the landfill. 40-60 usable images per film.
+When the Commons API answers 429 (it often does from cloud IPs), its category HTML pages still work:
+`python3 studio/tools/commons_cat.py studio/projects/<slug> "Dumpsters_in_the_United_States:group" ... --per=14`
+appends free-licence files to the project's list; then `images fetch --cdn --ids ...` as usual.
+No identifiable bystanders or children in file photos (pick another or `blur`).
 ```
 python3 studio/make.py images <slug> search --cat "<Commons category>" --group <chapter-word>
 python3 studio/make.py images <slug> search --query "<terms>" --group <chapter-word>
@@ -147,6 +153,14 @@ python3 studio/make.py clips <slug> add <file-or-url> --lic "Public domain" --ar
   like any photo. Blur minors, bystanders, plates and addresses with `blur` (use `keys` to track in a clip).
 
 ## 5. Scenes
+**Media first.** The film is mostly pictures: photos and footage of the real places, and file photos of the
+same kind of thing (the car model, the store, the saw model, a courtroom), chipped `FILE PHOTO · ... (NOT THE
+EXHIBIT / NOT THIS COURT)`. The facts go ON the picture as `label` / `text` / `circle` / `arrow` annotations,
+and `seq=[(at, img), ...]` changes the picture as the narration names each thing. Cards (`document`, `board`,
+`timeline`, `phone`, `people`, `bars`) take `img=` or `clip=` and are drawn over that media, darkened
+(`bg_dark`, `bg_blur`). The plain page only where a card reads better alone: the key exhibit (a search log, an
+indictment), the evidence summary board, the verdict, one or two lines that must land in silence.
+Common sense per scene; count the plain-page scenes at the end (a handful, not dozens).
 - `make.py check <slug>` voices the script and runs the beat check on the automatic plan.
 - `make.py plan <slug>` writes the automatic plan to `scenes.py`; hand-tune it.
   `studio/examples/scenes_reference.py` has every scene type with example values:

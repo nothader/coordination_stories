@@ -273,7 +273,12 @@ def frame_for(ctx, t):
     elif v == 'network' and sc.get('variant') == 'bridge':
         f = r_bridge(ctx, t)
     elif v in diagrams.RENDERERS:
-        f = diagrams.RENDERERS[v](ctx, t)
+        if sc.get('img') is not None or sc.get('clip') is not None:
+            visuals.BACKDROP = backdrop(ctx, t)
+        try:
+            f = diagrams.RENDERERS[v](ctx, t)
+        finally:
+            visuals.BACKDROP = None
     else:
         raise ValueError(v)
     if sc.get('blackout') is not None:
@@ -283,6 +288,29 @@ def frame_for(ctx, t):
             flick = 1.0 if t - tb > 0.5 else (0.6 if int((t - tb) * 20) % 3 == 0 else 1.0)
             f = Image.eval(f.convert('RGB'), lambda px: int(px * k * flick))
     # global fade in/out at scene edges (very short, avoids pops)
+    return f
+
+
+def backdrop(ctx, t):
+    """Media under a card (board, document, timeline, phone, people, bars...): the scene's img= or clip= with its
+    Ken Burns move, darkened (bg_dark, default 0.42) and softened (bg_blur, default 1.5) so the card stays readable."""
+    from PIL import ImageEnhance, ImageFilter
+    sc = ctx.spec
+    spec = {k: v for k, v in sc.items() if k not in ('ann', 'chip', 'title')}
+    spec['credit'] = ''
+    if sc.get('clip') is not None:
+        spec['start'] = sc.get('src_start', 0); spec['clip_file'] = clip_path(sc['clip'])
+        cred = 'Footage: ' + CLIPS.get(str(sc['clip']), {}).get('short', '')
+        ctx.spec = spec; f = visuals.r_clip(ctx, t)
+    else:
+        spec['img'] = img_path(sc['img']); cred = 'Photo: ' + img_credit(sc['img'])
+        ctx.spec = spec; f = visuals.r_photo(ctx, t)
+    ctx.spec = sc
+    f = ImageEnhance.Brightness(f.convert('RGB')).enhance(sc.get('bg_dark', 0.42))
+    if sc.get('bg_blur', 1.5):
+        f = f.filter(ImageFilter.GaussianBlur(sc.get('bg_blur', 1.5)))
+    f = f.convert('RGBA'); L = new_layer()
+    visuals.credit(L, t, cred, ctx); f.alpha_composite(L)
     return f
 
 

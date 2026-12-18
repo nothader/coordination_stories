@@ -119,28 +119,22 @@
  },
  "thumbnails": [
   {
-   "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/build/stills/001_90.jpg",
+   "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/335.jpg",
    "crop": [
-    380,
     300,
-    1300,
-    820
+    300,
+    3400,
+    2500
    ],
    "lines": [
     "4:13 A.M."
    ],
    "text_color": "yellow",
    "glow": true,
-   "align": "left",
+   "align": "right",
    "valign": "bottom",
-   "chip": "30 JULY 2024 \u00b7 HIS SEARCH HISTORY",
-   "dim": 0.45,
-   "arrow": [
-    800,
-    450,
-    630,
-    335
-   ]
+   "chip": "HIS SEARCH: \"DIAGRAM OF BRAIN\"",
+   "dim": 0.5
   },
   {
    "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/177.jpg",

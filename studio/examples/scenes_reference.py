@@ -123,3 +123,12 @@ scene([21, 22], 'map', view=[(0, TOWN[0], TOWN[1], 0.6), ('end', TOWN[0] + 0.05,
                   label='SEARCH AREA')],
       sfx=[('@found', 'siren', 0.4)], amb='city')
 # routes also take walk=True (a dot on foot), plane=True and ship=True.
+
+# ---- media first ---------------------------------------------------------------------------------------------
+# any card over a photo or clip (darkened, softened): img=<id> or clip=<id>, bg_dark (0.42), bg_blur (1.5)
+scene([23, 24], 'timeline', img=12, head='Prosecution timeline', title='The night', range=(20.5, 24),
+      events=[('21:14', 21.23, 'Phone moves north', 0.4, 'red')])
+# the picture changes as the narration names each thing; labels stay on screen (frame coords)
+scene([25], 'photo', img=7, seq=[(0, 7), ('@store', 8), ('@knives', 9)], chip='FILE PHOTOS',
+      ann=[dict(type='label', xy=(0.06, 0.72), text='The hardware store', at='@store', color='white'),
+           dict(type='label', xy=(0.06, 0.80), text='A set of knives', at='@knives', color='red')])
