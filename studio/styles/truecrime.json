@@ -35,5 +35,11 @@
   "sad",
   "tension",
   "sad"
- ]
+ ],
+ "breath": {
+  "auto": true,
+  "after_chapter": 5.0,
+  "after_beat": 4.0,
+  "swell": 0.5
+ }
 }

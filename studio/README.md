@@ -15,7 +15,9 @@ python3 studio/make.py stills  <slug>     # visual QA
 python3 studio/make.py render  <slug>     # -> projects/<slug>/output/<slug>.mp4
 python3 studio/make.py package <slug>     # thumbnails + tags
 python3 studio/make.py publish <slug>     # split into checksummed parts for the Downloads page
-python3 studio/make.py cleanup <slug>     # delete images + build cache after delivery
+python3 studio/make.py clips <slug> search --query "rain night street" --group night   # free b-roll
+python3 studio/make.py clips <slug> fetch --ids 4@300+12    # only those 12 s, cut straight from the URL
+python3 studio/make.py cleanup <slug>     # delete images, clips + build cache after delivery
 ```
 In a Claude Code session the `make-documentary` skill (`.claude/skills/make-documentary/SKILL.md`)
 runs all of it, including research, beats, the script and the true-crime rules (legal status, victims, sources).
@@ -23,7 +25,7 @@ runs all of it, including research, beats, the script and the true-crime rules (
 ## Layout
 | Path | What |
 |---|---|
-| `make.py` | the one command: research, new, status, images, plan, check, stills, preview, render, package, publish, cleanup, styles |
+| `make.py` | the one command: research, new, status, images, clips, plan, check, stills, preview, render, package, publish, cleanup, styles |
 | `engine/` | renderer: `tts.py` (edge-tts + word timings), `autoplan.py` (script -> scenes), `build.py` (timing, frames, mix, encode), `visuals.py` (photo, cards, map), `diagrams.py` (network, timeline, bars, people), `evidence.py` (board, circles), `crime.py` (phone, document, floorplan), `kit.py`, `gfx.py`, `audio.py` (score + sound design), `beats.py` (retention check), `project.py` |
 | `styles/` | `truecrime` (the only style) on top of `default.json`. Any key can be overridden per project in `brief.json` -> `style_overrides` |
 | `looks/` | per-film visual identity (palette, fonts, background, chapter cards, grade, music key, voice): ember, archive, arctic, cobalt, dossier, signal |
@@ -48,6 +50,12 @@ The phone had not stayed home. At 21:14 it connected to a tower eleven miles nor
 One paragraph = one narration clip. Headings make chapter cards; `"quotes"` become typewriter quote
 cards; big numbers become counting stat cards; short sentences become on-photo labels.
 Without a `scenes.py`, `autoplan.py` builds the edit; `make.py plan <slug>` writes it out for hand-tuning.
+
+`<!-- pause=5 -->` above a paragraph is a dramatic pause before it: a `breath` scene of pure cinematography
+(no voice, no on-screen text, 2.39:1 letterbox, slow dissolves between b-roll clips or photos, the score
+swells into the silence). Autoplan also puts one after each chapter card and after the `turn` beat; the
+style's `"breath"` block sets their lengths and the swell. Footage is credited in CREDITS.txt and the
+description, never on screen during a pause.
 
 ## Retention check
 Runs before every render on the actual timed cut: BREAK in the first ~30 s, stakes rise chapter by chapter

@@ -4,6 +4,7 @@ Reads <project>/narration.md, writes <project>/build/tts/{hash}.mp3/.json + inde
 Markers (HTML comments, never spoken):
   right under a '## heading':   <!-- mood=tension stakes=6 -->
   right above a paragraph:      <!-- beat=break -->   (break | before | turn | land)
+  a dramatic pause (b-roll, no voice) before the next paragraph:  <!-- pause=5 -->  (seconds)
 """
 import asyncio, hashlib, json, os, re, ssl, subprocess, sys
 import edge_tts
@@ -30,7 +31,7 @@ def _kv(s):
 
 
 def paragraphs(md):
-    out = []; chap = None; pending = []
+    out = []; chap = None; pending = []; pause = 0.0
     for block in re.split(r'\n\s*\n', open(md).read()):
         b = block.strip()
         if not b or b.startswith('---') or (b.startswith('*') and b.endswith('*') and not out):
@@ -49,6 +50,7 @@ def paragraphs(md):
             continue
         for m in metas:
             if 'beat' in m: pending.append(m['beat'])
+            if 'pause' in m: pause += float(m['pause'])
             if out and 'chapter' in out[-1]:
                 if 'mood' in m: out[-1]['mood'] = m['mood']
                 if 'stakes' in m: out[-1]['stakes'] = int(m['stakes'])
@@ -57,6 +59,8 @@ def paragraphs(md):
         it = {'text': re.sub(r'\*', '', b.replace('\n', ' ')), 'chapter_name': chap}
         if pending:
             it['beats'] = pending; pending = []
+        if pause:
+            it['pause'] = round(pause, 2); pause = 0.0
         out.append(it)
     return out
 

@@ -18,6 +18,8 @@ OUT = project.OUT
 BRIEF, STYLE = project.BRIEF, project.STYLE
 _imgs = os.path.join(ROOT, 'assets', 'images.json')
 IMGS = json.load(open(_imgs)) if os.path.exists(_imgs) else {}  # id -> {file, group, title, artist, lic, page, short}
+_clips = os.path.join(ROOT, 'assets', 'clips.json')
+CLIPS = json.load(open(_clips)) if os.path.exists(_clips) else {}  # id -> {file, group, title, artist, lic, page, short, dur}
 TTS = json.load(open(os.path.join(B, 'tts', 'index.json')))
 
 
@@ -29,7 +31,7 @@ def _load_scenes():
         m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
         return m.S
     import autoplan
-    return autoplan.plan(TTS, IMGS, STYLE, BRIEF)
+    return autoplan.plan(TTS, IMGS, STYLE, BRIEF, CLIPS)
 
 
 SCENES = _load_scenes()
@@ -53,6 +55,7 @@ def layout():
     t = 0.0; out = []; cur_ch = ['COLD OPEN', None]
     for k, sc in enumerate(SCENES):
         d = dict(sc); d['k'] = k; d['start'] = t
+        d['src_start'] = sc.get('start', 0)   # a clip scene's start= is the offset into the source, not the timeline
         paras = []; cur = sc.get('lead', LEAD)
         for i in sc['paras']:
             it = TTS[i]
@@ -122,6 +125,15 @@ def img_path(i):
     return os.path.join(ROOT, IMGS[str(j)]['file'])
 
 
+def clip_path(i):
+    if isinstance(i, str) and os.path.exists(i):
+        return i
+    e = CLIPS.get(str(i))
+    if not e or not os.path.exists(os.path.join(ROOT, e['file'])):
+        raise FileNotFoundError(f'clip {i}: not downloaded (run make.py clips <slug> fetch --ids {i})')
+    return os.path.join(ROOT, e['file'])
+
+
 def img_credit(i):
     p = img_path(i)
     for k, v in IMGS.items():
@@ -131,6 +143,74 @@ def img_credit(i):
 
 
 # ---------------------------------------------------------------------------------------------
+class _Sub:
+    """A shot inside a breath scene: its own clock, duration and spec."""
+    def __init__(self, spec, dur):
+        self.spec = spec; self.dur = dur; self.sc = dict(k=-1, paras=[], start=0); self.words = []
+
+    def T(self, x):
+        return Ctx.T(self, x)
+
+
+def breath_shots(sc):
+    """-> [(t0, t1, spec)] for a breath scene; shots without dur share what is left evenly."""
+    shots = sc.get('shots') or []
+    fixed = sum(x.get('dur', 0) for x in shots); free = [x for x in shots if not x.get('dur')]
+    each = max(0.8, (sc['dur'] - fixed) / len(free)) if free else 0
+    out, t0 = [], 0.0
+    for x in shots:
+        d = x.get('dur') or each
+        out.append((t0, t0 + d, x)); t0 += d
+    return out
+
+
+def _shot_frame(x, t, dur, sc):
+    spec = dict(x); spec['credit'] = None
+    spec.setdefault('sat', sc.get('sat', STYLE['photo']['sat'] * 0.85))
+    spec.setdefault('dark', sc.get('dark', STYLE['photo']['dark'] * 0.92))
+    if x.get('clip') is not None:
+        spec['clip_file'] = clip_path(x['clip'])
+        return visuals.r_clip(_Sub(spec, dur), t)
+    spec['img'] = img_path(x['img'])
+    spec.setdefault('kb', dict(z0=1.02, z1=1.12, c0=(0.5, 0.5), c1=(0.5 + 0.04 * (sum(map(ord, str(x['img']))) % 3 - 1), 0.48)))
+    return visuals.r_photo(_Sub(spec, dur), t)
+
+
+def r_breath(ctx, t):
+    """Dramatic pause: no narration, no labels, no credit on screen. Pure b-roll (clips and/or photos) in
+    2.39:1 letterbox with slow dissolves; music swells because nothing ducks it. Spec: paras=[], dur,
+    shots=[dict(clip=ID, start=, speed=, audio=) | dict(img=ID, kb=...), ...] (each may set dur),
+    xfade (s, default 0.8), bars (True), dip (fade from/to black, s, default 0.35), slate ('small mono line').
+    Footage and images are credited in CREDITS.txt and the description instead of on screen."""
+    sc = ctx.spec; xf = sc.get('xfade', 0.8)
+    shots = breath_shots(dict(sc, dur=ctx.dur))
+    if not shots:
+        raise ValueError(f"breath scene {sc.get('k')}: give shots=[dict(clip=...)|dict(img=...)]")
+    cur = max([j for j, (a, b, x) in enumerate(shots) if t >= a] or [0])
+    a, b, x = shots[cur]
+    f = _shot_frame(x, t - a, b - a + xf, sc).convert('RGB')
+    if cur and t - a < xf:
+        pa, pb, px = shots[cur - 1]
+        f0 = _shot_frame(px, t - pa, pb - pa + xf, sc).convert('RGB')
+        f = Image.blend(f0, f, ease((t - a) / xf))
+    f = f.convert('RGBA')
+    L = new_layer(); d = ImageDraw.Draw(L)
+    if sc.get('bars', True):
+        bh = int((H - W / 2.39) / 2 * ease(prog(t, 0, 0.7)))
+        if bh > 0:
+            d.rectangle([0, 0, W, bh], fill=(0, 0, 0, 255)); d.rectangle([0, H - bh, W, H], fill=(0, 0, 0, 255))
+    if sc.get('slate'):
+        sa = 0.8 * ease(prog(t, 0.8, 0.8)) * (1 - ease(prog(t, ctx.dur - 1.2, 0.8)))
+        draw_text(L, (W / 2, H - (H - W / 2.39) / 4), sc['slate'], size=24, color=DIM, alpha=sa, anchor='mm', mono=True, tracking=6)
+    f.alpha_composite(L)
+    dip = sc.get('dip', 0.35)
+    if dip:
+        k = ease(prog(t, 0, dip)) * (1 - ease(prog(t, ctx.dur - dip, dip)))
+        if k < 1:
+            f = Image.eval(f.convert('RGB'), lambda px: int(px * k))
+    return f
+
+
 def r_chapterlet(ctx, t):
     s = ctx.spec
     im = visuals.dark_bg('plain'); L = new_layer()
@@ -175,6 +255,15 @@ def frame_for(ctx, t):
             draw_text(L, (W / 2, H - 70), sc['foot'], size=20, color=DIM,
                       alpha=ease(prog(t, ctx.dur - 4.5, 0.8)), anchor='mm')
             f = f.convert('RGBA'); f.alpha_composite(L)
+    elif v == 'clip':
+        spec = dict(sc, start=sc.get('src_start', 0)); spec['clip_file'] = clip_path(sc['clip'])
+        if not spec.get('credit') or spec.get('credit') is True:
+            spec['credit'] = 'Footage: ' + CLIPS.get(str(sc['clip']), {}).get('short', '')
+        ctx.spec = spec
+        f = visuals.r_clip(ctx, t)
+        ctx.spec = sc
+    elif v == 'breath':
+        f = r_breath(ctx, t)
     elif v == 'chapter':
         f = visuals.r_chapter(ctx, t)
     elif v == 'chapterlet':
@@ -232,10 +321,13 @@ def r_bridge(ctx, t):
 # ---------------------------------------------------------------------------------------------
 def spec_hash(sc):
     blob = json.dumps({k: v for k, v in sc.items() if k not in ('start', 'end')}, sort_keys=True, default=str)
-    src = ''.join(open(os.path.join(project.ENGINE, f)).read() for f in ('gfx.py', 'visuals.py', 'diagrams.py', 'build.py'))
+    src = ''.join(open(os.path.join(project.ENGINE, f)).read() for f in sorted(os.listdir(project.ENGINE)) if f.endswith('.py'))
     src += json.dumps(STYLE, sort_keys=True)
     files = [img_path(sc['img'])] if sc.get('img') is not None else []
     files += [img_path(b) for _, b in sc.get('seq', []) or []]
+    files += [clip_path(sc['clip'])] if sc.get('clip') is not None else []
+    for x in sc.get('shots', []) or []:
+        files.append(clip_path(x['clip']) if x.get('clip') is not None else img_path(x['img']))
     stamp = [(f, os.path.getsize(f), int(os.path.getmtime(f))) for f in files]  # re-render when an image file changes
     return hashlib.md5((blob + src + str(stamp)).encode()).hexdigest()[:12]
 
@@ -272,6 +364,28 @@ def still(sc, fracs=(0.15, 0.5, 0.9)):
 
 
 # ---------------------------------------------------------------------------------------------
+def _clip_audio(A, bus, x, dur, at, tag):
+    """Place a clip's own sound (gain x['audio']) on the bus at time `at`, faded at both ends."""
+    SR = A.SR
+    seg = os.path.join(B, f"clipaudio_{tag}.wav")
+    sp = x.get('speed', 1.0)
+    has = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0',
+                          clip_path(x['clip'])], capture_output=True, text=True).stdout.strip()
+    if not has:
+        print(f"  clip {x['clip']} has no sound track: audio= ignored", file=sys.stderr); return
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(x.get('start', 0)), '-i', clip_path(x['clip']),
+                    '-t', str(dur * sp), '-vn', '-ac', '2', '-ar', str(SR)] +
+                   (['-af', f'atempo={sp}'] if sp != 1.0 and 0.5 <= sp <= 2.0 else []) + [seg], check=False)
+    if os.path.exists(seg) and os.path.getsize(seg) > 1000:
+        import wave
+        with wave.open(seg) as wf:
+            raw = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).reshape(-1, 2) / 32768.0
+        f = min(int(0.4 * SR), len(raw) // 3)
+        if f:
+            raw = raw.copy(); raw[:f] *= np.linspace(0, 1, f)[:, None]; raw[-f:] *= np.linspace(1, 0, f)[:, None]
+        A.place(bus, raw, at, float(x['audio']))
+
+
 def build_audio(tl, total):
     import audio as A
     SR = A.SR
@@ -323,6 +437,22 @@ def build_audio(tl, total):
             if 'whoosh' not in cache:
                 cache['whoosh'] = A.sfx_whoosh()
             A.place(sfx, cache['whoosh'], max(0, sc['start'] - 0.5), 0.18)
+        if sc['vis'] == 'clip' and sc.get('audio'):
+            # the clip's own sound under the narration (gain = audio=...), faded at both ends
+            _clip_audio(A, amb, dict(sc, start=sc.get('src_start', 0)), sc['dur'], sc['start'], f"{sc['k']:03d}")
+        if sc['vis'] == 'breath':
+            for j, (a0, b0, x) in enumerate(breath_shots(sc)):
+                if x.get('clip') is not None and x.get('audio'):
+                    _clip_audio(A, amb, x, b0 - a0 + sc.get('xfade', 0.8), sc['start'] + a0, f"{sc['k']:03d}_{j}")
+            # the score comes up into the silence
+            sw = float(sc.get('swell', 0.5))
+            if sw:
+                i0, i1 = int(sc['start'] * SR), min(n, int(sc['end'] * SR))
+                ramp = min(int(1.2 * SR), (i1 - i0) // 3)
+                env = np.ones(i1 - i0) * (1 + sw)
+                if ramp:
+                    env[:ramp] = np.linspace(1, 1 + sw, ramp); env[-ramp:] = np.linspace(1 + sw, 1, ramp)
+                music[i0:i1] *= env[:, None]
         if sc.get('amb'):
             clip = A.AMB.get(sc['amb'], A.amb_room)(sc['dur'] + 1)
             f = int(0.8 * SR); clip[:f] *= np.linspace(0, 1, f)[:, None]; clip[-f:] *= np.linspace(1, 0, f)[:, None]
@@ -362,12 +492,19 @@ def write_srt(tl):
 
 
 def write_credits(tl):
-    used = set()
+    used = set(); used_clips = set()
     for sc in tl:
         if sc.get('img') is not None:
             used.add(img_path(sc['img']))
         for _, b in sc.get('seq', []) or []:
             used.add(img_path(b))
+        if sc.get('clip') is not None:
+            used_clips.add(str(sc['clip']))
+        for x in sc.get('shots', []) or []:
+            if x.get('clip') is not None:
+                used_clips.add(str(x['clip']))
+            elif x.get('img') is not None:
+                used.add(img_path(x['img']))
     lines = [BRIEF.get('title', project.SLUG), '',
              'Narration: synthetic voice (Microsoft Edge neural TTS). Music & sound design: procedurally generated for this film.']
     if any(sc['vis'] == 'map' for sc in tl):
@@ -379,6 +516,11 @@ def write_credits(tl):
     for k, v in sorted(IMGS.items(), key=lambda kv: int(kv[0])):
         if os.path.join(ROOT, v['file']) in used:
             lines.append(f'- "{v["title"]}" by {v["artist"] or "unknown"}, {v["lic"]}, {v["page"]}')
+    if used_clips:
+        lines += ['', 'FOOTAGE:']
+        for k, v in sorted(CLIPS.items(), key=lambda kv: int(kv[0])):
+            if k in used_clips:
+                lines.append(f'- "{v["title"]}" by {v["artist"] or "unknown"}, {v["lic"]}, {v["page"]}')
     open(os.path.join(OUT, 'CREDITS.txt'), 'w').write('\n'.join(lines) + '\n')
     # YouTube description: hook + chapter timestamps (from the actual cut) + credits
     def mmss(x):

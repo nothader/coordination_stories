@@ -14,6 +14,10 @@ Rules
   * everything else        -> photos with Ken Burns moves; long passages crossfade 2-3 photos;
                               one short line from the passage is called out as a red label
   * last paragraph         -> closing title card, short tail (LAND <= 6 s)
+  * dramatic pauses        -> 'breath' scenes (no voice, letterboxed b-roll, music swells): after each
+                              chapter card, after the 'turn' beat, and wherever narration.md
+                              has <!-- pause=N -->. Uses fetched clips first, then photos. Tune with the
+                              style's "breath": {"auto", "after_chapter", "after_beat", "swell"}.
 """
 import os, re
 import project
@@ -21,7 +25,7 @@ import project
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen'.split()
 SCENE_MAX_S = 24.0      # narration per scene before cutting to a new visual
 CROSSFADE_S = 11.0      # add another photo every ~11 s inside a long scene
-NUM = re.compile(r'(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?:\s*(%|percent|per cent|million|billion|thousand))?((?:\s+(?!and\b|but\b|or\b)[A-Za-z][\w-]*){1,3})?')
+NUM = re.compile(r'(?<![\w.:])(?!\d+:\d)(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?!:\d)(?:\s*(%|percent|per cent|million|billion|thousand))?((?:\s+(?!and\b|but\b|or\b)[A-Za-z][\w-]*){1,3})?')
 QUOTE = re.compile(r'["“]([^"”]{6,160})["”]')
 
 
@@ -68,8 +72,38 @@ def _number(text):
     return dict(value=int(v) if v.is_integer() else raw, label=tail or '')
 
 
-def plan(tts, imgs, style, brief):
+def plan(tts, imgs, style, brief, clips=None):
     S = []
+    clips = clips or {}
+    have_clips = sorted(int(k) for k, v in clips.items() if os.path.exists(os.path.join(project.P, v['file'])))
+    cused = []
+    bstyle = style.get('breath', {})
+
+    def pick_clip(chapter):
+        key = re.sub(r'[^a-z0-9]+', '-', (chapter or '').lower()).strip('-')
+        pool = [k for k in have_clips if (clips[str(k)].get('group') or '') and clips[str(k)]['group'] in key] or have_clips
+        fresh = [k for k in pool if k not in cused[-max(2, len(pool) - 1):]] or pool
+        if not fresh:
+            return None
+        k = fresh[0]; cused.append(k)
+        n = cused.count(k) - 1   # reuse a clip from a later point each time
+        src = float(clips[str(k)].get('dur') or 0)
+        skip = max(1.5, 0.12 * src) if src > 10 else 0   # sources often open on a title card or slate
+        return dict(clip=k, start=round(skip + (n * 7.0) % max(1.0, src - skip - 8), 1) if src > 10 else 0, speed=0.85)
+
+    def breath(dur):
+        """A dramatic pause: no voice, b-roll only. Clips first, then photos."""
+        if not (have or have_clips) or not bstyle.get('auto', True):
+            return
+        n = 2 if dur >= 4.5 else 1
+        shots = []
+        for _ in range(n):
+            c = pick_clip(chapter)
+            shots.append(c if c else dict(img=pick(chapter)))
+        if any(x.get('img') is None and x.get('clip') is None for x in shots):
+            return
+        S.append(dict(paras=[], vis='breath', dur=round(dur, 1), shots=shots, mood=mood,
+                      swell=bstyle.get('swell', 0.5)))
     have = sorted(int(k) for k, v in imgs.items() if os.path.exists(os.path.join(project.P, v['file'])))
     groups = {}
     for k in have:
@@ -157,6 +191,7 @@ def plan(tts, imgs, style, brief):
             S.append(dict(paras=[], vis='chapter', num=num_s, title=title, sub=None, dur=4.2, stakes=stakes, mood=mood,
                           sfx=[(0.0, 'whoosh', 0.5), (0.7, 'hit', 0.55)]))
             chapter = name; chip = title.upper()
+            breath(bstyle.get('after_chapter', 5.0))
             continue
         if 'text' not in it:
             continue
@@ -166,6 +201,9 @@ def plan(tts, imgs, style, brief):
                           img=pick(chapter) if have else None, mood=mood, tail=3.0,
                           foot='Sources and image credits are in the description.', sfx=[('end-3', 'boom', 0.6)]))
             continue
+        if it.get('pause'):
+            flush(buf); buf, acc = [], 0.0
+            breath(float(it['pause']))
         d = it.get('dur', 5)
         standalone = bool(QUOTE.search(it['text'])) or bool(_number(it['text']))
         if buf and (acc + d > SCENE_MAX_S or standalone or len(buf) >= 3):
@@ -173,6 +211,10 @@ def plan(tts, imgs, style, brief):
         buf.append((i, it)); acc += d
         if standalone:
             flush(buf); buf, acc = [], 0.0
+        nxt = tts[i + 1] if i + 1 < len(tts) else {}
+        if 'turn' in it.get('beats', []) and nxt and not nxt.get('pause') and 'chapter' not in nxt:
+            flush(buf); buf, acc = [], 0.0
+            breath(bstyle.get('after_beat', 4.0))
     flush(buf)
     if not title_done and S:
         S.insert(min(1, len(S)), dict(paras=[], vis='title', title=brief.get('title', '').upper(), sub=brief.get('subtitle', '').upper(),

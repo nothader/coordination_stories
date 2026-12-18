@@ -4,6 +4,7 @@
   make.py new "The Vanishing of <Name>" --minutes 32 --subtitle "<town, state · date>"
   make.py status   <slug>           # script length vs target, images, beat check
   make.py images   <slug> ...       # = tools/commons.py (search / list / fetch / import-zip)
+  make.py clips    <slug> ...       # = tools/clips.py: free video clips (Commons, Internet Archive) + add found media
   make.py plan     <slug> [--force] # write the automatic scene plan to scenes.py for hand-tuning
   make.py check    <slug>           # voice the script, then run the retention beat check only
   make.py stills   <slug>           # 3 stills per scene in build/stills (fast visual QA)
@@ -224,7 +225,9 @@ def cmd_plan(p, force):
             "tts = json.load(open(os.path.join(project.B, 'tts', 'index.json')))\n"
             "ip = os.path.join(project.P, 'assets', 'images.json')\n"
             "imgs = json.load(open(ip)) if os.path.exists(ip) else {}\n"
-            f"open({out!r}, 'w').write(autoplan.to_python(autoplan.plan(tts, imgs, project.STYLE, project.BRIEF)))\n"
+            "cp = os.path.join(project.P, 'assets', 'clips.json')\n"
+            "clips = json.load(open(cp)) if os.path.exists(cp) else {}\n"
+            f"open({out!r}, 'w').write(autoplan.to_python(autoplan.plan(tts, imgs, project.STYLE, project.BRIEF, clips)))\n"
             "print('wrote', " + repr(out) + ")\n")
     env = dict(os.environ, DOC_PROJECT=p, PYTHONPATH=ENGINE)
     return subprocess.run([sys.executable, '-c', code], env=env, cwd=ENGINE).returncode
@@ -257,6 +260,9 @@ def cmd_cleanup(p, everything):
     img = os.path.join(p, 'assets', 'img')
     n = len(os.listdir(img)) if os.path.isdir(img) else 0
     shutil.rmtree(img, ignore_errors=True); os.makedirs(img, exist_ok=True)
+    clips = os.path.join(p, 'assets', 'clips')
+    nc = len(os.listdir(clips)) if os.path.isdir(clips) else 0
+    shutil.rmtree(clips, ignore_errors=True)
     shutil.rmtree(os.path.join(p, 'build'), ignore_errors=True)
     b = json.load(open(os.path.join(p, 'brief.json')))
     dsv = os.path.join(p, 'download_page', 'videos', b.get('slug') or os.path.basename(p))
@@ -265,7 +271,7 @@ def cmd_cleanup(p, everything):
             os.remove(os.path.join(dsv, f))  # parts already live on the Downloads page
     if everything:
         shutil.rmtree(os.path.join(p, 'output'), ignore_errors=True)
-    print(f'deleted {n} images and the build cache' + (' and output/' if everything else ' (output/ kept)'))
+    print(f'deleted {n} images, {nc} clips and the build cache' + (' and output/' if everything else ' (output/ kept)'))
 
 
 def main():
@@ -293,6 +299,9 @@ def main():
     if c == 'images':
         sub = extra[0] if extra else 'list'
         return subprocess.run([sys.executable, os.path.join(STUDIO, 'tools', 'commons.py'), sub, p, *extra[1:]]).returncode
+    if c == 'clips':
+        sub = extra[0] if extra else 'list'
+        return subprocess.run([sys.executable, os.path.join(STUDIO, 'tools', 'clips.py'), sub, p, *extra[1:]]).returncode
     if c == 'status':
         return cmd_status(p)
     if c == 'cleanup':

@@ -89,6 +89,10 @@ can't fill is where people scroll: fix the story, not the check.
   cold-open recipe, device, motif and ending; write in its narration voice.
 - Under each heading: `<!-- mood=calm|hope|sad|tension|dread stakes=1-10 -->`; stakes rise until the turn.
 - Above beat paragraphs: `<!-- beat=break -->`, `before`, `turn`, `land`.
+- Dramatic pauses: `<!-- pause=5 -->` above a paragraph puts 5 s of pure cinematography before it (no voice,
+  no labels, letterboxed b-roll, the score swells). Autoplan already adds one after every chapter card and
+  after the `turn`; add 2-4 more by hand where a line needs to land (after a reveal, before a verdict, after
+  the victim is first named). Never stack two; never pause inside the first 30 s.
 - One paragraph = one narration clip: 1-3 short spoken sentences. "Quoted lines" become quote cards;
   big numbers become counting stat cards; short punchy sentences become red on-photo labels.
 - Fact-check the finished script against the sources once more, legal status above all.
@@ -107,6 +111,28 @@ fails too and the user's computer is attached: write `make.py images <slug> urls
 run `studio/tools/relay_fetch.py` there (stdlib only), then `make.py images <slug> import-zip <url>` here and
 delete the relay folder there. Otherwise use what downloaded; the engine falls back to the same group.
 
+## 4b. Footage and b-roll (free licences only)
+```
+python3 studio/make.py clips <slug> search --query "rain night street" --group <chapter-word>   # Commons video
+python3 studio/make.py clips <slug> search --ia --query "police 1970s" --group <chapter-word>    # Internet Archive
+python3 studio/make.py clips <slug> search --pexels|--pixabay --query "rain window night"        # stock (API key)
+python3 studio/make.py clips <slug> list
+python3 studio/make.py clips <slug> fetch --ids 4@300+12,22    # ID@START+LEN cuts only those seconds remotely
+python3 studio/make.py clips <slug> add <file-or-url> --lic "Public domain" --artist "FBI" --page <url> \
+        --title "..." [--frame 12.5 | --pdf-page 3] [--as image|clip]    # media found during research
+```
+- Gather 8-15 b-roll clips per film: rain on glass, night streets, headlights, woods, empty roads, a
+  courthouse, police lights, a phone screen, water. They feed the pauses. Search drops vertical video.
+- Never download a long reel whole: fetch only the seconds you use (`@START+LEN`). Over 180 s without a range,
+  fetch cuts the first 60 s.
+- Commons/IA: CC0, PD, US government work, CC BY, CC BY-SA only (`add` refuses anything else). Pexels/Pixabay
+  need PEXELS_API_KEY / PIXABAY_API_KEY in the environment; their licences are free use.
+- Stock and archive b-roll is atmosphere: never imply it shows the real people, places or night of the case.
+  Real case footage (police bodycam/press-conference video that is a US government work, court video under
+  a free licence) goes in `clip` scenes, credited and named as what it is.
+- Found media (a frame of a government video, a page of a public-domain court PDF): `clips add`; annotate it
+  like any photo. Blur minors, bystanders, plates and addresses with `blur` (use `keys` to track in a clip).
+
 ## 5. Scenes
 - `make.py check <slug>` voices the script and runs the beat check on the automatic plan.
 - `make.py plan <slug>` writes the automatic plan to `scenes.py`; hand-tune it.
@@ -115,6 +141,12 @@ delete the relay folder there. Otherwise use what downloaded; the engine falls b
   with redactions and highlights, `board` with CHARGED / CLEARED stamps, `timeline`), evidence graphics
   (`phone` cell-site pings, `floorplan` with numbered evidence markers, `network` who-told-whom, `circles`
   who-knew, `people`, `bars`), and `map` (markers, places, routes with `car=True` / `walk=True`, search `areas`).
+  Footage: `clip` (a free-licence video under narration: `start`, `speed`, `audio=0.3` for its own sound,
+  same annotations) and `breath` (the dramatic pause: `shots=[dict(clip=..), dict(img=..)]`, `dur`, `slate`).
+  Annotations on photos and clips: `circle`, `arrow`, `box`, `line`, `label`, `text`, `marker` (numbered
+  evidence tent) and pixel edits `blur` (privacy; `pixelate=True`), `redact`, `spotlight` (dim all but one
+  area), `zoom` (magnified inset with leader lines). Boxes are `(x0, y0, x1, y1)` in 0..1 of the image;
+  `keys=[(at, box), ...]` moves a box over time.
   Time cues: seconds, `'pN'` (paragraph N starts), `'@word'`, `'f0.5'`, `'end-2'`, with `+/-` offsets.
   Sounds: `siren`, `phone`, `shutter`, `door`, `footsteps`, `gavel`, `clang`, `type`, `heartbeat`, `tick`, ...;
   ambiences `night`, `city`, `buzz` (interview room), `rain`, `room`, `wind`.

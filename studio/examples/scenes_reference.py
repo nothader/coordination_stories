@@ -47,6 +47,25 @@ scene([8], 'photo', img=7, kb=dict(z0=1.05, z1=1.2, c0=(0.5, 0.5), c1=(0.55, 0.4
       # annotation coords are 0..1 of the image; 'label' and 'text' types are 0..1 of the frame
       sfx=[('@door', 'door', 0.6)])
 
+# ---- found media: pixel annotations (also work on clips) -------------------------------------------------------
+scene([], 'photo', img=901, dur=6.0, mood='tension',   # 901 = a frame added with `make.py clips <slug> add ... --frame 12`
+      ann=[dict(type='blur', box=(0.70, 0.55, 0.82, 0.62), radius=20),          # privacy: a plate, a bystander's face
+           dict(type='redact', box=(0.10, 0.88, 0.45, 0.94), at=0.5),           # black bar over an address
+           dict(type='spotlight', xy=(0.45, 0.4), r=0.15, at=1.0, amount=0.7),
+           dict(type='zoom', box=(0.40, 0.32, 0.52, 0.46), to=(0.64, 0.08, 0.30), at=2.0, label='THE WINDOW',
+                color='red'),
+           dict(type='marker', xy=(0.30, 0.75), num=1, label='CASING', at=3.0)])
+
+# ---- footage --------------------------------------------------------------------------------------------------
+# a free-licence clip under narration: start = seconds into the source, audio = its own sound under the voice;
+# keys = [(at, box), ...] tracks a moving box (here: blur a face that walks left to right)
+scene([], 'clip', clip=3, dur=6.0,   # or paragraphs, like any scene
+      start=4.0, speed=0.85, audio=0.25, mood='tension', kb=dict(z0=1.0, z1=1.08),
+      ann=[dict(type='blur', keys=[(0, (0.10, 0.20, 0.22, 0.45)), ('end', (0.60, 0.22, 0.72, 0.47))], pixelate=True)])
+# the dramatic pause: no voice, no text, letterboxed b-roll, dissolves, the score swells (narration.md: <!-- pause=6 -->)
+scene([], 'breath', dur=6.0, mood='dread', swell=0.6, slate='3 MARCH 2017 · 21:14',   # slate optional; usually leave it out
+      shots=[dict(clip=5, start=2.0, speed=0.8, audio=0.4), dict(clip=6, start=10.0), dict(img=12)])
+
 # ---- the case on paper ----------------------------------------------------------------------------------------
 scene([9, 10], 'document', mood='tension', doc='Superior Court of <State> · County of <County> · Case No. <number>',
       doc_title='Affidavit in support of arrest warrant',

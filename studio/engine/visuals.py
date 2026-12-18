@@ -2,7 +2,7 @@
 
 ctx has: dur, spec (dict), T(x) time resolver, frame index, etc.
 """
-import math, json, os, re
+import math, json, os, re, shutil, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from gfx import *
@@ -66,24 +66,153 @@ def credit(layer, t, s, ctx):
 # =====================================================================================
 def r_photo(ctx, t):
     s = ctx.spec
-    im = load_image(s['img'])
+    return _still_or_clip(ctx, t, load_image(s['img']))
+
+
+def _clip_frames(ctx):
+    """Decode the clip segment this scene needs once, into build/clipcache (24 fps, height 1296 for zoom room)."""
+    s = ctx.spec
+    st, sp = float(s.get('start', 0)), float(s.get('speed', 1.0))
+    key = f"{os.path.basename(s['clip_file'])}_{st:.2f}_{sp:.3f}_{ctx.dur:.2f}"
+    d = os.path.join(project.B, 'clipcache', key)
+    if not os.path.isdir(d):
+        tmp = d + f'.tmp{os.getpid()}'
+        os.makedirs(tmp, exist_ok=True)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(st), '-i', s['clip_file'], '-t', str(ctx.dur * sp + 0.5),
+                        '-vf', f'setpts=PTS/{sp},fps={FPS},scale=-2:1296', '-q:v', '3', os.path.join(tmp, '%05d.jpg')], check=True)
+        try:
+            os.rename(tmp, d)
+        except OSError:  # another worker finished first
+            shutil.rmtree(tmp, ignore_errors=True)
+    return d, sorted(os.listdir(d))
+
+
+def r_clip(ctx, t):
+    """Free-licence video: spec clip=<id>, start (s into the source), speed, loop, kb (slow push like a photo),
+    ann (same annotations as photos, 'keys' to track a moving box), audio=<gain> for the clip's own sound."""
+    s = ctx.spec
+    d, frames = _clip_frames(ctx)
+    if not frames:
+        raise RuntimeError(f"clip {s.get('clip')}: no frames decoded at start={s.get('start', 0)}")
+    i = int(t * FPS)
+    i = i % len(frames) if s.get('loop') else min(i, len(frames) - 1)
+    return _still_or_clip(ctx, t, Image.open(os.path.join(d, frames[i])).convert('RGB'), default_kb=(1.0, 1.06))
+
+
+def _still_or_clip(ctx, t, im, default_kb=(1.04, 1.16)):
+    s = ctx.spec
     p = t / max(ctx.dur, 0.01)
     kb = s.get('kb', {})
-    frame, box = ken_burns(im, p, kb.get('z0', 1.04), kb.get('z1', 1.16), tuple(kb.get('c0', (0.5, 0.5))),
+    sc = max(W / im.width, H / im.height)
+    if sc > 1:
+        im = im.resize((int(im.width * sc + 0.5), int(im.height * sc + 0.5)), Image.LANCZOS)
+    frame, box = ken_burns(im, p, kb.get('z0', default_kb[0]), kb.get('z1', default_kb[1]), tuple(kb.get('c0', (0.5, 0.5))),
                            tuple(kb.get('c1', (0.5, 0.5))))
     frame = grade(frame, sat=s.get('sat', STYLE['photo']['sat']), dark=s.get('dark', STYLE['photo']['dark']))
     base = frame.convert('RGBA')
+    P = lambda nx, ny: img_to_frame(box, nx, ny, im)
+    anns = s.get('ann', [])
+    for a in anns:   # pixel edits first: privacy blur / redaction, then spotlight, then zoom insets
+        if a['type'] in ('blur', 'redact'):
+            base = pixel_annotation(base, a, t, ctx, P, im)
+    for a in anns:
+        if a['type'] == 'spotlight':
+            base = pixel_annotation(base, a, t, ctx, P, im)
+    for a in anns:
+        if a['type'] == 'zoom':
+            base = pixel_annotation(base, a, t, ctx, P, im)
     L = new_layer()
-    if s.get('dim_others'):
-        pass
-    for a in s.get('ann', []):
-        draw_annotation(L, a, t, ctx, lambda nx, ny: img_to_frame(box, nx, ny, im))
+    for a in anns:
+        if a['type'] not in PIXEL_ANN:
+            draw_annotation(L, a, t, ctx, P)
     caption_chip(L, t, s, ctx)
     credit(L, t, s.get('credit'), ctx)
     if s.get('title'):
         tp = ease(prog(t, 0.4, 0.8))
         draw_text(L, (W / 2, H - 150), s['title'], size=64, weight='Bold', alpha=tp, anchor='mm')
     base.alpha_composite(L)
+    return base
+
+
+# ---- annotations that change pixels ------------------------------------------------------------------------------
+PIXEL_ANN = ('blur', 'redact', 'spotlight', 'zoom')
+
+
+def _ann_box(a, t, ctx):
+    """Normalised image box (x0, y0, x1, y1), corners in any order, at time t."""
+    x0, y0, x1, y1 = _ann_box_raw(a, t, ctx)
+    return (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))
+
+
+def _ann_box_raw(a, t, ctx):
+    """a['box'], or a['keys'] = [(at, box), ...] interpolated (track a moving face or plate through a clip)."""
+    if 'keys' in a:
+        ks = [(ctx.T(k), b) for k, b in a['keys']]
+        if t <= ks[0][0]: return ks[0][1]
+        for (t0, b0), (t1, b1) in zip(ks, ks[1:]):
+            if t <= t1:
+                e = (t - t0) / max(t1 - t0, 1e-6)
+                return tuple(lerp(u, v, e) for u, v in zip(b0, b1))
+        return ks[-1][1]
+    if 'box' in a:
+        return a['box']
+    (x, y), r = a['xy'], a.get('r', 0.08)
+    return (x - r, y - r * W / H, x + r, y + r * W / H)
+
+
+def _fbox(b, P):
+    (x0, y0), (x1, y1) = P(b[0], b[1]), P(b[2], b[3])
+    return (int(max(0, min(x0, x1))), int(max(0, min(y0, y1))), int(min(W, max(x0, x1))), int(min(H, max(y0, y1))))
+
+
+def pixel_annotation(base, a, t, ctx, P, im):
+    """blur (privacy: faces, plates, minors; pixelate=True for blocks), redact (black bar), spotlight (dim all but
+    a box / circle), zoom (magnified inset of a region: src box -> to=(x, y, w) in frame 0..1, with leader lines)."""
+    kind = a['type']
+    t0 = ctx.T(a.get('at', 0)); t1 = ctx.T(a['until']) if 'until' in a else ctx.dur + 1
+    if not (t0 <= t < t1):
+        return base
+    k = ease(prog(t, t0, a.get('d', 0.5))) if kind in ('spotlight', 'zoom') else 1.0
+    fb = _fbox(_ann_box(a, t, ctx), P)
+    if fb[2] - fb[0] < 2 or fb[3] - fb[1] < 2:
+        return base
+    if kind == 'blur':
+        reg = base.crop(fb)
+        if a.get('pixelate'):
+            n = max(4, a.get('blocks', 12))
+            reg = reg.resize((n, max(2, int(n * reg.height / reg.width))), Image.BILINEAR).resize(reg.size, Image.NEAREST)
+        else:
+            reg = reg.filter(ImageFilter.GaussianBlur(a.get('radius', max(12, (fb[2] - fb[0]) // 8))))
+        base.paste(reg, fb[:2])
+        return base
+    if kind == 'redact':
+        d = ImageDraw.Draw(base); d.rectangle(fb, fill=(6, 6, 8, 255))
+        return base
+    if kind == 'spotlight':
+        mask = Image.new('L', (W, H), 0); md = ImageDraw.Draw(mask)
+        (md.ellipse if a.get('shape', 'circle' if 'xy' in a else 'box') == 'circle' else md.rectangle)(fb, fill=255)
+        mask = mask.filter(ImageFilter.GaussianBlur(a.get('feather', 30)))
+        dark = Image.eval(base.convert('RGB'), lambda v: int(v * (1 - a.get('amount', 0.7) * k))).convert('RGBA')
+        return Image.composite(base, dark, mask)
+    if kind == 'zoom':
+        b = _ann_box(a, t, ctx)
+        src = im.crop((int(b[0] * im.width), int(b[1] * im.height), int(b[2] * im.width), int(b[3] * im.height)))
+        tx, ty, tw = a.get('to', (0.62, 0.12, 0.32))
+        w = int(tw * W * (0.85 + 0.15 * k)); h = max(2, int(w * src.height / max(1, src.width)))
+        ins = grade(src.resize((w, h), Image.LANCZOS), sat=STYLE['photo']['sat'], dark=1.0).convert('RGBA')
+        x, y = int(tx * W), int(ty * H)
+        col = {'red': RED, 'amber': AMBER, 'cyan': CYAN, 'white': INK, 'green': GREEN}[a.get('color', 'amber')]
+        L = new_layer(); d = ImageDraw.Draw(L)
+        for (sx, sy), (ex, ey) in (((fb[0], fb[1]), (x, y)), ((fb[2], fb[3]), (x + w, y + h))):
+            d.line([(sx, sy), (ex, ey)], fill=rgba(col, 0.6 * k), width=2)
+        d.rectangle(fb, outline=rgba(col, k), width=3)
+        ins.putalpha(int(255 * k))
+        base.alpha_composite(ins, (x, y))
+        d.rectangle([x - 2, y - 2, x + w + 2, y + h + 2], outline=rgba(col, k), width=4)
+        if a.get('label'):
+            label_box(L, (x, y + h + 18), a['label'], size=a.get('size', 26), accent=col, alpha=k, mono=True)
+        base.alpha_composite(L)
+        return base
     return base
 
 
@@ -129,6 +258,13 @@ def draw_annotation(L, a, t, ctx, P):
         if a.get('label') and p > 0.6:
             x, y = pts[len(pts) // 2]
             label_box(L, (x, y + 18), a['label'], size=a.get('size', 28), accent=col, alpha=ease(prog(t, t0 + 0.5, 0.4)) * fade, anchor='m')
+    elif kind == 'marker':  # numbered yellow evidence marker at an image point, optional label
+        x, y = P(*a['xy']); dr = ImageDraw.Draw(L); k = ease_out(p); y -= 30 * (1 - k)
+        dr.polygon([(x - 20, y + 16), (x + 20, y + 16), (x + 12, y - 22), (x - 12, y - 22)], fill=rgba((250, 204, 21), fade * k),
+                   outline=rgba((40, 32, 0), fade * k))
+        draw_text(L, (x, y - 2), str(a.get('num', 1)), size=22, weight='Bold', color=(20, 20, 20), alpha=fade * k, anchor='mm', mono=True)
+        if a.get('label'):
+            label_box(L, (x + 34, y - 4), a['label'], size=a.get('size', 26), accent=AMBER, alpha=ease(prog(t, t0 + 0.3, 0.4)) * fade, mono=True)
     elif kind == 'text':  # free text (frame coords 0..1)
         x, y = a['xy']
         draw_text(L, (x * W, y * H), a['text'], size=a.get('size', 48), weight=a.get('weight', 'Bold'),
