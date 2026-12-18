@@ -21,7 +21,8 @@
     "Narration: Microsoft Edge neural voice (en-US-BrianNeural)",
     "Photographs: Wikimedia Commons contributors under CC0 / CC BY / CC BY-SA and public-domain U.S. government works (full list in CREDITS.txt)",
     "Maps: Natural Earth (public domain), OpenStreetMap contributors (ODbL)",
-    "Documents, timelines and evidence graphics: reconstructions from court testimony as reported; not original court exhibits"
+    "Documents, timelines and evidence graphics: reconstructions from court testimony as reported; not original court exhibits",
+    "Thumbnail: \"Brain structure biology.jpg\" by Yumjirdulam0501, CC0, via Wikimedia Commons"
   ],
   "style_overrides": {
     "palette": {
@@ -119,7 +120,7 @@
   },
   "thumbnails": [
     {
-      "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/456s.jpg",
+      "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/brainscene.jpg",
       "crop": [
         0,
         0,
@@ -138,7 +139,7 @@
       "valign": "bottom",
       "max_size": 130,
       "text_width": 0.5,
-      "note": "456.jpg relit as a screen-lit night shot, head darkened to an anonymous silhouette (stand-in, not Naresh Bhatt)"
+      "note": "background built by thumb_compose.py (relit 456.jpg + split brain model 497.jpg, Brain structure biology.jpg by Yumjirdulam0501, CC0); stand-in figure, not Naresh Bhatt"
     },
     {
       "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/177.jpg",
