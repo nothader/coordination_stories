@@ -129,14 +129,15 @@
       "dim": 0.2,
       "shade": false,
       "lines": [
-        "4:13 A.M."
+        "\"DIAGRAM",
+        "OF BRAIN\""
       ],
       "text_color": "yellow",
       "glow": true,
       "align": "right",
       "valign": "bottom",
-      "max_size": 170,
-      "text_width": 0.55,
+      "max_size": 130,
+      "text_width": 0.5,
       "note": "456.jpg relit as a screen-lit night shot, head darkened to an anonymous silhouette (stand-in, not Naresh Bhatt)"
     },
     {
