@@ -119,64 +119,25 @@
   },
   "thumbnails": [
     {
-      "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/456.jpg",
+      "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/456s.jpg",
       "crop": [
         0,
-        220,
-        1250,
-        920
+        0,
+        3072,
+        1728
       ],
-      "blur": 12,
-      "dim": 0.85,
-      "bg_brightness": 0.55,
+      "dim": 0.2,
+      "shade": false,
       "lines": [
-        "HIS *4:13 A.M.*",
-        "SEARCH"
+        "4:13 A.M."
       ],
       "text_color": "yellow",
       "glow": true,
-      "align": "left",
-      "valign": "top",
-      "max_size": 104,
-      "text_width": 0.62,
-      "searches": {
-        "rows": [
-          [
-            "4:13 AM",
-            "diagram of brain",
-            true
-          ],
-          [
-            "4:30 AM",
-            "chicken farm near me",
-            false
-          ]
-        ],
-        "xy": [
-          60,
-          310
-        ],
-        "w": 800,
-        "angle": 2
-      },
-      "photos": [
-        {
-          "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/433.jpg",
-          "crop": [
-            250,
-            60,
-            3000,
-            1050
-          ],
-          "xy": [
-            850,
-            330
-          ],
-          "w": 390,
-          "angle": 6,
-          "caption": "THE SAW · FILE PHOTO"
-        }
-      ]
+      "align": "right",
+      "valign": "bottom",
+      "max_size": 170,
+      "text_width": 0.55,
+      "note": "456.jpg relit as a screen-lit night shot, head darkened to an anonymous silhouette (stand-in, not Naresh Bhatt)"
     },
     {
       "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/177.jpg",
