@@ -1,52 +1,54 @@
-# Studio: brief-to-documentary pipeline
+# Studio: true-crime documentary pipeline
 
-Send a **title**, a **length** and a **style**; get back a narrated 1080p documentary in the
-investigative-explainer mould: Ken Burns photos, red annotations, animated maps and diagrams, stat and
-quote cards, a procedural score with sound design, subtitles, chapters and a ready YouTube description.
+Send a **case** and a **length**; get back a narrated 1080p true-crime documentary: Ken Burns photos with
+annotations, court documents with redactions and highlights, evidence boards, cell-site maps, crime-scene
+floor plans, animated maps and timelines, a procedural score with sound design, subtitles, chapters and a
+ready YouTube description, delivered on its own download page.
 
 ```
-python3 studio/make.py new "The Boston Molasses Flood" --minutes 12 --style history
-python3 studio/make.py images <slug> search --query "Boston molasses disaster 1919" --group flood
-python3 studio/make.py images <slug> fetch --ids 0,2,8
+python3 studio/make.py research                  # true-crime outliers -> research/outliers_<date>.md
+python3 studio/make.py new "The Vanishing of <Name>" --minutes 32 --subtitle "<town, state · date>"
+python3 studio/make.py images <slug> search --query "<place> courthouse" --group trial
+python3 studio/make.py images <slug> fetch --cdn --ids 0,2,8
 python3 studio/make.py check   <slug>     # voice + retention beat check
 python3 studio/make.py stills  <slug>     # visual QA
 python3 studio/make.py render  <slug>     # -> projects/<slug>/output/<slug>.mp4
+python3 studio/make.py package <slug>     # thumbnails + tags
 python3 studio/make.py publish <slug>     # split into checksummed parts for the Downloads page
 python3 studio/make.py cleanup <slug>     # delete images + build cache after delivery
 ```
 In a Claude Code session the `make-documentary` skill (`.claude/skills/make-documentary/SKILL.md`)
-runs all of it, including research, beats and the script.
+runs all of it, including research, beats, the script and the true-crime rules (legal status, victims, sources).
 
 ## Layout
 | Path | What |
 |---|---|
-| `make.py` | the one command: new, status, images, plan, check, stills, preview, render, cleanup, styles |
-| `engine/` | renderer: `tts.py` (edge-tts + word timings), `autoplan.py` (script -> scenes), `build.py` (timing, frames, mix, encode), `visuals.py`, `diagrams.py`, `gfx.py`, `audio.py`, `beats.py` (retention check), `project.py` |
-| `styles/` | presets: `fern`, `truecrime`, `history`, `explainer` (palette, grain, photo grade, voice, pace, mix). Any key can be overridden per project in `brief.json` -> `style_overrides` |
-| `tools/commons.py` | Wikimedia Commons search / fetch (free licences only), relay upload + import |
+| `make.py` | the one command: research, new, status, images, plan, check, stills, preview, render, package, publish, cleanup, styles |
+| `engine/` | renderer: `tts.py` (edge-tts + word timings), `autoplan.py` (script -> scenes), `build.py` (timing, frames, mix, encode), `visuals.py` (photo, cards, map), `diagrams.py` (network, timeline, bars, people), `evidence.py` (board, circles), `crime.py` (phone, document, floorplan), `kit.py`, `gfx.py`, `audio.py` (score + sound design), `beats.py` (retention check), `project.py` |
+| `styles/` | `truecrime` (the only style) on top of `default.json`. Any key can be overridden per project in `brief.json` -> `style_overrides` |
+| `looks/` | per-film visual identity (palette, fonts, background, chapter cards, grade, music key, voice): ember, archive, arctic, cobalt, dossier, signal |
+| `structures/` | per-film script shape: trial, cold_case, investigation, two_threads, countdown, dossier, reverse, flash_forward, ordinary |
+| `examples/scenes_reference.py` | every scene type with example values |
+| `research/channels.json` | true-crime channels scanned by `tools/outliers.py` |
+| `tools/commons.py` | Wikimedia Commons search / fetch (free licences only; `--cdn` when Wikimedia throttles), relay upload + import |
 | `tools/relay_fetch.py` | stdlib-only downloader for a machine Wikimedia doesn't throttle |
-| `tools/split.py`, `downloads_site/` | delivery: the video is cut into byte-exact 31 MiB parts with SHA-256 checksums and served from a private artifact page; its button fetches the parts in parallel and joins them, then "Save to device" saves the original MP4 (no re-encode, no missing bytes) |
+| `tools/thumbnail.py` | YouTube thumbnails from a render frame or image |
+| `tools/split.py`, `downloads_site/` | delivery: byte-exact 31 MiB parts with SHA-256 checksums served from a private artifact page that joins them and saves the original MP4 |
 | `shared/land.json` | Natural Earth land for maps (a project can ship its own detailed `assets/land.json`) |
 | `projects/<slug>/` | `brief.json`, `narration.md`, `beats.json`, optional `scenes.py`, `assets/`, `build/`, `output/` |
 
 ## The script format (`narration.md`)
 ```
-## CHAPTER TWO: THE WAVE
+## CHAPTER THREE: THE PEOPLE'S CASE
 <!-- mood=dread stakes=6 -->
 
 <!-- beat=turn -->
-A court later ruled that the tank had simply been built too weak.
+The phone had not stayed home. At 21:14 it connected to a tower eleven miles north.
 ```
 One paragraph = one narration clip. Headings make chapter cards; `"quotes"` become typewriter quote
 cards; big numbers become counting stat cards; short sentences become on-photo labels.
-Without a `scenes.py`, `autoplan.py` builds the edit; `make.py plan <slug>` writes it out for hand-tuning
-(maps, diagrams, annotations). `projects/costa-concordia/scenes.py` shows every scene type.
+Without a `scenes.py`, `autoplan.py` builds the edit; `make.py plan <slug>` writes it out for hand-tuning.
 
 ## Retention check
 Runs before every render on the actual timed cut: BREAK in the first ~30 s, stakes rise chapter by chapter
 (CLIMB), TURN late (>= 70%), LAND within 6 s of the last line. Failing checks stop the render.
-
-## Images
-Wikimedia throttles shared cloud IPs. When it does, search and fetch run on the user's attached computer
-with `tools/commons.py`, which uploads one zip to a 1-hour temporary host (`relay-upload`); the cloud
-session imports it (`import-zip`) and the relay copy is deleted. All rendering stays in the cloud.

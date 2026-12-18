@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Studio: one command per step, from a three-field brief to a finished documentary.
 
-  make.py new "The Night the Costa Concordia Went Down" --minutes 25 --style fern
+  make.py new "The Vanishing of <Name>" --minutes 32 --subtitle "<town, state · date>"
   make.py status   <slug>           # script length vs target, images, beat check
   make.py images   <slug> ...       # = tools/commons.py (search / list / fetch / import-zip)
   make.py plan     <slug> [--force] # write the automatic scene plan to scenes.py for hand-tuning
@@ -9,10 +9,10 @@
   make.py stills   <slug>           # 3 stills per scene in build/stills (fast visual QA)
   make.py preview  <slug> [N]       # first N scenes with audio -> output/preview.mp4
   make.py render   <slug> [--force-beats]
-  make.py package  <slug>           # thumbnails + tags.txt + title options from brief.json (fern/outlier look)
+  make.py package  <slug>           # thumbnails + tags.txt + title options from brief.json (outlier look)
   make.py publish  <slug>           # split output/<slug>.mp4 into checksummed parts for the Downloads page
   make.py cleanup  <slug> [--all]   # delete images + build cache (keeps output/ unless --all)
-  make.py styles                    # list style presets, looks and script structures (new rotates looks/structures/voices)
+  make.py styles                    # list the style, looks and script structures (new rotates looks/structures/voices)
   make.py research                  # YouTube outliers (recent + all-time) -> research/outliers_<date>.md
 
 Slug = folder under studio/projects/. Each render step voices new/changed paragraphs first.
@@ -38,7 +38,7 @@ def proj(slug):
 def style_of(p):
     b = json.load(open(os.path.join(p, 'brief.json')))
     st = json.load(open(os.path.join(STUDIO, 'styles', 'default.json')))
-    f = os.path.join(STUDIO, 'styles', b.get('style', 'fern') + '.json')
+    f = os.path.join(STUDIO, 'styles', b.get('style', 'truecrime') + '.json')
     if os.path.exists(f):
         st.update(json.load(open(f)))
     return b, st
@@ -148,7 +148,7 @@ def structure_template(title, style, minutes, words, sname, look):
 def cmd_new(argv):
     import argparse, datetime, hashlib
     ap = argparse.ArgumentParser(prog='make.py new')
-    ap.add_argument('title'); ap.add_argument('--minutes', type=float, default=20); ap.add_argument('--style', default='fern')
+    ap.add_argument('title'); ap.add_argument('--minutes', type=float, default=32); ap.add_argument('--style', default='truecrime')
     ap.add_argument('--subtitle', default=''); ap.add_argument('--slug')
     ap.add_argument('--look', help=f'visual look ({", ".join(_names(LOOKS))}); default: rotate, avoiding the last 3 films')
     ap.add_argument('--structure', help=f'script structure ({", ".join(_names(STRUCTURES))}); default: rotate')
@@ -231,7 +231,7 @@ def cmd_plan(p, force):
 
 
 def cmd_package(p):
-    """YouTube packaging from brief.json: thumbnails (fern/outlier look), tags.txt, title options."""
+    """YouTube packaging from brief.json: thumbnails (outlier look), tags.txt, title options."""
     b = json.load(open(os.path.join(p, 'brief.json'))); slug = b.get('slug') or os.path.basename(p)
     o = os.path.join(p, 'output'); os.makedirs(o, exist_ok=True)
     sys.path.insert(0, os.path.join(STUDIO, 'tools')); import thumbnail

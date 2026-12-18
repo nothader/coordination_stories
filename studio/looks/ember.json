@@ -1,4 +1,4 @@
-{"about": "Near-black with red/amber marks, 60 px grid, Inter. The original fern look.",
+{"about": "Near-black with red/amber marks, 60 px grid. The default case file: murders, manhunts, the night it happened.",
  "style_overrides": {
   "palette": {"BG": [9, 12, 16], "PANEL": [16, 21, 28], "RED": [255, 64, 54], "AMBER": [255, 178, 36], "CYAN": [80, 200, 255],
               "SEA": [11, 22, 32], "LAND": [34, 44, 52], "LAND_EDGE": [88, 104, 116]},

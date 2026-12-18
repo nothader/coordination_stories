@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Wikimedia Commons image sourcing for a studio project (free licences only).
 
-  commons.py search <project_dir> --cat "Costa Concordia disaster" --group night
+  commons.py search <project_dir> --cat "Murder of <Name>" --group night
   commons.py search <project_dir> --query "Giglio harbour" --group island --limit 30
   commons.py list   <project_dir>                      # what was found (id, size, licence, title)
   commons.py fetch  <project_dir> [--ids 3,7,12] [--width 2560]

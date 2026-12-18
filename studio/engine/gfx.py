@@ -154,10 +154,15 @@ def draw_text(layer, xy, s, size=40, weight='Regular', color=INK, alpha=1.0, anc
             x -= tw / 2
         elif anchor[0] == 'r':
             x -= tw
+        va = anchor[1]
+        if va in 'tb':  # glyph-level anchors: place the whole string once, then draw each char on one baseline
+            bb = d.textbbox((0, 0), s, font=f, anchor='la')
+            y -= bb[1] if va == 't' else bb[3]
+            va = 'a'
         for ch in s:
             if shadow:
-                d.text((x + 2, y + 2), ch, font=f, fill=(0, 0, 0, int(160 * alpha)), anchor='l' + anchor[1])
-            d.text((x, y), ch, font=f, fill=rgba(color, alpha), anchor='l' + anchor[1])
+                d.text((x + 2, y + 2), ch, font=f, fill=(0, 0, 0, int(160 * alpha)), anchor='l' + va)
+            d.text((x, y), ch, font=f, fill=rgba(color, alpha), anchor='l' + va)
             x += text_size(d, ch, f)[0] + tracking
         return
     if shadow:

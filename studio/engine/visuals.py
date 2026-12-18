@@ -46,7 +46,7 @@ def dark_bg(style='plain'):
 
 
 def caption_chip(layer, t, spec, ctx):
-    """Top-left location/time chip, Fern-style."""
+    """Top-left location/time chip."""
     cap = spec.get('chip')
     if not cap:
         return
@@ -147,6 +147,8 @@ def r_chapter(ctx, t):
     fade = 1 - ease(prog(t, ctx.dur - 0.6, 0.6))
     p1 = ease_out(prog(t, 0.2, 0.9)); p2 = ease_out(prog(t, 0.8, 1.0))
     num, title = s.get('num', ''), s['title']
+    if isinstance(num, int):  # chapter(2, ...) -> 'CHAPTER TWO'
+        num = 'CHAPTER ' + ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN'][num - 1]
     tsize = 96 if len(title) < 22 else 76
     words = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen']
     n = next((i + 1 for i, w in enumerate(words) if num.lower().endswith(' ' + w)), None)
@@ -466,6 +468,13 @@ def r_map(ctx, t):
         if rt.get('ship') and p > 0:
             (x, y), ang = point_along(pts, p)
             ship_icon(L, x, y, ang, rt.get('ship_size', 16), col, fadeall)
+        if rt.get('car') and p > 0:
+            (x, y), ang = point_along(pts, p)
+            car_icon(L, x, y, ang, rt.get('car_size', 18), col, fadeall)
+        if rt.get('walk') and p > 0:
+            (x, y), _ = point_along(pts, p)
+            d0 = ImageDraw.Draw(L); r0 = rt.get('walk_size', 9)
+            d0.ellipse([x - r0, y - r0, x + r0, y + r0], fill=rgba(INK, fadeall), outline=rgba(col, fadeall), width=3)
         if rt.get('plane') and p > 0:
             (x, y), ang = point_along(pts, p)
             plane_icon(L, x, y, ang, rt.get('plane_size', 22), col, fadeall)
@@ -532,6 +541,19 @@ def r_map(ctx, t):
     credit(L, t, s.get('credit', 'Map data: © OpenStreetMap contributors, Natural Earth. Routes approximate.'), ctx)
     img.alpha_composite(L)
     return img
+
+
+def car_icon(L, x, y, ang, size, col, a=1.0):
+    """Top-view car pointing along ang: body, windscreen and rear window."""
+    d = ImageDraw.Draw(L)
+    k = size / 18
+    def P(pts):
+        ca, sa = math.cos(ang), math.sin(ang)
+        return [(x + (px * ca - py * sa) * k, y + (px * sa + py * ca) * k) for px, py in pts]
+    d.polygon(P([(20, -6), (22, 0), (20, 6), (16, 9), (-18, 9), (-21, 6), (-21, -6), (-18, -9), (16, -9)]),
+              fill=rgba(INK, a), outline=rgba(col, a))
+    d.polygon(P([(10, -7), (13, 0), (10, 7), (5, 6), (5, -6)]), fill=rgba(PANEL, a))
+    d.polygon(P([(-12, -6), (-12, 6), (-16, 5), (-16, -5)]), fill=rgba(PANEL, a))
 
 
 def ship_icon(L, x, y, ang, size, col, a=1.0):

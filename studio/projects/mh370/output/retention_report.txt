@@ -1,5 +1,0 @@
-[OK] BREAK lands at 0.5s
-       CLIMB: What We Knew(1) > Where Did It Turn?(3) > Who Was Still List(5) > What Is Down There(6) > What The Sea Gave (7) > Who Turned The Pla(8) > The Last Patch Of (9)
-[WARN] Pacing plateau: 152s at one intensity, ending at 4.4 min. Vary the beat.
-[OK] TURN at 27.8 min (82% of runtime)
-[OK] LAND: 3.0s after the final line

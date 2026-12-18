@@ -1,99 +1,124 @@
 ---
 name: make-documentary
-description: Make a finished narrated documentary video (maps, diagrams, annotations, score) from a three-field brief - a title, a target length and a style - using the studio/ pipeline in this repo. Use whenever the user sends a video title/topic with a duration and/or style, asks for a new documentary, or just says "new video" (then pick the topic yourself from outlier research and deliver a 25-40 min film).
+description: Make a finished narrated TRUE-CRIME documentary video (case files, court documents, cell-site maps, crime-scene plans, evidence boards, annotations, score) from a brief - a case or title and a target length - using the studio/ pipeline in this repo. Use whenever the user sends a case/title with a duration, asks for a new documentary, or just says "new video" (then pick the case yourself from true-crime outlier research and deliver a 25-40 min film).
 ---
 
-# Make a documentary from a brief
+# Make a true-crime documentary from a brief
 
-The user sends only: **title** (or topic), **duration** (minutes), **style** (`fern`, `truecrime`,
-`history`, `explainer`, or a description you map to the closest preset). Everything else is your job,
-start to finish, without asking more questions unless the topic itself is ambiguous.
-Everything runs in the cloud session. Never render on the user's computer.
+The channel makes **true crime only**: murders, disappearances, manhunts, cold cases, trials, frauds and
+scams, cults, con artists, cybercrime. The user sends a **case or title** and a **duration** (minutes);
+everything else is your job, start to finish, without asking more questions unless the case is ambiguous.
+There is one style, `truecrime`; the look and script structure vary per film. Everything runs in the cloud
+session. Never render on the user's computer.
 
 ## "new video" (no brief at all)
-When the user only says **"new video"** (or similar, with no topic), do the whole thing without asking:
-1. `python3 studio/make.py research` - outliers across the channels in `studio/research/channels.json`
-   (RECENT = what pulls now, ALL-TIME = proven topics). Skip anything under "Already made".
-2. Pick ONE topic. Prefer, in order: a recent real event (last ~12 months) in a genre that is
-   outlier-proven (heists, raids, scams, disasters, manhunts, mysteries, crashes); enough public sources
-   (Wikipedia article with references, court/agency records); enough free images on Commons
-   (`make.py images <slug> search` returns 40+ usable); a story with a clear break, climb and turn.
-   Never another channel's title, script or framing - the topic, told our way.
-3. Length 25-40 min (default 32; longer only if the story holds it), style `fern`.
+When the user only says **"new video"** (or similar, with no case), do the whole thing without asking:
+1. `python3 studio/make.py research` - outliers across the true-crime channels in `studio/research/channels.json`
+   (RECENT = what pulls now, ALL-TIME = proven cases and angles). Skip anything under "Already made".
+2. Pick ONE case. Prefer, in order: a case in the news in the last ~12 months (an arrest, verdict, sentencing,
+   appeal, exoneration, a cold case solved); a case with a clear break, climb and turn; a **public record**
+   to build on (court filings, trial coverage, police statements, a Wikipedia article with references);
+   enough free images on Commons (`make.py images <slug> search` returns 30+ usable: places, courthouses,
+   agency photos, public-domain mugshots or official portraits). Never another channel's title, script or
+   framing - the case, told our way.
+3. Length 25-40 min (default 32; longer only if the case holds it).
 4. Run sections 0-8 below to the end: render, package (thumbnails, tags, titles), the film's own
-   Downloads page, cleanup, commit and push. Then send ONE message: the topic and why (outlier numbers), the look and structure used,
-   the download link, and the thumbnails. Do not stop for confirmation in between.
+   Downloads page, cleanup, commit and push. Then send ONE message: the case and why (outlier numbers), the
+   look and structure used, the download link, and the thumbnails. Do not stop for confirmation in between.
+
+## True-crime rules (every film, no exceptions)
+- **Legal status, exactly.** Say "charged", "accused", "convicted", "acquitted", "never charged", "pleaded
+  guilty", "the conviction was overturned" as the record stands *today*. An unconvicted person is "accused" /
+  "the suspect" and every claim is attributed ("prosecutors allege", "police said", "the defence argued").
+  No speculation that names a living person as guilty. Check for appeals and exonerations before writing.
+- **Victims first.** Open the victim's life before their death (the `before` beat). No gore, no autopsy or
+  crime-scene photos of bodies, no graphic description of injuries; say what happened plainly and move on.
+  Never name or show minors who were victims or witnesses unless the family made it public; never name
+  sexual-assault survivors.
+- **Sources.** Court documents, trial transcripts, police and prosecutor statements, reputable news. Put the
+  source on screen for quotes and documents (`attrib=`, `source=`). Reconstructions (routes, phone pings,
+  floor plans) are labelled schematic / approximate on screen.
+- **Images.** Free licences only (CC0, PD, CC BY, CC BY-SA). Many US federal and some state mugshots and
+  agency photos are public domain on Commons; check the licence on each. Otherwise use places, buildings,
+  courthouses, maps and the engine's graphics instead of people.
+- **Tone.** Measured and fair, no jokes about victims, no "true crime voice" melodrama. The tension comes
+  from the facts, the structure and the score.
 
 ## 0. Set up
 ```
 python3 studio/make.py styles
-python3 studio/make.py new "<Title>" --minutes <N> --style <style> --subtitle "<place, date>"
+python3 studio/make.py new "<Title>" --minutes <N> --subtitle "<town, state · date>"
 ```
 This creates `studio/projects/<slug>/` with `brief.json`, `narration.md` (template + word target),
 `beats.json`. Fill `brief.json`: `description` (one line for YouTube), `sources` (list), `credits`.
 
 ### Every film looks and reads differently (same foundation)
-`new` picks a **look** (`studio/looks/*.json`: palette, map colours, fonts, background pattern, chapter-card
-variant, photo grade, grain, music key and tempo, voice) and a **script structure** (`studio/structures/*.json`:
-cold-open recipe, chapter naming, signature device, motif, narration voice, ending), rotating away from
-the last 3 films, and a voice not used recently. `--look`, `--structure`, `--voice` force one when the topic
-clearly suits it (archive for old history, signal for hacks/money trails, arctic for disasters at sea or
-in the mountains, dossier for scams/cults/courts, two_threads for chases, countdown for time-critical
-events, investigation for mysteries). The structure's notes are at the top of `narration.md`; the skeleton
-chapters follow it. Fixed in every film, whatever the look and structure: the beat sheet (before, break in
-the first 30 s, climbing stakes, turn at 70-85 %, land on the peak), facts and sources, free-licence images.
-Also vary inside the film, never copy the last film's patterns: a different kind of hook (question, number,
-quote, sound, image), different sentence rhythm, and a different mix of graphics (lean on the structure's
-device: clocks for countdown, network/people cards for dossier, split maps for two_threads).
+`new` picks a **look** (`studio/looks/*.json`: palette, map colours, fonts, background, chapter-card variant,
+photo grade, grain, music key and tempo, voice) and a **script structure** (`studio/structures/*.json`:
+cold-open recipe, chapter naming, signature device, motif, narration voice, ending), rotating away from the
+last 3 films, and a voice not used recently. Force one with `--look`, `--structure`, `--voice` when the case
+clearly suits it:
+- looks: `ember` murders/manhunts, `archive` old and cold cases, `arctic` missing persons / remote places /
+  water, `cobalt` forensics and DNA, `dossier` scams, cults, courtrooms, `signal` cybercrime, stalkers, money.
+- structures: `trial` (case built as the jury heard it), `cold_case` (decades, then the breakthrough),
+  `investigation` (question-led), `two_threads` (detective and suspect, hunter and hunted), `countdown`
+  (the last hours), `dossier` (one file per person), `reverse` (start at the verdict), `flash_forward`,
+  `ordinary` (the normal day before).
+The structure's notes are at the top of `narration.md`; the skeleton chapters follow it. Fixed in every
+film: the beat sheet (before, break in the first 30 s, climbing stakes, turn at 70-85 %, land on the peak),
+the true-crime rules above, facts and sources, free-licence images. Vary inside the film too: a different
+kind of hook (911 call, a document line, a time, a quote), different rhythm, a different mix of graphics.
 
 ## 1. Research (facts first)
-- Read the primary sources (Wikipedia + its references, official reports, court records). Note dates,
-  numbers, names, quotes with who said them. Cross-check every number you will put on screen.
-- No defamation: state findings as findings ("a court ruled..."), not opinion.
-- If the user gave no topic, run `make.py research` (see "new video" above); by hand: views / channel median, `yt-dlp --flat-playlist
-  --print "%(view_count)s|%(title)s|%(id)s"`) and pick a story that fits the style.
+- Read the primary sources: court filings and opinions, trial coverage, police / prosecutor releases,
+  Wikipedia and its references. Note dates, times, places, names, quotes with who said them, and the
+  current legal status of everyone named. Cross-check every number and time you will put on screen.
+- If the user gave no case, run `make.py research` (see "new video" above).
 
 ## 2. Beats before script (retention)
-Write the 6 lines in `beats.json` first, one line each: `ending` (decide it first), `before` (who they
-were: open on the opposite of the ending), `break` (interrupt the normal; in the first ~30 s), `climb`
-(each beat costs more than the last), `turn` (the idea that reframes everything, ~70-85% in), `land`
-(end on the peak; no outro). A beat you can't fill is where people scroll: fix the story, not the check.
+Write the 6 lines in `beats.json` first, one line each: `ending` (decide it first: verdict, still open,
+exoneration), `before` (who the victim was, the ordinary life), `break` (the call, the disappearance, the
+discovery; in the first ~30 s), `climb` (each beat costs more: suspects, evidence, a lie found), `turn` (the
+evidence or fact that reframes everything, ~70-85 % in), `land` (end on the peak; no outro). A beat you
+can't fill is where people scroll: fix the story, not the check.
 
 ## 3. Script (`narration.md`)
-- Words = minutes x style `film_wpm` x 0.9 (make.py prints the target). `make.py status <slug>` checks it.
-- `## COLD OPEN` first, then the chapters the structure names (e.g. `## CHAPTER ONE: TITLE`, `## FILE 01: NAME`,
-  `## T-MINUS DAYS`), then the last section (`## EPILOGUE`, `## CASE STATUS`, ...). Follow the structure's
+- Words = minutes x `film_wpm` (142) x 0.9 (make.py prints the target). `make.py status <slug>` checks it.
+- `## COLD OPEN` first, then the chapters the structure names (`## CHAPTER ONE: TITLE`, `## FILE 01: NAME`,
+  `## 1987`), then the last section (`## EPILOGUE`, `## CASE STATUS`, ...). Follow the structure's
   cold-open recipe, device, motif and ending; write in its narration voice.
 - Under each heading: `<!-- mood=calm|hope|sad|tension|dread stakes=1-10 -->`; stakes rise until the turn.
 - Above beat paragraphs: `<!-- beat=break -->`, `before`, `turn`, `land`.
 - One paragraph = one narration clip: 1-3 short spoken sentences. "Quoted lines" become quote cards;
   big numbers become counting stat cards; short punchy sentences become red on-photo labels.
-- Fact-check the finished script against the sources once more.
-- In `scenes.py`, chapter cards take their design from the look (rule, number, timecode, stamp); don't
-  hard-code colours: use the named colours (red, amber, cyan, white, dim), which the look remaps.
+- Fact-check the finished script against the sources once more, legal status above all.
 
 ## 4. Images (free licences only)
 ```
 python3 studio/make.py images <slug> search --cat "<Commons category>" --group <chapter-word>
 python3 studio/make.py images <slug> search --query "<terms>" --group <chapter-word>
 python3 studio/make.py images <slug> list
-python3 studio/make.py images <slug> fetch --ids 3,5,9   # originals capped at 3840 px
+python3 studio/make.py images <slug> fetch --cdn --ids 3,5,9   # originals capped at 3840 px
 ```
 `--group` = a word from the chapter title it belongs to (autoplan matches groups to chapters).
-Only CC0/PD/CC BY/CC BY-SA are kept. If downloads fail with 429, first try
-`make.py images <slug> fetch --cdn --ids ...` (same Commons file through the i0.wp.com image CDN). If that fails too (Wikimedia throttles cloud IPs) and the
-user's computer is attached: write `make.py images <slug> urls --ids ...` to a file there, run
-`studio/tools/relay_fetch.py` there (stdlib only), then `make.py images <slug> import-zip <url>` here and
-delete the relay folder there. The relay host deletes the zip after 1 hour. Otherwise use what downloaded;
-the engine falls back to images from the same group.
+Only CC0/PD/CC BY/CC BY-SA are kept. Fetch only the images the film uses. Wikimedia often returns 429 to
+cloud IPs: `--cdn` fetches the same Commons file through an image CDN (falls back to smaller widths). If that
+fails too and the user's computer is attached: write `make.py images <slug> urls --ids ...` to a file there,
+run `studio/tools/relay_fetch.py` there (stdlib only), then `make.py images <slug> import-zip <url>` here and
+delete the relay folder there. Otherwise use what downloaded; the engine falls back to the same group.
 
 ## 5. Scenes
 - `make.py check <slug>` voices the script and runs the beat check on the automatic plan.
-- `make.py plan <slug>` writes the automatic plan to `scenes.py`; hand-tune it: add `map` scenes
-  (places, routes, markers), diagrams (`timeline`, `bars`, `people`, `cheese`, `stat`, `quote`,
-  `clock`), annotations on key photos (`ann=[dict(type='circle'|'arrow'|'box'|'label', ...)]`).
-  See `studio/projects/costa-concordia/scenes.py` for every scene type in use.
+- `make.py plan <slug>` writes the automatic plan to `scenes.py`; hand-tune it.
+  `studio/examples/scenes_reference.py` has every scene type with example values:
+  cards (`clock`, `quote`, `title`, `stat`, chapters), annotated `photo`s, the case on paper (`document`
+  with redactions and highlights, `board` with CHARGED / CLEARED stamps, `timeline`), evidence graphics
+  (`phone` cell-site pings, `floorplan` with numbered evidence markers, `network` who-told-whom, `circles`
+  who-knew, `people`, `bars`), and `map` (markers, places, routes with `car=True` / `walk=True`, search `areas`).
   Time cues: seconds, `'pN'` (paragraph N starts), `'@word'`, `'f0.5'`, `'end-2'`, with `+/-` offsets.
+  Sounds: `siren`, `phone`, `shutter`, `door`, `footsteps`, `gavel`, `clang`, `type`, `heartbeat`, `tick`, ...;
+  ambiences `night`, `city`, `buzz` (interview room), `rain`, `room`, `wind`.
+- Use named colours only (red, amber, cyan, green, white, dim): the look remaps them.
 - `make.py stills <slug>` and LOOK at `build/stills/*.jpg`: overlapping text, cropped labels, wrong
   map positions. Fix and re-check. `make.py preview <slug> 8` for the first scenes with sound.
 
@@ -106,15 +131,14 @@ Outputs in `studio/projects/<slug>/output/`: `<slug>.mp4`, `.srt`, `youtube_desc
 duration, then commit and push the project (text files only; images, build/ and mp4 are gitignored).
 
 ## 6b. Package for YouTube (thumbnail, tags, titles) — before cleanup
-
-In `brief.json` add `thumbnails` (2 specs, see `studio/tools/thumbnail.py`), `tags` (25-30, most specific first:
-subject, people, place, then the genre; never another channel's name), `title_options` (5, outlier-style:
-a person + a stake, a number, a quoted line, a "how one X" hook) and `hashtags` (3). Pick thumbnail frames from the
-render itself (contact sheet with ffmpeg fast seeks): one strong subject, 2-3 huge words with one on a red block,
-a red ring on the detail that matters, a small mono chip with a date or number. Crop away on-screen labels and
-photo credits. Facts in the words must be true to the film. Then `make.py package <slug>` writes
-`output/thumbnail_A.jpg`, `thumbnail_B.jpg` (1280x720, < 2 MB) and `output/tags.txt`. Look at both thumbnails
-before sending; send them to the user with SendUserFile. `publish` puts tags.txt on the Downloads page.
+In `brief.json` add `thumbnails` (1-2 specs, see `studio/tools/thumbnail.py`), `tags` (25-30, most specific
+first: case name, people (by legal status), place, year, then "true crime", "murder case", "cold case",
+"documentary"; never another channel's name), `title_options` (5, outlier-style: a person + a stake, a
+time, a quoted line, "how one detail ..."; never state guilt the record does not) and `hashtags` (3). Pick
+thumbnail frames from the render or a free image: one strong subject (a place, a document, a map, a
+public-domain portrait), 2-3 huge words with one on a red block, a red ring on the detail that matters. No
+victims' faces unless the family made the image public; no gore. Then `make.py package <slug>` writes
+`output/thumbnail_A.jpg` (and `_B`) and `output/tags.txt`. Look at them, then send with SendUserFile.
 
 ## 7. Deliver on the film's own Downloads page (never send the video in chat)
 ```
@@ -133,8 +157,8 @@ per part and for the whole file; nothing is re-encoded.
    partNNN.zip=/_blob/<id>@<sha256> ...` with the id and sha256 each upload returned (it refuses a mismatch).
 4. Publish `videos/<slug>/manifest.json`, then the top-level `manifest.json` LAST, so the page never shows
    the film before every part is there. Send the user the page link.
-The page fetches 8 parts at a time, checks each part's size, joins them, then shows a "Save to device" button (the save must come from a fresh click). Hashes are checked at upload time by attach_urls.py, not in the browser.
 
 ## 8. Clean up (always, after the video is delivered)
 `python3 studio/make.py cleanup <slug>` deletes the downloaded images and build cache; also delete the
-local `projects/<slug>/download_page/videos/<slug>/part*.zip`, relay copies on the user's computer and scratch downloads.
+local `projects/<slug>/download_page/videos/<slug>/part*.zip`, relay copies on the user's computer and scratch
+downloads. Delete the master mp4 once the Downloads page works.

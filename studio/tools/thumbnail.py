@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""YouTube thumbnail (1280x720 JPEG, < 2 MB) in the fern / outlier look:
+"""YouTube thumbnail (1280x720 JPEG, < 2 MB) in the true-crime outlier look:
 one strong picture, a hard grade and vignette, 2-4 huge words with one word on a red block,
 an optional red ring or arrow pointing at the subject, and a small mono chip.
 

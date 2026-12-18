@@ -1,11 +1,39 @@
 {
-  "about": "True-crime / disaster: desaturated photos, heavy grain, crimson accents, slow voice, dread-heavy score.",
-  "palette": {"RED": [220, 30, 40], "AMBER": [230, 150, 40]},
-  "grain": 7.0,
-  "photo": {"sat": 0.6, "dark": 0.82},
-  "voice": "en-US-GuyNeural",
-  "rate": "-8%",
-  "film_wpm": 142,
-  "audio": {"music_gain": 0.6, "sfx_gain": 1.1, "duck_depth": 0.28},
-  "default_moods": ["calm", "tension", "dread", "dread", "tension", "dread", "sad", "tension", "sad"]
+ "about": "True crime (the only style): desaturated photos, heavy grain, crimson accents, slow deliberate voice, dread-heavy score. Looks vary the palette and type per film.",
+ "palette": {
+  "RED": [
+   220,
+   30,
+   40
+  ],
+  "AMBER": [
+   230,
+   150,
+   40
+  ]
+ },
+ "grain": 7.0,
+ "photo": {
+  "sat": 0.6,
+  "dark": 0.82
+ },
+ "voice": "en-US-GuyNeural",
+ "rate": "-8%",
+ "film_wpm": 142,
+ "audio": {
+  "music_gain": 0.6,
+  "sfx_gain": 1.1,
+  "duck_depth": 0.28
+ },
+ "default_moods": [
+  "calm",
+  "tension",
+  "dread",
+  "dread",
+  "tension",
+  "dread",
+  "sad",
+  "tension",
+  "sad"
+ ]
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Split a finished video into byte-exact parts for the Downloads page, with SHA-256 checksums.
 
-  split.py <video.mp4> <site_dir> --slug costa-concordia --title "HARMONY" [--extra desc.txt subs.srt]
+  split.py <video.mp4> <site_dir> --slug <slug> --title "<Title>" [--extra desc.txt subs.srt]
 
 Writes <site_dir>/videos/<slug>/partNNN.zip (one stored, uncompressed 31 MiB slice each; artifact assets
 are capped at 32 MiB a file and accept archives),

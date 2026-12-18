@@ -1,61 +1,73 @@
 {
- "about": "Channels scanned by tools/outliers.py for proven documentary topics. Edit freely.",
+ "about": "True-crime channels scanned by tools/outliers.py for proven case topics (handles checked Dec 2026). Edit freely.",
  "channels": [
   {
-   "handle": "fern-tv",
-   "about": "investigative documentaries, maps + 3D"
-  },
-  {
    "handle": "JCS",
-   "about": "criminal psychology, interrogations"
-  },
-  {
-   "handle": "LEMMiNO",
-   "about": "mysteries, deep dives"
-  },
-  {
-   "handle": "MagnatesMedia",
-   "about": "business scandals"
-  },
-  {
-   "handle": "Nexpo",
-   "about": "internet mysteries"
-  },
-  {
-   "handle": "Wendoverproductions",
-   "about": "logistics, aviation, geography"
-  },
-  {
-   "handle": "johnnyharris",
-   "about": "geopolitics with maps"
-  },
-  {
-   "handle": "RealLifeLore",
-   "about": "geography, geopolitics"
+   "about": "criminal psychology, interrogation breakdowns"
   },
   {
    "handle": "MrBallen",
    "about": "strange, dark true stories"
   },
   {
-   "handle": "coffeezilla",
-   "about": "fraud investigations"
-  },
-  {
    "handle": "ThatChapter",
-   "about": "true crime"
+   "about": "true crime deep dives"
   },
   {
-   "handle": "PlainlyDifficult",
-   "about": "disasters"
+   "handle": "ExploreWithUs",
+   "about": "bodycam and interrogation-led cases"
   },
   {
-   "handle": "BrightSunFilms",
-   "about": "abandoned places, failed projects"
+   "handle": "CoffeehouseCrime",
+   "about": "case retellings, killers hiding in plain sight"
   },
   {
-   "handle": "MustardChannel",
-   "about": "aviation and engineering history"
+   "handle": "EleanorNeale",
+   "about": "UK and US murder cases"
+  },
+  {
+   "handle": "StephanieHarlowe",
+   "about": "murders, missing persons, serial cases"
+  },
+  {
+   "handle": "KendallRae",
+   "about": "missing persons, justice campaigns"
+  },
+  {
+   "handle": "BaileySarian",
+   "about": "true crime storytelling"
+  },
+  {
+   "handle": "CriminallyListed",
+   "about": "case lists, unsolved and solved"
+  },
+  {
+   "handle": "BarelySociable",
+   "about": "dark web and internet crime"
+  },
+  {
+   "handle": "coffeezilla",
+   "about": "fraud and scam investigations"
+  },
+  {
+   "handle": "DatelineNBC",
+   "about": "network true crime"
+  },
+  {
+   "handle": "48hours",
+   "about": "network true crime"
+  },
+  {
+   "handle": "OxygenTV",
+   "about": "true crime TV clips"
+  },
+  {
+   "handle": "COURTTV",
+   "about": "trials and verdicts"
+  },
+  {
+   "handle": "LawAndCrime",
+   "about": "court coverage, breaking cases"
   }
  ]
 }

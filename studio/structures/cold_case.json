@@ -1,0 +1,53 @@
+{
+ "about": "A cold case: the crime, the years of silence, and the new evidence (DNA, a confession, a tip) that broke it open.",
+ "cold_open": "Open on the breakthrough: the lab result, the knock on the door, decades after the crime.",
+ "chapter_names": "Years: \"1987\", \"THE LONG SILENCE\", \"2019: THE PROFILE\"",
+ "device": "A timeline card that jumps forward in years each chapter; the gap is the story.",
+ "motif": "One piece of evidence kept in a box for decades, shown at the start and finally tested at the turn.",
+ "voice": "Patient and precise. Dates and places on screen. Respect for families who waited.",
+ "ending": "The arrest or the identification, the court outcome, and what the waiting cost the family.",
+ "chapters": [
+  {
+   "heading": "COLD OPEN",
+   "mood": "tension",
+   "stakes": null,
+   "beat": "break",
+   "hint": "(The breakthrough, years later.)"
+  },
+  {
+   "heading": "CHAPTER ONE: (THE YEAR IT HAPPENED)",
+   "mood": "calm",
+   "stakes": 1,
+   "beat": "before",
+   "hint": "(The victim's life and the place, then the crime.)"
+  },
+  {
+   "heading": "CHAPTER TWO: (THE FIRST INVESTIGATION)",
+   "mood": "tension",
+   "stakes": 3,
+   "beat": null,
+   "hint": "(Suspects, dead ends, the evidence that was kept.)"
+  },
+  {
+   "heading": "CHAPTER THREE: (THE LONG SILENCE)",
+   "mood": "sad",
+   "stakes": 4,
+   "beat": null,
+   "hint": "(Years pass; the family, the detectives who would not let go.)"
+  },
+  {
+   "heading": "CHAPTER FOUR: (THE NEW EVIDENCE)",
+   "mood": "dread",
+   "stakes": 8,
+   "beat": "turn",
+   "hint": "(The test, the tip or the confession that changed everything.)"
+  },
+  {
+   "heading": "EPILOGUE",
+   "mood": "sad",
+   "stakes": 9,
+   "beat": "land",
+   "hint": "(The outcome and the people left; land on the kept evidence.)"
+  }
+ ]
+}

@@ -143,14 +143,6 @@ def sfx_static(dur=2.0):
     return norm((x * 0.5 + beep) * e, 0.5)
 
 
-def sfx_horn(dur=4.0):
-    tt = t_arr(dur)
-    x = np.zeros_like(tt)
-    for f0 in (98.0, 123.5):
-        for h in range(1, 9):
-            x += np.sin(2 * np.pi * f0 * h * tt * (1 + 0.001 * np.sin(2 * np.pi * 5 * tt))) / h ** 1.1
-    x = lp(x, 1800) * env_adsr(len(tt), 0.25, 0.2, 0.9, 1.2)
-    return norm(reverb(x, 5.0, 0.55, 4), 0.6)
 
 
 def sfx_creak(dur=3.5):
@@ -184,17 +176,12 @@ def amb_ocean(dur):
     return norm(st, 0.5)
 
 
-def amb_room(dur):  # low hum / engine room tone
+def amb_room(dur):  # low room tone
     tt = t_arr(dur)
     x = lp(noise(len(tt)), 180) * 0.6 + np.sin(2 * np.pi * 50 * tt) * 0.05
     return norm(stereo(x), 0.4)
 
 
-def amb_jet(dur):  # cabin at altitude: broadband air noise + faint turbine whine
-    tt = t_arr(dur)
-    x = lp(noise(len(tt)), 900) * 0.7 + bp(noise(len(tt)), 2500, 4500) * 0.05
-    x += np.sin(2 * np.pi * 3150 * tt * (1 + 0.0008 * np.sin(2 * np.pi * 0.2 * tt))) * 0.012
-    return norm(stereo(x), 0.4)
 
 
 def amb_rain(dur):
@@ -224,14 +211,6 @@ def sfx_thunder(dur=6.0, seed=0):
     return norm(reverb(x, 4.0, 0.5, seed % 7), 0.8)
 
 
-def sfx_clacker(dur=3.0):  # generic overspeed warning: rapid mechanical clacks
-    tt = t_arr(dur)
-    x = np.zeros_like(tt)
-    k = t_arr(0.03)
-    click = bp(noise(len(k)), 900, 4000) * np.exp(-k * 160)
-    for b in np.arange(0, dur - 0.05, 1 / 9):
-        i = int(b * SR); x[i:i + len(click)] += click[:len(x) - i]
-    return norm(x * env_adsr(len(tt), 0.01, 0.1, 1.0, 0.2), 0.55)
 
 
 def sfx_wind(dur=4.0):  # rushing air, rising
@@ -269,6 +248,91 @@ def amb_wind(dur):  # steady night wind over hills
     gust = 0.6 + 0.4 * lp(np.abs(noise(len(tt))), 0.5) / 0.05
     x = bp(n, 200, 1500) * np.clip(gust, 0.3, 1.4) * 0.5 + lp(n, 150) * 0.4
     return norm(stereo(x), 0.35)
+
+
+# ---- true-crime sounds ------------------------------------------------------------
+def sfx_siren(dur=6.0):  # distant police siren: wail sweep, low-passed, roomy
+    tt = t_arr(dur)
+    f = 900 + 450 * np.sin(2 * np.pi * 0.22 * tt - np.pi / 2)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+    x = lp(x, 2600) * env_adsr(len(tt), 1.2, 0.2, 0.9, 1.6) * (0.6 + 0.4 * tt / dur)
+    return norm(reverb(x, 3.5, 0.6, 7), 0.4)
+
+
+def sfx_shutter(dur=0.6):  # camera shutter: two clicks and a short mechanical rattle
+    tt = t_arr(dur); x = np.zeros_like(tt)
+    k = t_arr(0.02)
+    click = bp(noise(len(k)), 1500, 7000) * np.exp(-k * 300)
+    for at, g in ((0.0, 1.0), (0.09, 0.7)):
+        i = int(at * SR); x[i:i + len(click)] += click * g
+    x += bp(noise(len(tt)), 2000, 6000) * np.exp(-tt * 40) * 0.2
+    return norm(x, 0.6)
+
+
+def sfx_phone(dur=4.0):  # old phone ring: two bursts of a 20 Hz-modulated bell
+    tt = t_arr(dur)
+    bell = (np.sin(2 * np.pi * 440 * tt) + np.sin(2 * np.pi * 480 * tt)) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 20 * tt)))
+    gate = ((tt % 3.0) < 0.4) | (((tt % 3.0) > 0.6) & ((tt % 3.0) < 1.0))
+    x = lp(bell * gate, 3000)
+    return norm(reverb(x, 1.2, 0.25, 8), 0.45)
+
+
+def sfx_footsteps(dur=4.0, pace=0.55):  # slow steps on a hard floor
+    tt = t_arr(dur); x = np.zeros_like(tt)
+    k = t_arr(0.12)
+    step = (lp(noise(len(k)), 900) * 0.8 + bp(noise(len(k)), 2000, 5000) * 0.15) * np.exp(-k * 45)
+    r = np.random.default_rng(3)
+    for b in np.arange(0.1, dur - 0.15, pace):
+        i = int((b + r.uniform(-0.02, 0.02)) * SR); g = r.uniform(0.7, 1.0)
+        x[i:i + len(step)] += step[:len(x) - i] * g
+    return norm(reverb(x, 1.6, 0.35, 9), 0.5)
+
+
+def sfx_door(dur=2.5):  # heavy door shutting: thud + latch
+    tt = t_arr(dur)
+    thud = lp(noise(len(tt)), 160) * np.exp(-tt * 9) + np.sin(2 * np.pi * 70 * tt) * np.exp(-tt * 12)
+    latch = np.zeros_like(tt); k = t_arr(0.03); i = int(0.06 * SR)
+    latch[i:i + len(k)] = bp(noise(len(k)), 2500, 6000) * np.exp(-k * 200) * 0.6
+    return norm(reverb(thud + latch, 1.8, 0.35, 10), 0.75)
+
+
+def sfx_gavel(dur=2.0):  # judge's gavel: two sharp wooden knocks in a big room
+    tt = t_arr(dur); x = np.zeros_like(tt)
+    k = t_arr(0.08)
+    knock = (np.sin(2 * np.pi * 620 * k) + 0.6 * np.sin(2 * np.pi * 1180 * k) + bp(noise(len(k)), 800, 4000) * 0.4) * np.exp(-k * 70)
+    for at in (0.0, 0.32):
+        i = int(at * SR); x[i:i + len(k)] += knock
+    return norm(reverb(x, 2.4, 0.4, 11), 0.7)
+
+
+def sfx_clang(dur=4.0):  # cell door: metal slam with a long ring
+    tt = t_arr(dur)
+    x = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, d in ((187, 1.6), (411, 2.2), (733, 3.0), (1290, 4.5)))
+    x = x * 0.4 + lp(noise(len(tt)), 400) * np.exp(-tt * 14)
+    return norm(reverb(x, 3.0, 0.45, 12), 0.65)
+
+
+def amb_night(dur):  # suburban night: crickets over a low distant hum
+    tt = t_arr(dur)
+    chirp = (np.sin(2 * np.pi * 4300 * tt) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 28 * tt))) *
+             ((tt % 0.9) < 0.25)) * 0.05
+    chirp2 = np.roll(chirp, int(0.37 * SR)) * 0.7
+    x = lp(noise(len(tt)), 120) * 0.5
+    return norm(np.stack([x + chirp, x + chirp2], 1), 0.3)
+
+
+def amb_city(dur):  # city at night: traffic rumble, occasional passing swell
+    tt = t_arr(dur)
+    swell = 0.6 + 0.4 * np.sin(2 * np.pi * tt / 9.0) ** 2
+    x = lp(noise(len(tt)), 400) * swell + bp(noise(len(tt)), 800, 2500) * 0.08 * swell
+    return norm(np.stack([x, np.roll(x, 2400)], 1), 0.35)
+
+
+def amb_buzz(dur):  # interview room: fluorescent 100 Hz buzz and air
+    tt = t_arr(dur)
+    x = (np.sin(2 * np.pi * 100 * tt) + 0.4 * np.sin(2 * np.pi * 200 * tt) + 0.2 * np.sin(2 * np.pi * 300 * tt)) * 0.04
+    x += lp(noise(len(tt)), 300) * 0.4
+    return norm(stereo(x), 0.3)
 
 
 # =====================================================================================
@@ -364,10 +428,12 @@ def music_bed(dur, mood='calm', bar=8.0, pulse=False, seed=0, level=1.0, transpo
 
 
 SFX = dict(boom=sfx_boom, hit=sfx_hit, whoosh=sfx_whoosh, riser=sfx_riser, tick=sfx_tick, static=sfx_static,
-           horn=sfx_horn, creak=sfx_creak, heartbeat=sfx_heartbeat, type=sfx_type,
-           thunder=sfx_thunder, clacker=sfx_clacker, wind=sfx_wind, gunfire=sfx_gunfire)
+           creak=sfx_creak, heartbeat=sfx_heartbeat, type=sfx_type, thunder=sfx_thunder, wind=sfx_wind,
+           gunfire=sfx_gunfire, siren=sfx_siren, shutter=sfx_shutter, phone=sfx_phone, footsteps=sfx_footsteps,
+           door=sfx_door, gavel=sfx_gavel, clang=sfx_clang)
 
-AMB = dict(ocean=amb_ocean, room=amb_room, jet=amb_jet, rain=amb_rain, storm=amb_storm, heli=amb_heli, wind=amb_wind)
+AMB = dict(room=amb_room, rain=amb_rain, storm=amb_storm, wind=amb_wind, ocean=amb_ocean, heli=amb_heli,
+           night=amb_night, city=amb_city, buzz=amb_buzz)
 
 
 def place(bus, clip, t, gain=1.0):

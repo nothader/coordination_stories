@@ -1,0 +1,60 @@
+{
+ "about": "Built around the trial: the crime in brief, then the case as the jury heard it, prosecution and defence in turn, to the verdict.",
+ "cold_open": "The moment the verdict is read, cut before the word. Or the single exhibit the whole trial turned on.",
+ "chapter_names": "Courtroom terms: \"THE PEOPLE'S CASE\", \"EXHIBIT 14\", \"THE DEFENCE\", \"DELIBERATION\"",
+ "device": "Document cards (court filings, transcripts) with highlighted lines; a running exhibit board.",
+ "motif": "One exhibit or one line of testimony that each side reads differently, until the turn shows which reading held.",
+ "voice": "Measured and fair. Quote the record; attribute every claim (\"prosecutors said\", \"the defence argued\").",
+ "ending": "The verdict and sentence, appeals, and what the people closest to it said afterwards. No editorialising.",
+ "chapters": [
+  {
+   "heading": "COLD OPEN",
+   "mood": "tension",
+   "stakes": null,
+   "beat": "break",
+   "hint": "(The verdict moment, or the exhibit everything turned on.)"
+  },
+  {
+   "heading": "CHAPTER ONE: (THE CRIME)",
+   "mood": "calm",
+   "stakes": 1,
+   "beat": "before",
+   "hint": "(Who the victim was, and what happened, told plainly from the record.)"
+  },
+  {
+   "heading": "CHAPTER TWO: (THE ARREST)",
+   "mood": "tension",
+   "stakes": 3,
+   "beat": null,
+   "hint": "(How the investigation reached the defendant.)"
+  },
+  {
+   "heading": "CHAPTER THREE: (THE PROSECUTION'S CASE)",
+   "mood": "tension",
+   "stakes": 5,
+   "beat": null,
+   "hint": "(Evidence and witnesses, exhibit by exhibit.)"
+  },
+  {
+   "heading": "CHAPTER FOUR: (THE DEFENCE)",
+   "mood": "dread",
+   "stakes": 7,
+   "beat": null,
+   "hint": "(The other reading of the same evidence.)"
+  },
+  {
+   "heading": "CHAPTER FIVE: (THE VERDICT)",
+   "mood": "dread",
+   "stakes": 9,
+   "beat": "turn",
+   "hint": "(Deliberation, the verdict, and what decided it.)"
+  },
+  {
+   "heading": "EPILOGUE",
+   "mood": "sad",
+   "stakes": 9,
+   "beat": "land",
+   "hint": "(Sentence, appeals, the families; land on the record.)"
+  }
+ ]
+}

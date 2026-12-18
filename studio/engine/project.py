@@ -38,7 +38,7 @@ def _merge(a, b):
 
 
 STYLE = _load(os.path.join(STUDIO, 'styles', 'default.json'))
-_sname = BRIEF.get('style', 'fern')
+_sname = BRIEF.get('style', 'truecrime')
 _spath = os.path.join(STUDIO, 'styles', f'{_sname}.json')
 if os.path.exists(_spath):
     STYLE = _merge(STYLE, _load(_spath))

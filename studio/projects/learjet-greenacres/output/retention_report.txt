@@ -1,8 +1,0 @@
-[OK] BREAK lands at 0.5s
-       CLIMB: Sunday Morning(1) > The Lear(2) > High and Fast(3) > The Weather(4) > Seventy Seconds(6) > Military Trail(7) > The Piece Miles Aw(8) > The Noise(8) > Separation, Not Se(9) > Reading the Metal(9) > The Box(9) > What We Know(10)
-[WARN] CLIMB plateaus at "The Noise" (stakes 8): same tension as the beat before
-[WARN] Pacing plateau: 180s at one intensity, ending at 4.4 min. Vary the beat.
-[WARN] Pacing plateau: 160s at one intensity, ending at 9.0 min. Vary the beat.
-[WARN] Pacing plateau: 151s at one intensity, ending at 13.7 min. Vary the beat.
-[OK] TURN at 18.9 min (73% of runtime)
-[OK] LAND: 3.0s after the final line
