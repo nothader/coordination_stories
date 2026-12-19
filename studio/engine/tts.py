@@ -1,4 +1,13 @@
-"""Narration -> per-paragraph neural TTS clips with word timings (edge-tts).
+"""Narration -> per-paragraph TTS clips with word timings.
+
+Two engines (style key "tts_engine"; default "auto" = "clone" when the narrator recording and the voice
+environment are present, else "edge"):
+  "edge"  (default) Microsoft Edge neural voices via edge-tts: fast, flat delivery.
+  "clone" an expressive cloned narrator (Chatterbox, engine/tts_clone.py) from a reference recording, with
+          numbers spoken as words, a Whisper clarity check per sentence and a narration-pace target.
+          Needs the voice environment (tools/setup_voice.sh) and the reference: env NARRATOR_REF, else
+          style "narrator_ref", else studio/voices/narrator.wav (never committed: the repo is public).
+          Style keys: clone_exaggeration (0.6), clone_cfg (0.5), clone_wpm (142).
 
 Reads <project>/narration.md, writes <project>/build/tts/{hash}.mp3/.json + index.json.
 Markers (HTML comments, never spoken):
@@ -86,6 +95,53 @@ def duration(mp3):
         return int(h) * 3600 + int(m) * 60 + float(s)
 
 
+ENGINE = os.environ.get('TTS_ENGINE') or project.STYLE.get('tts_engine', 'auto')
+VOICE_PY = os.environ.get('VOICE_PY') or '/root/.cache/studio_voice/bin/python'
+if ENGINE == 'auto':   # the cloned narrator whenever its recording and environment are here, else Edge
+    ENGINE = 'clone' if os.path.exists(VOICE_PY) and any(r and os.path.exists(r) for r in (
+        os.environ.get('NARRATOR_REF'), project.STYLE.get('narrator_ref'),
+        os.path.join(project.STUDIO, 'voices', 'narrator.wav'))) else 'edge'
+
+
+def narrator_ref():
+    for r in (os.environ.get('NARRATOR_REF'), project.STYLE.get('narrator_ref'),
+              os.path.join(project.STUDIO, 'voices', 'narrator.wav')):
+        if r and os.path.exists(r):
+            return r
+    raise SystemExit('tts_engine "clone" needs a narrator recording: set NARRATOR_REF or put it at studio/voices/narrator.wav')
+
+
+def clone_main():
+    import hashlib as hl
+    os.makedirs(OUT, exist_ok=True)
+    items = paragraphs(MD); ref = narrator_ref()
+    params = dict(exaggeration=project.STYLE.get('clone_exaggeration', 0.6), cfg=project.STYLE.get('clone_cfg', 0.5),
+                  temperature=0.7, wpm=project.STYLE.get('clone_wpm', 142))
+    key = hl.md5(open(ref, 'rb').read()).hexdigest()[:8] + json.dumps(params, sort_keys=True)
+    todo = []
+    for it in items:
+        if 'text' not in it:
+            continue
+        h = hashlib.md5(('clone' + key + it['text']).encode()).hexdigest()[:10]
+        it['audio'] = f'{OUT}/{h}.wav'; js = f'{OUT}/{h}.json'
+        if not os.path.exists(js):
+            todo.append(dict(text=it['text'], wav=it['audio'], json=js))
+    if todo:
+        if not os.path.exists(VOICE_PY):
+            raise SystemExit(f'voice environment missing ({VOICE_PY}): run studio/tools/setup_voice.sh')
+        job = os.path.join(OUT, 'clone_jobs.json')
+        json.dump(dict(ref=ref, items=todo, **params), open(job, 'w'))
+        print(f'voicing {len(todo)} paragraphs in the cloned narrator voice (about 10 s of work per second of speech)')
+        subprocess.run([VOICE_PY, os.path.join(os.path.dirname(__file__), 'tts_clone.py'), job], check=True)
+    for it in items:
+        if 'text' in it:
+            it.update(json.load(open(it['audio'][:-4] + '.json')))
+    json.dump(items, open(f'{OUT}/index.json', 'w'), indent=1)
+    tot = sum(it.get('dur', 0) for it in items)
+    cl = [it['clarity'] for it in items if 'clarity' in it]
+    print(len(items), 'items', f'{tot/60:.1f} min narration (cloned narrator, clarity {sum(cl)/max(1,len(cl)):.2f})')
+
+
 async def main():
     os.makedirs(OUT, exist_ok=True)
     items = paragraphs(MD); sem = asyncio.Semaphore(4)
@@ -114,4 +170,4 @@ async def main():
 
 
 if __name__ == '__main__':
-    asyncio.run(main())
+    clone_main() if ENGINE == 'clone' else asyncio.run(main())

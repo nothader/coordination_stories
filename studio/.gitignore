@@ -8,3 +8,4 @@ __pycache__/
 downloads_site/videos/*/part*
 projects/*/download_page/videos/*/part*
 research/.cache/
+voices/

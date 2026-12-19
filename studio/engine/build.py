@@ -534,7 +534,8 @@ def write_credits(tl):
             elif x.get('img') is not None:
                 used.add(img_path(x['img']))
     lines = [BRIEF.get('title', project.SLUG), '',
-             'Narration: synthetic voice (Microsoft Edge neural TTS). Music & sound design: procedurally generated for this film.']
+             ('Narration: the creator\'s own voice, AI-cloned (Chatterbox, open source).' if any('clarity' in t for t in TTS)
+              else 'Narration: synthetic voice (Microsoft Edge neural TTS).') + ' Music & sound design: procedurally generated for this film.']
     if any(sc['vis'] == 'map' for sc in tl):
         lines.append('Map data: (c) OpenStreetMap contributors (ODbL); Natural Earth (public domain). Routes are approximate reconstructions.')
     lines += list(BRIEF.get('credits', []))

@@ -110,6 +110,23 @@ can't fill is where people scroll: fix the story, not the check.
   big numbers become counting stat cards; short punchy sentences become red on-photo labels.
 - Fact-check the finished script against the sources once more, legal status above all.
 
+## 3b. Narrator voice (the user's own, cloned)
+The narrator is the user's own voice, cloned with Chatterbox (open source, CPU) by `engine/tts_clone.py`;
+`tts.py` uses it automatically ("auto") when both are present, else falls back to flat Edge voices:
+- `bash studio/tools/setup_voice.sh` once per cloud session (venv at /root/.cache/studio_voice, ~3 GB).
+- The reference recording at `studio/voices/narrator.wav` (gitignored: the repo is public; never commit it,
+  never upload it anywhere). It is a cleaned 10 s stretch of the user's recording slowed to 85 % with
+  rubberband (pitch kept): their natural pace is fast, and the clone copies the reference's pace. If it is
+  missing in a new session, ask the user to attach their recording again and rebuild it:
+  `ffmpeg -i rec.m4a -ss 8.9 -to 19.4 -af "highpass=f=70,rubberband=tempo=0.85:pitch=1:formant=preserved:pitchq=quality,loudnorm=I=-18" -ac 1 -ar 24000 studio/voices/narrator.wav`
+  (pick a stretch with no long pause).
+- Tuned settings (scored for clarity with Whisper, likeness with the voice encoder, and pace):
+  `clone_exaggeration` 0.5, `clone_cfg` 0.5, `clone_wpm` 142 (narration pace, pauses included).
+- Numbers, dates, times and acronyms are spoken as words (`SAY` table and `speakable()` in tts_clone.py:
+  "4:13" -> "four thirteen", "911" -> "nine one one"); add new acronyms to `SAY`. Each sentence is checked
+  by Whisper and re-voiced when it does not match. Slow: about 10 s of compute per second of speech, so run
+  `make.py check` (which voices) in the background early; voicing is cached per paragraph.
+
 ## 4. Images (free licences only)
 Search for the case's own things, not moods: each place named in the record, the car model, the stores, the
 tools, the court, a police car of the same force, the landfill. 40-60 usable images per film.
