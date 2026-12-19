@@ -28,7 +28,7 @@ from num2words import num2words as nw
 torch.set_num_threads(max(1, os.cpu_count() or 4))
 SR_OUT = 48000
 # gentle, de-grained finish: light denoise, de-ess, soft low-mid cut, no treble boost, hiss low-passed away
-MASTER = ('highpass=f=70,afftdn=nr=6:nf=-40:tn=1,deesser=i=0.4:m=0.5:f=0.5,equalizer=f=220:t=q:w=1.0:g=-1.5,'
+MASTER = ('highpass=f=70,deesser=i=0.4:m=0.5:f=0.5,equalizer=f=220:t=q:w=1.0:g=-1.5,'
           'equalizer=f=2600:t=q:w=1.4:g=1,lowpass=f=11500,acompressor=threshold=-21dB:ratio=2:attack=12:release=160:makeup=2')
 
 
@@ -146,7 +146,7 @@ def main():
         target = job.get('wpm', 142); nwords = len(toks(speakable(it['text'])))
         speech = sum(len(w) for w, _ in parts) / m.sr
         gap = (nwords / target * 60 - speech) / max(1, len(parts) - 1)
-        gap = min(0.9, max(0.28, gap))
+        gap = min(1.0, max(0.3, gap))
         seq = []
         for k, (w, dramatic) in enumerate(parts):
             seq.append(w)
@@ -157,7 +157,8 @@ def main():
         ta.save(it['wav'][:-4] + '.raw.wav', x, m.sr)          # unmastered take: re-master later without re-voicing
         wpm = nwords / (x.shape[1] / m.sr) * 60
         tempo = target / wpm
-        tempo = min(1.12, max(0.85, tempo)) if abs(tempo - 1) > 0.08 else 1.0
+        # stretching makes the voice echoey/phasey: off unless the job asks (pace comes from cfg and pauses)
+        tempo = min(1.12, max(0.85, tempo)) if job.get('stretch') and abs(tempo - 1) > 0.08 else 1.0
         af = MASTER + (f',rubberband=tempo={tempo:.3f}:pitch=1:formant=preserved:pitchq=quality:window=long:smoothing=on'
                        if tempo != 1.0 else '')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', af, '-ar', str(SR_OUT), '-ac', '1',
