@@ -125,7 +125,13 @@ The narrator is the user's own voice, cloned with Chatterbox (open source, CPU) 
   `clone_exaggeration` 0.5, `clone_cfg` 0.5, `clone_wpm` 142 (narration pace, pauses included).
 - Numbers, dates, times and acronyms are spoken as words (`SAY` table and `speakable()` in tts_clone.py:
   "4:13" -> "four thirteen", "911" -> "nine one one"); add new acronyms to `SAY`. Each sentence is checked
-  by Whisper and re-voiced when it does not match. Slow: about 10 s of compute per second of speech, so run
+  by Whisper and re-voiced when it does not match (below 0.97: a dropped, added or misread word; up to 5
+  takes, the clearest kept).
+- **Names (every film):** in `brief.json` add `pronounce` (each name the model would get wrong, respelled as
+  it sounds: `{"Mamta": "Mumta", "Naresh": "Nuh-raysh", "Bhatt": "Bhutt", "Manassas": "Muh-nassus"}`; check
+  how the family and local news say it) and `names` (every proper name in the script). The respelling is
+  only what the voice reads; subtitles keep the real spelling, and the checker is told the names so it
+  marks a name said wrong as wrong. Non-English names, towns and brands all need it. Slow: about 10 s of compute per second of speech, so run
   `make.py check` (which voices) in the background early; voicing is cached per paragraph.
 
 ## 4. Images (free licences only)

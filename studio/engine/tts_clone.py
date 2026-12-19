@@ -7,8 +7,10 @@ jobs.json = {"ref": "voice.wav", "exaggeration": 0.6, "cfg": 0.5, "temperature":
 
 Per paragraph:
   * numbers and dates are written out as words (the model garbles digits: "4:13" -> "four thirteen");
-  * each sentence is voiced, transcribed back with Whisper and compared with the script; a sentence that
-    does not match is voiced again (up to `tries`), and the clearest take is kept;
+  * names the model gets wrong are voiced from a respelling (`pronounce`: {"Mamta": "Mumta"}, from brief.json);
+  * each sentence is voiced, transcribed back with Whisper (told the film's names) and compared with the
+    script; a sentence below `good` (0.97: a dropped, added or misread word) is voiced again (up to `tries`,
+    5), and the clearest take is kept;
   * narration pace (`wpm`, pauses included; documentary narration ~135-150, default 142): set first by the
     pauses between sentences; only if the speech itself is > 8 % off is it gently time-stretched (pitch kept),
     since stretching adds grain;
@@ -46,6 +48,18 @@ def speakable(t):
     t = re.sub(r'\b\d[\d,]*(\.\d+)?\b', lambda m: nw(float(m[0].replace(',', '')) if m[1] else int(m[0].replace(',', ''))), t)
     t = t.replace('%', ' percent').replace('&', ' and ')
     return re.sub(r'(?<=\w)-(?=\w)', ' ', t)
+
+
+def respell(t, pron):
+    """Names the model mispronounces, spelled the way they sound ("Mamta" -> "Mumta"); possessives kept."""
+    for k, v in pron.items():
+        t = re.sub(r'\b' + re.escape(k) + r'\b', v, t)
+    return t
+
+
+def heard(h):
+    """Whisper writes times as 4.13; read them back as times, not decimals."""
+    return speakable(re.sub(r'\b(\d{1,2})\.(\d{2})\b', r'\1:\2', h))
 
 
 def toks(s):
@@ -99,19 +113,25 @@ def main():
     asr = WhisperModel(job.get('asr_model', 'small.en'), device='cpu', compute_type='int8')
     ex, cfg, temp = job.get('exaggeration', 0.6), job.get('cfg', 0.5), job.get('temperature', 0.7)
     m.prepare_conditionals(job['ref'], exaggeration=ex)
-    tries, good = job.get('tries', 3), job.get('good', 0.93)
+    tries, good = job.get('tries', 5), job.get('good', 0.97)
+    pron = job.get('pronounce', {})
+    # the checker knows the film's names, so a name said right is not marked wrong (and one said wrong still is)
+    names = sorted(set(pron) | set(job.get('names', [])))
+    prompt = ('Names: ' + ', '.join(names) + '.') if names else None   # (hotwords make Whisper list them)
 
-    def hear(w):
-        a = ta.functional.resample(w, m.sr, 16000)[0].numpy()
-        return ' '.join(x.text for x in asr.transcribe(a, beam_size=1)[0])
+    def hear(a):
+        return ' '.join(x.text for x in asr.transcribe(a, beam_size=5, initial_prompt=prompt)[0])
+
+    def score(expected, a):
+        return difflib.SequenceMatcher(None, toks(speakable(expected)), toks(heard(hear(a))), autojunk=False).ratio()
 
     for n, it in enumerate(job['items']):
         parts, scores = [], []
         for s in sentences(it['text']):
-            say = speakable(s); best = (-1.0, None)
+            say = respell(speakable(s), pron); best = (-1.0, None)
             for k in range(tries):
                 w = m.generate(say, exaggeration=ex, cfg_weight=cfg, temperature=temp)
-                r = difflib.SequenceMatcher(None, toks(say), toks(speakable(hear(w))), autojunk=False).ratio()
+                r = score(s, ta.functional.resample(w, m.sr, 16000)[0].numpy())
                 if r > best[0]:
                     best = (r, w)
                 if r >= good:
@@ -146,7 +166,7 @@ def main():
         y = subprocess.run(['ffmpeg', '-v', 'error', '-i', it['wav'], '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
                            capture_output=True, check=True).stdout
         y = np.frombuffer(y, np.float32)
-        segs, _ = asr.transcribe(y, beam_size=1, word_timestamps=True)
+        segs, _ = asr.transcribe(y, beam_size=1, word_timestamps=True, initial_prompt=prompt)
         ww = [(w.start, w.end, w.word) for sg in segs for w in (sg.words or [])]
         json.dump({'words': align(it['text'], ww), 'dur': len(y) / 16000, 'clarity': round(float(np.mean(scores)), 3)},
                   open(it['json'], 'w'))

@@ -1,246 +1,268 @@
 {
-  "title": "The 4:13 A.M. Search",
-  "subtitle": "MANASSAS PARK, VIRGINIA · JULY 2024",
-  "slug": "mamta-bhatt",
-  "minutes": 31,
-  "style": "truecrime",
-  "description": "At 4:13 a.m. on July 30, 2024, prosecutors say Naresh Bhatt searched \"diagram of brain\". His wife, nurse Mamta Kafle Bhatt, was never seen again. With no body, the case was built from receipts, cameras, phone records and a saw, until he took the stand himself. The full case as the Prince William County jury heard it, through the November 2026 guilty verdict.",
-  "created": "2026-12-18T18:46:30",
-  "look": "cobalt",
-  "structure": "trial",
-  "sources": [
-    "NBC4 Washington (nbcwashington.com): bond hearing, trial and verdict coverage, 2024-2026",
-    "WJLA 7News: arrest, bond hearing, indictment and trial coverage, 2024-2026",
-    "WTOP / InsideNoVa: charges, indictment and trial reporting",
-    "ABC7 / CNN: arrest and charging coverage, August 2024",
-    "FOX 5 DC and WUSA9: trial testimony and verdict coverage, 2026",
-    "Prince William County Commonwealth's Attorney: statement on the verdict, November 2026",
-    "Manassas Park Police Department: public statements, August 2024"
-  ],
-  "credits": [
-    "Narration: Microsoft Edge neural voice (en-US-BrianNeural)",
-    "Photographs: Wikimedia Commons contributors under CC0 / CC BY / CC BY-SA and public-domain U.S. government works (full list in CREDITS.txt)",
-    "Maps: Natural Earth (public domain), OpenStreetMap contributors (ODbL)",
-    "Documents, timelines and evidence graphics: reconstructions from court testimony as reported; not original court exhibits",
-    "Thumbnail: \"Brain structure biology.jpg\" by Yumjirdulam0501, CC0, via Wikimedia Commons"
-  ],
-  "style_overrides": {
-    "palette": {
-      "BG": [
-        8,
-        14,
-        30
-      ],
-      "PANEL": [
-        14,
-        24,
-        46
-      ],
-      "INK": [
-        234,
-        240,
-        250
-      ],
-      "DIM": [
-        128,
-        146,
-        176
-      ],
-      "FAINT": [
-        48,
-        64,
-        96
-      ],
-      "RED": [
-        255,
-        110,
-        90
-      ],
-      "AMBER": [
-        255,
-        200,
-        90
-      ],
-      "CYAN": [
-        90,
-        210,
-        255
-      ],
-      "SEA": [
-        9,
-        20,
-        44
-      ],
-      "LAND": [
-        28,
-        44,
-        76
-      ],
-      "LAND_EDGE": [
-        90,
-        120,
-        170
-      ]
-    },
-    "fonts": {
-      "sans": "Inter-",
-      "mono": "JetBrainsMono",
-      "display": "InterDisplay"
-    },
-    "bg": {
-      "pattern": "dots",
-      "step": 48,
-      "glow": [
-        70,
-        110,
-        200
-      ],
-      "glow_alpha": 55
-    },
-    "chapter": "number",
-    "grain": 3.0,
-    "vignette": 0.35,
-    "photo": {
-      "sat": 0.85,
-      "dark": 0.9,
-      "contrast": 1.08,
-      "tint": [
-        0.95,
-        1.0,
-        1.08
-      ]
-    },
-    "music": {
-      "transpose": 2,
-      "bar": 7.0,
-      "bright": 1.15
-    },
-    "voice": "en-US-BrianNeural",
-    "rate": "-9%"
+ "title": "The 4:13 A.M. Search",
+ "subtitle": "MANASSAS PARK, VIRGINIA · JULY 2024",
+ "slug": "mamta-bhatt",
+ "minutes": 31,
+ "style": "truecrime",
+ "description": "At 4:13 a.m. on July 30, 2024, prosecutors say Naresh Bhatt searched \"diagram of brain\". His wife, nurse Mamta Kafle Bhatt, was never seen again. With no body, the case was built from receipts, cameras, phone records and a saw, until he took the stand himself. The full case as the Prince William County jury heard it, through the November 2026 guilty verdict.",
+ "created": "2026-12-18T18:46:30",
+ "look": "cobalt",
+ "structure": "trial",
+ "sources": [
+  "NBC4 Washington (nbcwashington.com): bond hearing, trial and verdict coverage, 2024-2026",
+  "WJLA 7News: arrest, bond hearing, indictment and trial coverage, 2024-2026",
+  "WTOP / InsideNoVa: charges, indictment and trial reporting",
+  "ABC7 / CNN: arrest and charging coverage, August 2024",
+  "FOX 5 DC and WUSA9: trial testimony and verdict coverage, 2026",
+  "Prince William County Commonwealth's Attorney: statement on the verdict, November 2026",
+  "Manassas Park Police Department: public statements, August 2024"
+ ],
+ "credits": [
+  "Narration: Microsoft Edge neural voice (en-US-BrianNeural)",
+  "Photographs: Wikimedia Commons contributors under CC0 / CC BY / CC BY-SA and public-domain U.S. government works (full list in CREDITS.txt)",
+  "Maps: Natural Earth (public domain), OpenStreetMap contributors (ODbL)",
+  "Documents, timelines and evidence graphics: reconstructions from court testimony as reported; not original court exhibits",
+  "Thumbnail: \"Brain structure biology.jpg\" by Yumjirdulam0501, CC0, via Wikimedia Commons"
+ ],
+ "style_overrides": {
+  "palette": {
+   "BG": [
+    8,
+    14,
+    30
+   ],
+   "PANEL": [
+    14,
+    24,
+    46
+   ],
+   "INK": [
+    234,
+    240,
+    250
+   ],
+   "DIM": [
+    128,
+    146,
+    176
+   ],
+   "FAINT": [
+    48,
+    64,
+    96
+   ],
+   "RED": [
+    255,
+    110,
+    90
+   ],
+   "AMBER": [
+    255,
+    200,
+    90
+   ],
+   "CYAN": [
+    90,
+    210,
+    255
+   ],
+   "SEA": [
+    9,
+    20,
+    44
+   ],
+   "LAND": [
+    28,
+    44,
+    76
+   ],
+   "LAND_EDGE": [
+    90,
+    120,
+    170
+   ]
   },
-  "thumbnails": [
+  "fonts": {
+   "sans": "Inter-",
+   "mono": "JetBrainsMono",
+   "display": "InterDisplay"
+  },
+  "bg": {
+   "pattern": "dots",
+   "step": 48,
+   "glow": [
+    70,
+    110,
+    200
+   ],
+   "glow_alpha": 55
+  },
+  "chapter": "number",
+  "grain": 3.0,
+  "vignette": 0.35,
+  "photo": {
+   "sat": 0.85,
+   "dark": 0.9,
+   "contrast": 1.08,
+   "tint": [
+    0.95,
+    1.0,
+    1.08
+   ]
+  },
+  "music": {
+   "transpose": 2,
+   "bar": 7.0,
+   "bright": 1.15
+  },
+  "voice": "en-US-BrianNeural",
+  "rate": "-9%"
+ },
+ "thumbnails": [
+  {
+   "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/brainscene.jpg",
+   "crop": [
+    0,
+    0,
+    3072,
+    1728
+   ],
+   "dim": 0.2,
+   "shade": false,
+   "lines": [
+    "\"DIAGRAM",
+    "OF BRAIN\""
+   ],
+   "text_color": "yellow",
+   "glow": true,
+   "align": "right",
+   "valign": "bottom",
+   "max_size": 130,
+   "text_width": 0.5,
+   "note": "background built by thumb_compose.py (relit 456.jpg + split brain model 497.jpg, Brain structure biology.jpg by Yumjirdulam0501, CC0); stand-in figure, not Naresh Bhatt"
+  },
+  {
+   "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/177.jpg",
+   "crop": [
+    0,
+    0,
+    3840,
+    2160
+   ],
+   "dim": 0.6,
+   "lines": [
+    "NO BODY.",
+    "*GUILTY*"
+   ],
+   "text_color": "white",
+   "align": "left",
+   "valign": "top",
+   "max_size": 150,
+   "text_width": 0.5,
+   "chip": "VIRGINIA · NOV 2026",
+   "photos": [
     {
-      "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/brainscene.jpg",
-      "crop": [
-        0,
-        0,
-        3072,
-        1728
-      ],
-      "dim": 0.2,
-      "shade": false,
-      "lines": [
-        "\"DIAGRAM",
-        "OF BRAIN\""
-      ],
-      "text_color": "yellow",
-      "glow": true,
-      "align": "right",
-      "valign": "bottom",
-      "max_size": 130,
-      "text_width": 0.5,
-      "note": "background built by thumb_compose.py (relit 456.jpg + split brain model 497.jpg, Brain structure biology.jpg by Yumjirdulam0501, CC0); stand-in figure, not Naresh Bhatt"
+     "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/433.jpg",
+     "crop": [
+      250,
+      60,
+      3000,
+      1050
+     ],
+     "xy": [
+      800,
+      90
+     ],
+     "w": 400,
+     "angle": 7,
+     "caption": "THE SAW · FILE PHOTO"
     },
     {
-      "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/177.jpg",
-      "crop": [
-        0,
-        0,
-        3840,
-        2160
-      ],
-      "dim": 0.6,
-      "lines": [
-        "NO BODY.",
-        "*GUILTY*"
-      ],
-      "text_color": "white",
-      "align": "left",
-      "valign": "top",
-      "max_size": 150,
-      "text_width": 0.5,
-      "chip": "VIRGINIA · NOV 2026",
-      "photos": [
-        {
-          "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/433.jpg",
-          "crop": [
-            250,
-            60,
-            3000,
-            1050
-          ],
-          "xy": [
-            800,
-            90
-          ],
-          "w": 400,
-          "angle": 7,
-          "caption": "THE SAW · FILE PHOTO"
-        },
-        {
-          "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/452.jpg",
-          "crop": [
-            0,
-            0,
-            3840,
-            1666
-          ],
-          "xy": [
-            760,
-            420
-          ],
-          "w": 420,
-          "angle": -5,
-          "caption": "KNIVES · FILE PHOTO"
-        }
-      ]
+     "source": "/home/user/coordination_stories/studio/projects/mamta-bhatt/assets/img/452.jpg",
+     "crop": [
+      0,
+      0,
+      3840,
+      1666
+     ],
+     "xy": [
+      760,
+      420
+     ],
+     "w": 420,
+     "angle": -5,
+     "caption": "KNIVES · FILE PHOTO"
     }
-  ],
-  "title_options": [
-    "Why Did He Search 'Diagram of Brain' at 4:13 A.M.? The Mamta Kafle Bhatt Case",
-    "Nurse Mamta Kafle Bhatt Vanished. Then Police Found His 4:13 A.M. Search",
-    "The Husband Who Searched 'Diagram of Brain' at 4:13 A.M.",
-    "Naresh Bhatt Said He Didn't Know Where Mamta Was. Then He TESTIFIED",
-    "No Body, 25 Search Warrants, and One Saw: The Mamta Kafle Bhatt Case",
-    "How a Missing Virginia Nurse Case Ended With Her Husband on the Stand"
-  ],
-  "tags": [
-    "Mamta Kafle Bhatt",
-    "Mamta Bhatt",
-    "Naresh Bhatt",
-    "Naresh Bhatt trial",
-    "Naresh Bhatt verdict",
-    "Mamta Kafle",
-    "Manassas Park",
-    "Manassas Park Virginia",
-    "Prince William County",
-    "Prince William County trial",
-    "Virginia murder trial",
-    "no body murder case",
-    "missing nurse",
-    "Nepali nurse missing",
-    "diagram of brain search",
-    "2024 missing person case",
-    "2026 murder verdict",
-    "first-degree murder",
-    "concealing a dead body",
-    "courtroom testimony",
-    "defendant testifies",
-    "true crime",
-    "true crime documentary",
-    "murder case",
-    "crime documentary",
-    "documentary",
-    "missing person",
-    "forensic evidence"
-  ],
-  "hashtags": [
-    "#TrueCrime",
-    "#MamtaKafleBhatt",
-    "#NareshBhatt"
-  ],
-  "download_page": {
-    "url": "https://claude.ai/artifact/RkanfubLEwxFX6cuL5B7YU",
-    "slug": "c87121d7-53ab-4bb8-8858-0dc45c6f2029"
+   ]
   }
+ ],
+ "title_options": [
+  "Why Did He Search 'Diagram of Brain' at 4:13 A.M.? The Mamta Kafle Bhatt Case",
+  "Nurse Mamta Kafle Bhatt Vanished. Then Police Found His 4:13 A.M. Search",
+  "The Husband Who Searched 'Diagram of Brain' at 4:13 A.M.",
+  "Naresh Bhatt Said He Didn't Know Where Mamta Was. Then He TESTIFIED",
+  "No Body, 25 Search Warrants, and One Saw: The Mamta Kafle Bhatt Case",
+  "How a Missing Virginia Nurse Case Ended With Her Husband on the Stand"
+ ],
+ "tags": [
+  "Mamta Kafle Bhatt",
+  "Mamta Bhatt",
+  "Naresh Bhatt",
+  "Naresh Bhatt trial",
+  "Naresh Bhatt verdict",
+  "Mamta Kafle",
+  "Manassas Park",
+  "Manassas Park Virginia",
+  "Prince William County",
+  "Prince William County trial",
+  "Virginia murder trial",
+  "no body murder case",
+  "missing nurse",
+  "Nepali nurse missing",
+  "diagram of brain search",
+  "2024 missing person case",
+  "2026 murder verdict",
+  "first-degree murder",
+  "concealing a dead body",
+  "courtroom testimony",
+  "defendant testifies",
+  "true crime",
+  "true crime documentary",
+  "murder case",
+  "crime documentary",
+  "documentary",
+  "missing person",
+  "forensic evidence"
+ ],
+ "hashtags": [
+  "#TrueCrime",
+  "#MamtaKafleBhatt",
+  "#NareshBhatt"
+ ],
+ "download_page": {
+  "url": "https://claude.ai/artifact/RkanfubLEwxFX6cuL5B7YU",
+  "slug": "c87121d7-53ab-4bb8-8858-0dc45c6f2029"
+ },
+ "pronounce": {
+  "Mamta": "Mumta",
+  "Kafle": "Kaflay",
+  "Bhatt": "Baht",
+  "Mahesh": "Mahaysh"
+ },
+ "names": [
+  "Mamta",
+  "Kafle",
+  "Bhatt",
+  "Naresh",
+  "Mahesh",
+  "Manassas",
+  "Chantilly",
+  "Sami",
+  "Nepali",
+  "Tesla",
+  "Ashworth",
+  "Wirth",
+  "Lenox",
+  "Irving"
+ ]
 }

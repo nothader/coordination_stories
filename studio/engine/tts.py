@@ -116,7 +116,8 @@ def clone_main():
     os.makedirs(OUT, exist_ok=True)
     items = paragraphs(MD); ref = narrator_ref()
     params = dict(exaggeration=project.STYLE.get('clone_exaggeration', 0.5), cfg=project.STYLE.get('clone_cfg', 0.5),
-                  temperature=0.7, wpm=project.STYLE.get('clone_wpm', 142))
+                  temperature=0.7, wpm=project.STYLE.get('clone_wpm', 142), good=0.97, tries=5,
+                  pronounce=project.BRIEF.get('pronounce', {}), names=project.BRIEF.get('names', []))
     key = hl.md5(open(ref, 'rb').read()).hexdigest()[:8] + json.dumps(params, sort_keys=True)
     todo = []
     for it in items:
