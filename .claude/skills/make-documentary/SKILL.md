@@ -115,10 +115,11 @@ The narrator is the user's own voice, cloned with Chatterbox (open source, CPU) 
 `tts.py` uses it automatically ("auto") when both are present, else falls back to flat Edge voices:
 - `bash studio/tools/setup_voice.sh` once per cloud session (venv at /root/.cache/studio_voice, ~3 GB).
 - The reference recording at `studio/voices/narrator.wav` (gitignored: the repo is public; never commit it,
-  never upload it anywhere). It is a cleaned 10 s stretch of the user's recording slowed to 85 % with
+  never upload it anywhere). It is a denoised 10 s stretch of the user's recording slowed to 85 % with
   rubberband (pitch kept): their natural pace is fast, and the clone copies the reference's pace. If it is
   missing in a new session, ask the user to attach their recording again and rebuild it:
-  `ffmpeg -i rec.m4a -ss 8.9 -to 19.4 -af "highpass=f=70,rubberband=tempo=0.85:pitch=1:formant=preserved:pitchq=quality,loudnorm=I=-18" -ac 1 -ar 24000 studio/voices/narrator.wav`
+  `ffmpeg -i rec.m4a -ss 8.9 -to 19.4 -af "highpass=f=80,afftdn=nr=18:nf=-28:tn=1,lowpass=f=9000,rubberband=tempo=0.85:pitch=1:formant=preserved:pitchq=quality:window=long:smoothing=on,loudnorm=I=-18" -ac 1 -ar 24000 studio/voices/narrator.wav`
+  The denoise matters: the clone copies the recording's noise as grain (noise floor -61 dB -> -77 dB).
   (pick a stretch with no long pause).
 - Tuned settings (scored for clarity with Whisper, likeness with the voice encoder, and pace):
   `clone_exaggeration` 0.5, `clone_cfg` 0.5, `clone_wpm` 142 (narration pace, pauses included).

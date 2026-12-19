@@ -9,9 +9,11 @@ Per paragraph:
   * numbers and dates are written out as words (the model garbles digits: "4:13" -> "four thirteen");
   * each sentence is voiced, transcribed back with Whisper and compared with the script; a sentence that
     does not match is voiced again (up to `tries`), and the clearest take is kept;
-  * sentences are joined with short natural pauses, then lightly mastered (EQ, gentle compression);
-  * narration pace: the paragraph is time-stretched (pitch and formants kept) to `wpm` words per minute,
-    pauses included (documentary narration ~135-150; default 142 = the script's own word target);
+  * narration pace (`wpm`, pauses included; documentary narration ~135-150, default 142): set first by the
+    pauses between sentences; only if the speech itself is > 8 % off is it gently time-stretched (pitch kept),
+    since stretching adds grain;
+  * then a gentle, de-grained master (light denoise, de-ess, no treble boost, hiss low-passed); the unmastered
+    take is kept as <wav>.raw.wav;
   * word timings come from Whisper on the finished paragraph, mapped back onto the script's own words,
     so subtitles and '@word' cues keep the script's spelling ("4:13", "2024").
 Writes <wav> (48 kHz mono 16-bit, what build.py reads) and <json> {"words": [[t0, t1, word], ...], "dur": s,
@@ -23,8 +25,9 @@ from num2words import num2words as nw
 
 torch.set_num_threads(max(1, os.cpu_count() or 4))
 SR_OUT = 48000
-MASTER = ('highpass=f=75,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1.5:g=2,'
-          'acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2')
+# gentle, de-grained finish: light denoise, de-ess, soft low-mid cut, no treble boost, hiss low-passed away
+MASTER = ('highpass=f=70,afftdn=nr=6:nf=-40:tn=1,deesser=i=0.4:m=0.5:f=0.5,equalizer=f=220:t=q:w=1.0:g=-1.5,'
+          'equalizer=f=2600:t=q:w=1.4:g=1,lowpass=f=11500,acompressor=threshold=-21dB:ratio=2:attack=12:release=160:makeup=2')
 
 
 SAY = {'911': 'nine one one', '999': 'nine nine nine', '24/7': 'twenty four seven', 'DNA': 'D N A', 'FBI': 'F B I',
@@ -117,15 +120,26 @@ def main():
             a = torch.nonzero(w.abs() > 0.004)
             if len(a):                                   # trim silence the model leaves around a sentence
                 w = w[max(0, int(a[0]) - 240): int(a[-1]) + 1200]
-            scores.append(best[0])
-            gap = 0.55 if s.endswith(('"', '”')) or len(s) < 28 else 0.36
-            parts += [w, torch.zeros(int(m.sr * gap))]
-        x = torch.cat(parts[:-1])[None]
+            scores.append(best[0]); parts.append((w, s.endswith(('"', '”')) or len(s) < 28))
+        # narration pace, first with the pauses between sentences (no processing), then a gentle stretch only
+        # if the speech itself is far off (> 8 %): time-stretching is what makes a voice sound grainy
+        target = job.get('wpm', 142); nwords = len(toks(speakable(it['text'])))
+        speech = sum(len(w) for w, _ in parts) / m.sr
+        gap = (nwords / target * 60 - speech) / max(1, len(parts) - 1)
+        gap = min(0.9, max(0.28, gap))
+        seq = []
+        for k, (w, dramatic) in enumerate(parts):
+            seq.append(w)
+            if k < len(parts) - 1:
+                seq.append(torch.zeros(int(m.sr * (gap + (0.15 if dramatic else 0)))))
+        x = torch.cat(seq)[None]
         tmp = tempfile.mktemp(suffix='.wav'); ta.save(tmp, x, m.sr)
-        # narration pace: stretch (pitch kept) so the paragraph reads at the target words per minute
-        wpm = len(toks(speakable(it['text']))) / (x.shape[1] / m.sr) * 60
-        tempo = min(1.15, max(0.8, job.get('wpm', 142) / wpm)) if job.get('wpm') else job.get('tempo', 1.0)
-        af = MASTER + (f',rubberband=tempo={tempo:.3f}:pitch=1:formant=preserved:pitchq=quality' if abs(tempo - 1) > 0.02 else '')
+        ta.save(it['wav'][:-4] + '.raw.wav', x, m.sr)          # unmastered take: re-master later without re-voicing
+        wpm = nwords / (x.shape[1] / m.sr) * 60
+        tempo = target / wpm
+        tempo = min(1.12, max(0.85, tempo)) if abs(tempo - 1) > 0.08 else 1.0
+        af = MASTER + (f',rubberband=tempo={tempo:.3f}:pitch=1:formant=preserved:pitchq=quality:window=long:smoothing=on'
+                       if tempo != 1.0 else '')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', af, '-ar', str(SR_OUT), '-ac', '1',
                         '-c:a', 'pcm_s16le', it['wav']], check=True)
         os.remove(tmp)
