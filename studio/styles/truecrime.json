@@ -17,6 +17,10 @@
   "sat": 0.6,
   "dark": 0.82
  },
+ "tts_engine": "clone",
+ "clone_exaggeration": 0.5,
+ "clone_cfg": 0.3,
+ "clone_wpm": 142,
  "voice": "en-US-GuyNeural",
  "rate": "-8%",
  "film_wpm": 142,

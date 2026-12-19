@@ -108,7 +108,8 @@ def narrator_ref():
               os.path.join(project.STUDIO, 'voices', 'narrator.wav')):
         if r and os.path.exists(r):
             return r
-    raise SystemExit('tts_engine "clone" needs a narrator recording: set NARRATOR_REF or put it at studio/voices/narrator.wav')
+    raise SystemExit('the channel narrator (the user\'s cloned voice) needs their recording: ask them to attach it, then run '
+                     'bash studio/tools/setup_voice.sh <recording>  (or set NARRATOR_REF / tts_engine "edge" for a stand-in)')
 
 
 def clone_main():

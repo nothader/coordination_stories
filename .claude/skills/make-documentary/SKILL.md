@@ -69,7 +69,7 @@ This creates `studio/projects/<slug>/` with `brief.json`, `narration.md` (templa
 `new` picks a **look** (`studio/looks/*.json`: palette, map colours, fonts, background, chapter-card variant,
 photo grade, grain, music key and tempo, voice) and a **script structure** (`studio/structures/*.json`:
 cold-open recipe, chapter naming, signature device, motif, narration voice, ending), rotating away from the
-last 3 films, and a voice not used recently. Force one with `--look`, `--structure`, `--voice` when the case
+last 3 films. The narrator is always the channel voice: the user's own, cloned (3b). Force one with `--look`, `--structure`, `--voice` when the case
 clearly suits it:
 - looks: `ember` murders/manhunts, `archive` old and cold cases, `arctic` missing persons / remote places /
   water, `cobalt` forensics and DNA, `dossier` scams, cults, courtrooms, `signal` cybercrime, stalkers, money.
@@ -110,10 +110,16 @@ can't fill is where people scroll: fix the story, not the check.
   big numbers become counting stat cards; short punchy sentences become red on-photo labels.
 - Fact-check the finished script against the sources once more, legal status above all.
 
-## 3b. Narrator voice (the user's own, cloned)
+## 3b. Narrator voice (the user's own, cloned): the channel default
+Every film is narrated in the user's cloned voice (the user approved it as "perfect" and made it the
+channel default; `styles/truecrime.json` has `tts_engine: "clone"`, so a film never silently falls back to
+a stock voice). At the start of every film, before writing: `bash studio/tools/setup_voice.sh` and check
+`studio/voices/narrator.wav` exists. If it does not (a new cloud session), ask the user once to attach their
+recording, then `bash studio/tools/setup_voice.sh <recording>`; that is the only question a "new video" asks.
 The narrator is the user's own voice, cloned with Chatterbox (open source, CPU) by `engine/tts_clone.py`;
 `tts.py` uses it automatically ("auto") when both are present, else falls back to flat Edge voices:
-- `bash studio/tools/setup_voice.sh` once per cloud session (venv at /root/.cache/studio_voice, ~3 GB).
+- `bash studio/tools/setup_voice.sh [recording]` once per cloud session (venv at /root/.cache/studio_voice, ~3 GB;
+  with the recording it also builds the reference below).
 - The reference recording at `studio/voices/narrator.wav` (gitignored: the repo is public; never commit it,
   never upload it anywhere). It is a plain 10 s stretch of the user's ORIGINAL recording (pick one with no
   long pause), only high-passed and levelled. If it is missing in a new session, ask the user to attach
