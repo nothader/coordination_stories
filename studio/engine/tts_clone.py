@@ -123,7 +123,7 @@ def main():
         x = torch.cat(parts[:-1])[None]
         tmp = tempfile.mktemp(suffix='.wav'); ta.save(tmp, x, m.sr)
         # narration pace: stretch (pitch kept) so the paragraph reads at the target words per minute
-        wpm = len(it['text'].split()) / (x.shape[1] / m.sr) * 60
+        wpm = len(toks(speakable(it['text']))) / (x.shape[1] / m.sr) * 60
         tempo = min(1.15, max(0.8, job.get('wpm', 142) / wpm)) if job.get('wpm') else job.get('tempo', 1.0)
         af = MASTER + (f',rubberband=tempo={tempo:.3f}:pitch=1:formant=preserved:pitchq=quality' if abs(tempo - 1) > 0.02 else '')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', af, '-ar', str(SR_OUT), '-ac', '1',

@@ -7,7 +7,7 @@ environment are present, else "edge"):
           numbers spoken as words, a Whisper clarity check per sentence and a narration-pace target.
           Needs the voice environment (tools/setup_voice.sh) and the reference: env NARRATOR_REF, else
           style "narrator_ref", else studio/voices/narrator.wav (never committed: the repo is public).
-          Style keys: clone_exaggeration (0.6), clone_cfg (0.5), clone_wpm (142).
+          Style keys: clone_exaggeration (0.5), clone_cfg (0.5), clone_wpm (142).
 
 Reads <project>/narration.md, writes <project>/build/tts/{hash}.mp3/.json + index.json.
 Markers (HTML comments, never spoken):
@@ -115,7 +115,7 @@ def clone_main():
     import hashlib as hl
     os.makedirs(OUT, exist_ok=True)
     items = paragraphs(MD); ref = narrator_ref()
-    params = dict(exaggeration=project.STYLE.get('clone_exaggeration', 0.6), cfg=project.STYLE.get('clone_cfg', 0.5),
+    params = dict(exaggeration=project.STYLE.get('clone_exaggeration', 0.5), cfg=project.STYLE.get('clone_cfg', 0.5),
                   temperature=0.7, wpm=project.STYLE.get('clone_wpm', 142))
     key = hl.md5(open(ref, 'rb').read()).hexdigest()[:8] + json.dumps(params, sort_keys=True)
     todo = []
