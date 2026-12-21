@@ -177,7 +177,7 @@ In 2023, the Justice Department's Inspector General reported "negligence, miscon
 
 The criminal case against Epstein ends with him. A judge dismisses it. But prosecutors say they are still investigating the people around him.
 
-Two days after his death, FBI agents land on Little Saint James. The island has been the subject of rumour for years. Now it is a crime scene, searched for evidence.
+Just two days after his death, FBI agents land on Little Saint James. The island has been the subject of rumour for years. Now it is a crime scene, searched for evidence.
 
 In January 2020, the attorney general of the US Virgin Islands sues Epstein's estate. The lawsuit alleges that he trafficked girls and young women to the island for years, until as late as 2018. Long after he had registered as a sex offender.
 
@@ -225,7 +225,7 @@ In 2023, JPMorgan Chase, Epstein's bank for fifteen years, agreed to pay two hun
 
 Deutsche Bank paid seventy-five million. The estate paid the US Virgin Islands one hundred and five million.
 
-Banks settle. Estates pay. But money is not an answer to the question everyone was asking. Who else knew?
+The banks settle, and the estate pays. But money is not an answer to the question everyone was asking. Who else knew?
 
 ## FILE 02: THE RECRUITER, THE FILES
 <!-- mood=tension stakes=6 -->
@@ -271,7 +271,7 @@ Rotherham, South Yorkshire. A former steel town of about a hundred thousand peop
 
 On the surface, it looked like many towns in the north of England. Its industries had closed. Its council and police were stretched. And its most vulnerable children were the ones the system already had on file.
 
-Its girls went to the same schools, the same shopping centre, the same bus station as everywhere else.
+The town's girls went to the same schools, the same shopping centre, the same bus station as everywhere else.
 
 Some of them lived in children's homes. Some had difficult lives at home. Some were simply twelve, and lonely, and flattered when an older man paid attention.
 
@@ -359,7 +359,7 @@ File three, for the record. The shield was not money. It was fear. Fear of being
 Add it to the board. A town. A council. A police force. Now, a star.
 
 ## FILE 04: THE STAR
-<!-- mood=calm stakes=6 -->
+<!-- mood=calm stakes=7 -->
 
 <!-- beat=before -->
 For half a century, Jimmy Savile was one of the most famous people in Britain.
@@ -653,7 +653,7 @@ Prosecutors said they had exploited at least eight children, some as young as th
 
 In October 2026, the American defendant pleaded guilty to conspiring to sexually exploit minors. He faces between fifteen and thirty years, and will be sentenced in March 2027. The man arrested in Greece is still awaiting trial.
 
-No mansion. No island. No institution. Just a phone, in a child's bedroom, and a stranger on the other end, pretending to be a friend.
+There was no mansion here, no island and no institution. Just a phone, in a child's bedroom, and a stranger on the other end, pretending to be a friend.
 
 File seven, for the record. The shield was anonymity. Encryption, hidden servers, cryptocurrency, usernames. And the sheer number of offenders, more than any police force could ever investigate.
 
@@ -703,6 +703,45 @@ None of these files was opened by an institution investigating itself. A police 
 And, in the dark web cases, investigators who followed the money, and a public that recognised a wallpaper.
 
 And, above all, the survivors themselves. Who spoke, and were not believed, and spoke again.
+
+## WHAT CHANGED
+<!-- mood=hope stakes=10 -->
+
+So what changed, after the files were finally opened? Some of the answers are laws. Some are only promises. And some are still being argued over.
+
+In 2002, after the Boston revelations, America's Catholic bishops adopted a charter for the protection of children. It promised to remove any priest found to have abused a minor from ministry.
+
+In 2019, Pope Francis issued a new church law requiring clergy to report abuse and cover-ups inside the church. That December, he lifted the rule of pontifical secrecy that had kept abuse cases sealed.
+
+In February 2018, after the Nassar sentencing, Congress passed the Safe Sport Act. Adults working with young athletes in Olympic sports must now report suspected child abuse to law enforcement within twenty-four hours.
+
+The US Center for SafeSport, set up the year before, now investigates abuse across Olympic sport. It was meant to be the outside eye that USA Gymnastics never had.
+
+In 2019, New York passed the Child Victims Act. For two years, it opened a window for adults abused as children to sue, no matter how long ago the abuse had happened.
+
+The window opened in August 2019, days after Epstein's death. Many of the lawsuits against his estate were filed through it.
+
+In 2020, the estate set up a compensation fund. By the time it closed in August 2021, it had paid more than a hundred and twenty-one million dollars to about a hundred and fifty claimants.
+
+In England, the national inquiry recommended a legal duty to report child sexual abuse. In April 2026, that duty became law in the Crime and Policing Act. Its rules are still being put into force.
+
+The same Act makes it a crime to try to stop someone reporting child sexual abuse. And it removes the time limit on bringing civil claims for abuse suffered as a child.
+
+Online, the UK's Online Safety Act of 2023 put a legal duty on platforms to find and remove child sexual abuse material. Regulators are only now beginning to enforce it.
+
+None of these laws would have been needed if the first report had been believed. Each one was written in the space where a child had spoken and an adult had stayed silent.
+
+The files show the same pattern, in the same order, every time. Investigators and child-protection charities call it grooming.
+
+It begins with attention. Gifts, money, flattery, a special friendship. A child is made to feel chosen by someone important.
+
+Then comes isolation. Time alone, away from parents, away from friends. A training camp, a hospital ward, a car, a chat that moves to a private app.
+
+Then the secret. The child is told that no one will understand, or that no one will believe them, or that they are to blame.
+
+That is why the signs are often small. A new phone, new money or new gifts from an adult. A sudden older friend. Secrecy about where a child has been, or who they are talking to online.
+
+None of these signs proves abuse. But in every file in this story, someone saw at least one of them, and decided it was none of their business.
 
 ## CASE STATUS
 <!-- mood=sad stakes=10 -->
