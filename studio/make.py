@@ -258,6 +258,9 @@ def cmd_package(p):
     for i, spec in enumerate(b.get('thumbnails', [])):
         spec = dict(spec); src = spec.get('source', f'output/{slug}.mp4')
         spec['source'] = src if os.path.isabs(src) else os.path.normpath(os.path.join(p, src))
+        for key in ('panels', 'photos'):  # nested images resolve against the project too
+            spec[key] = [dict(x, source=x['source'] if os.path.isabs(x['source']) else os.path.normpath(os.path.join(p, x['source'])))
+                         if x.get('source') else x for x in spec.get(key) or []]
         out = os.path.join(o, f'thumbnail_{chr(65 + i)}.jpg'); thumbnail.make(spec, out)
         print(f'{out}  ({os.path.getsize(out) // 1024} KB)')
     tags = b.get('tags', [])
