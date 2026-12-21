@@ -10,3 +10,4 @@ projects/*/download_page/videos/*/part*
 research/.cache/
 voices/
 projects/*/voice*.log
+projects/*/finish.log
