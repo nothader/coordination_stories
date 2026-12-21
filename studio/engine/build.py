@@ -559,6 +559,7 @@ def write_credits(tl):
         if sc['vis'] == 'chapter':
             chaps.append(f"{mmss(sc['start'])} {sc['title'].strip(chr(34))}")
     desc = [beats.BEATS.get('break', ''), '', BRIEF.get('description', ''), '',
+            *([f"HELP: {BRIEF['help_lines']}", ''] if BRIEF.get('help_lines') else []),
             'CHAPTERS'] + chaps + ['', *lines]
     open(os.path.join(OUT, 'youtube_description.txt'), 'w').write('\n'.join(desc) + '\n')
     # script as cut (order follows the edit, not narration.md)

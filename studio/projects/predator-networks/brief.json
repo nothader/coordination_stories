@@ -1,0 +1,175 @@
+{
+ "title": "5 Predator Networks That Hid in Plain Sight",
+ "subtitle": "Palm Beach · Rotherham · London · East Lansing · the dark web",
+ "slug": "predator-networks",
+ "minutes": 62.0,
+ "style": "truecrime",
+ "description": "Epstein and Maxwell, Rotherham, Jimmy Savile, Larry Nassar, the Boston archdiocese and the dark-web networks: how people who abused children hid in plain sight, who was told, and how long it took.",
+ "created": "2026-12-21T01:57:19",
+ "look": "dossier",
+ "structure": "dossier",
+ "sources": [
+  "US v. Epstein, 19 Cr. 490 (SDNY), indictment unsealed 8 July 2019",
+  "US v. Maxwell, 20 Cr. 330 (SDNY); verdict 29 Dec 2021; sentence 28 June 2022",
+  "Miami Herald, 'Perversion of Justice', Julie K. Brown, Nov 2018",
+  "DOJ Office of Professional Responsibility report on the Epstein NPA, Nov 2020",
+  "DOJ Office of the Inspector General, report on MCC New York and Epstein's death, 2023",
+  "Epstein Files Transparency Act (Pub. L. 119-38), Nov 2025; Epstein Files Transparency Act II, Dec 2026",
+  "Alexis Jay, Independent Inquiry into Child Sexual Exploitation in Rotherham 1997-2013, Aug 2014",
+  "Louise Casey, Report of Inspection of Rotherham MBC, Feb 2015; National Audit on Group-based CSE, June 2025",
+  "National Crime Agency, Operation Stovewood; Independent Inquiry into Grooming Gangs (2026)",
+  "Telford independent inquiry (Tom Crowther KC), July 2022",
+  "Metropolitan Police and NSPCC, 'Giving Victims a Voice', Jan 2013",
+  "Dame Janet Smith Review for the BBC, Feb 2016; Lampard NHS investigations, June 2014",
+  "HMIC, 'Mistakes Were Made', March 2013",
+  "DOJ Office of the Inspector General, FBI handling of the Nassar allegations, July 2021",
+  "Indianapolis Star investigation into USA Gymnastics, Aug-Sept 2016",
+  "Boston Globe Spotlight, Jan 2002; John Jay College report, 2004; Pennsylvania 40th Statewide Investigating Grand Jury report, Aug 2018",
+  "US DOJ press release on Welcome to Video, 16 Oct 2019; US v. Chase (Playpen), W.D.N.C., 2017",
+  "Europol press release on Kidflix, 2 April 2025; Europol 'Trace an Object'",
+  "US DOJ, 764 network charges (April 2025) and guilty plea (Oct 2026)"
+ ],
+ "credits": [],
+ "style_overrides": {
+  "palette": {
+   "BG": [
+    17,
+    17,
+    18
+   ],
+   "PANEL": [
+    28,
+    28,
+    30
+   ],
+   "INK": [
+    244,
+    242,
+    236
+   ],
+   "DIM": [
+    150,
+    148,
+    142
+   ],
+   "FAINT": [
+    70,
+    70,
+    72
+   ],
+   "RED": [
+    228,
+    44,
+    72
+   ],
+   "AMBER": [
+    250,
+    214,
+    40
+   ],
+   "CYAN": [
+    120,
+    190,
+    255
+   ],
+   "SEA": [
+    20,
+    20,
+    22
+   ],
+   "LAND": [
+    48,
+    48,
+    50
+   ],
+   "LAND_EDGE": [
+    120,
+    118,
+    112
+   ]
+  },
+  "fonts": {
+   "sans": "Inter-",
+   "mono": "JetBrainsMono",
+   "display": "InterDisplay"
+  },
+  "bg": {
+   "pattern": "none",
+   "glow": [
+    120,
+    110,
+    80
+   ],
+   "glow_alpha": 30
+  },
+  "chapter": "stamp",
+  "grain": 5.0,
+  "vignette": 0.4,
+  "photo": {
+   "sat": 0.7,
+   "dark": 0.9,
+   "contrast": 1.08,
+   "tint": [
+    1.02,
+    1.0,
+    0.96
+   ]
+  },
+  "music": {
+   "transpose": 5,
+   "bar": 8.0,
+   "bright": 1.05
+  },
+  "voice": "en-AU-WilliamMultilingualNeural",
+  "rate": "-5%"
+ },
+ "help_lines": "US: Childhelp National Child Abuse Hotline 1-800-422-4453 (call or text). UK: NSPCC 0808 800 5000. Report child sexual abuse material: NCMEC CyberTipline (report.cybertip.org) / IWF (report.iwf.org.uk).",
+ "pronounce": {
+  "Savile": "Savvil",
+  "Geoghan": "Gaygan",
+  "Rowbotham": "Roebottom",
+  "Reiter": "Ryter",
+  "Brunel": "Broonell",
+  "Rotherham": "Rothrum"
+ },
+ "names": [
+  "Epstein",
+  "Ghislaine",
+  "Maxwell",
+  "Teterboro",
+  "Acosta",
+  "Reiter",
+  "Berman",
+  "Brunel",
+  "Nathan",
+  "Rotherham",
+  "Rochdale",
+  "Telford",
+  "Weir",
+  "Norfolk",
+  "Jay",
+  "Casey",
+  "Stovewood",
+  "Rowbotham",
+  "Afzal",
+  "Savile",
+  "Yewtree",
+  "Duncroft",
+  "Mandeville",
+  "Broadmoor",
+  "Nassar",
+  "Aquilina",
+  "Lansing",
+  "Geoghan",
+  "Spotlight",
+  "Playpen",
+  "Kidflix",
+  "Boystown",
+  "Europol",
+  "Stephenville",
+  "Bullfinch",
+  "Clover",
+  "Glitter",
+  "Clifford"
+ ]
+}
