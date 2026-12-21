@@ -171,5 +171,112 @@
   "Clover",
   "Glitter",
   "Clifford"
+ ],
+ "thumbnails": [
+  {
+   "source": "assets/img/014.jpg",
+   "crop": [
+    60,
+    0,
+    520,
+    640
+   ],
+   "panels": [
+    {
+     "source": "assets/img/058.jpg"
+    },
+    {
+     "source": "assets/img/087.jpg",
+     "crop": [
+      250,
+      0,
+      892,
+      962
+     ]
+    }
+   ],
+   "lines": [
+    "HID IN",
+    "*PLAIN SIGHT*"
+   ],
+   "align": "left",
+   "valign": "bottom",
+   "text_color": "yellow",
+   "glow": true,
+   "chip": "CONVICTED · NEVER CHARGED · CONVICTED",
+   "dim": 0.3
+  },
+  {
+   "source": "assets/img/308.jpg",
+   "lines": [
+    "THE",
+    "*ISLAND*"
+   ],
+   "align": "left",
+   "valign": "top",
+   "ring": [
+    700,
+    340,
+    125
+   ],
+   "text_color": "white",
+   "glow": true,
+   "photos": [
+    {
+     "source": "assets/img/020.jpg",
+     "xy": [
+      80,
+      440
+     ],
+     "w": 440,
+     "angle": -5,
+     "pin": true,
+     "caption": "PALM BEACH HOUSE · COURT EXHIBIT"
+    }
+   ],
+   "chip": "LITTLE ST. JAMES · USVI"
+  }
+ ],
+ "title_options": [
+  "They Hid in Plain Sight: Epstein, Savile, Nassar and the Networks That Protected Them",
+  "Jeffrey Epstein's Deal Had ONE Line That Still Protects People",
+  "7 Child Abuse Cases Where Everyone Was Told and Nobody Acted",
+  "From Epstein's Island to Rotherham: 54 Years of Ignored Warnings",
+  "The Epstein Files, Rotherham and Larry Nassar: How Predators Hid for Decades"
+ ],
+ "tags": [
+  "Jeffrey Epstein",
+  "Ghislaine Maxwell",
+  "Epstein files",
+  "Epstein Files Transparency Act",
+  "Little Saint James",
+  "Rotherham",
+  "grooming gangs",
+  "Operation Stovewood",
+  "Alexis Jay report",
+  "Jimmy Savile",
+  "Operation Yewtree",
+  "Larry Nassar",
+  "USA Gymnastics",
+  "Boston Globe Spotlight",
+  "Catholic Church abuse",
+  "Playpen FBI",
+  "Welcome to Video",
+  "Kidflix",
+  "Europol",
+  "764 network",
+  "child protection",
+  "institutional abuse",
+  "true crime",
+  "true crime documentary",
+  "documentary",
+  "crime documentary",
+  "investigation",
+  "cold case"
+ ],
+ "hashtags": [
+  "#TrueCrime",
+  "#EpsteinFiles",
+  "#Documentary"
  ]
 }

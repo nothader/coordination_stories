@@ -1,0 +1,130 @@
+{
+ "66": {
+  "file": "assets/clips/066.mp4",
+  "group": "misc",
+  "title": "Big City, 1958",
+  "artist": "United States. Department of State",
+  "lic": "Public domain",
+  "page": "https://archive.org/details/BigCity1958",
+  "short": "United States. Department of State / Public domain (Internet Archive)",
+  "w": 640,
+  "h": 474,
+  "dur": 15.0,
+  "excerpt": [
+   60.0,
+   15.0
+  ]
+ },
+ "61": {
+  "file": "assets/clips/061.mp4",
+  "group": "misc",
+  "title": "Calgary, Vancouver Timelapse",
+  "artist": "NA",
+  "lic": "CC BY-SA 2.0",
+  "page": "https://archive.org/details/TimeLapse",
+  "short": "NA / CC BY-SA 2.0 (Internet Archive)",
+  "w": 320,
+  "h": 240,
+  "dur": 15.02,
+  "excerpt": [
+   20.0,
+   15.0
+  ]
+ },
+ "250": {
+  "file": "assets/clips/250.mp4",
+  "group": "misc",
+  "title": "Aerial view of a sunrise over a dark hill",
+  "artist": "bellergy",
+  "lic": "CC0 1.0",
+  "page": "https://archive.org/details/Aerial_view_of_a_sunrise_over_a_dark_hill",
+  "short": "bellergy / CC0 1.0 (Internet Archive)",
+  "w": 1920,
+  "h": 1080,
+  "dur": 15.02,
+  "excerpt": [
+   5.0,
+   15.0
+  ]
+ },
+ "227": {
+  "file": "assets/clips/227.mp4",
+  "group": "misc",
+  "title": "airplane landing 2015-07-21",
+  "artist": "Golha",
+  "lic": "CC BY-SA 4.0",
+  "page": "https://archive.org/details/airplanelanding20150721",
+  "short": "Golha / CC BY-SA 4.0 (Internet Archive)",
+  "w": 1920,
+  "h": 1080,
+  "dur": 12.0,
+  "excerpt": [
+   10.0,
+   12.0
+  ]
+ },
+ "184": {
+  "file": "assets/clips/184.mp4",
+  "group": "misc",
+  "title": "Juuson Turha Video Diary - Plane landing to S\u00e4ve/City Airport",
+  "artist": "Paussinappula Foundation",
+  "lic": "CC0 1.0",
+  "page": "https://archive.org/details/JuusonTurhaVideoDiary-PlaneLandingToSvecityAirport",
+  "short": "Paussinappula Foundation / CC0 1.0 (Internet Archive)",
+  "w": 480,
+  "h": 360,
+  "dur": 12.01,
+  "excerpt": [
+   5.0,
+   12.0
+  ]
+ },
+ "14": {
+  "file": "assets/clips/014.mp4",
+  "group": "misc",
+  "title": "Lightning",
+  "artist": "Lisa Zins",
+  "lic": "CC BY 2.0",
+  "page": "https://archive.org/details/Flickr-26986725702",
+  "short": "Lisa Zins / CC BY 2.0 (Internet Archive)",
+  "w": 1920,
+  "h": 1080,
+  "dur": 3.5,
+  "excerpt": [
+   5.0,
+   12.0
+  ]
+ },
+ "35": {
+  "file": "assets/clips/035.mp4",
+  "group": "misc",
+  "title": "Low Clouds On The Horizon",
+  "artist": "C. E. Price",
+  "lic": "Public domain",
+  "page": "https://archive.org/details/C.E.PriceLowCloudsOnTheHorizon",
+  "short": "C. E. Price / Public domain (Internet Archive)",
+  "w": 320,
+  "h": 240,
+  "dur": 13.21,
+  "excerpt": [
+   10.0,
+   15.0
+  ]
+ },
+ "59": {
+  "file": "assets/clips/059.mp4",
+  "group": "misc",
+  "title": "Juuson Turha Video Diary - It's raining!!!",
+  "artist": "Paussinappula Foundation",
+  "lic": "Public domain",
+  "page": "https://archive.org/details/JuusonTurhaVideoDiary-ItsRaining",
+  "short": "Paussinappula Foundation / Public domain (Internet Archive)",
+  "w": 416,
+  "h": 240,
+  "dur": 15.02,
+  "excerpt": [
+   10.0,
+   15.0
+  ]
+ }
+}
