@@ -418,8 +418,10 @@ def build_audio(tl, total):
     import audio as A
     SR = A.SR
     n = int((total + 1) * SR)
-    voice = np.zeros((n, 2)); music = np.zeros((n, 2)); sfx = np.zeros((n, 2)); amb = np.zeros((n, 2))
-    vmask = np.zeros(n)
+    # float32 buses (a 60-min film at 48 kHz is ~1.4 GB per stereo bus in float32, double that in float64)
+    voice = np.zeros(n, np.float32); music = np.zeros((n, 2), np.float32)
+    sfx = np.zeros((n, 2), np.float32); amb = np.zeros((n, 2), np.float32)
+    vmask = np.zeros(n, np.float32)
     for sc in tl:
         for i, s, e in sc['paras']:
             wav = os.path.join(B, 'tts', os.path.basename(TTS[i]['audio']).replace('.mp3', '.wav'))
@@ -430,7 +432,7 @@ def build_audio(tl, total):
                 x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768
             i0 = int(s * SR)
             j = min(n, i0 + len(x))
-            voice[i0:j] += np.stack([x[:j - i0]] * 2, 1)
+            voice[i0:j] += x[:j - i0]
             vmask[i0:j] = 1
     # music: group consecutive scenes by mood
     groups = []
@@ -480,7 +482,7 @@ def build_audio(tl, total):
                 env = np.ones(i1 - i0) * (1 + sw)
                 if ramp:
                     env[:ramp] = np.linspace(1, 1 + sw, ramp); env[-ramp:] = np.linspace(1 + sw, 1, ramp)
-                music[i0:i1] *= env[:, None]
+                music[i0:i1] *= env[:, None].astype(np.float32)
         if sc.get('amb'):
             clip = A.AMB.get(sc['amb'], A.amb_room)(sc['dur'] + 1)
             f = int(0.8 * SR); clip[:f] *= np.linspace(0, 1, f)[:, None]; clip[-f:] *= np.linspace(1, 0, f)[:, None]
@@ -492,15 +494,22 @@ def build_audio(tl, total):
                 t0 = ctx.T(ln.get('at', 0.3)); dur = ln.get('type', max(0.6, len(ln['text']) * 0.045))
                 for q in np.arange(t0, t0 + dur, 0.06):
                     A.place(sfx, clip, sc['start'] + q, 0.25)
-    duck = A.duck_env(vmask, depth=STYLE['audio']['duck_depth'])[:, None]
-    mix = voice * 1.0 + music * duck + sfx * STYLE['audio']['sfx_gain'] * (0.55 + 0.45 * duck) + amb * duck
-    # soft limiter
-    mix = np.tanh(mix * 1.1) / np.tanh(1.1)
-    mix = mix / max(1e-9, np.abs(mix).max()) * 0.89
+    duck = A.duck_env(vmask, depth=STYLE['audio']['duck_depth']).astype(np.float32)
+    del vmask
+    sg = STYLE['audio']['sfx_gain']
+    CH = SR * 60  # mix and write in one-minute chunks (two passes: peak, then write)
+
+    def chunk(a, b):
+        d = duck[a:b, None]
+        m = voice[a:b, None] + music[a:b] * d + sfx[a:b] * sg * (0.55 + 0.45 * d) + amb[a:b] * d
+        return np.tanh(m * 1.1) / np.tanh(1.1)  # soft limiter
+    peak = max(float(np.abs(chunk(a, min(n, a + CH))).max()) for a in range(0, n, CH))
+    k = 0.89 / max(1e-9, peak)
     import wave
     with wave.open(os.path.join(B, 'mix.wav'), 'w') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
-        w.writeframes((mix * 32767).astype(np.int16).tobytes())
+        for a in range(0, n, CH):
+            w.writeframes((chunk(a, min(n, a + CH)) * k * 32767).astype(np.int16).tobytes())
 
 
 def write_srt(tl):
