@@ -1,0 +1,81 @@
+6 Predator Networks That Hid in Plain Sight
+
+Narration: the creator's own voice, AI-cloned (Chatterbox, open source). Music & sound design: procedurally generated for this film.
+Map data: (c) OpenStreetMap contributors (ODbL); Natural Earth (public domain). Routes are approximate reconstructions.
+Sources: US v. Epstein, 19 Cr. 490 (SDNY), indictment unsealed 8 July 2019; US v. Maxwell, 20 Cr. 330 (SDNY); verdict 29 Dec 2021; sentence 28 June 2022; Miami Herald, 'Perversion of Justice', Julie K. Brown, Nov 2018; DOJ Office of Professional Responsibility report on the Epstein NPA, Nov 2020; DOJ Office of the Inspector General, report on MCC New York and Epstein's death, 2023; Epstein Files Transparency Act (Pub. L. 119-38), Nov 2025; Epstein Files Transparency Act II, Dec 2026; Alexis Jay, Independent Inquiry into Child Sexual Exploitation in Rotherham 1997-2013, Aug 2014; Louise Casey, Report of Inspection of Rotherham MBC, Feb 2015; National Audit on Group-based CSE, June 2025; National Crime Agency, Operation Stovewood; Independent Inquiry into Grooming Gangs (2026); Telford independent inquiry (Tom Crowther KC), July 2022; Metropolitan Police and NSPCC, 'Giving Victims a Voice', Jan 2013; Dame Janet Smith Review for the BBC, Feb 2016; Lampard NHS investigations, June 2014; HMIC, 'Mistakes Were Made', March 2013; DOJ Office of the Inspector General, FBI handling of the Nassar allegations, July 2021; Indianapolis Star investigation into USA Gymnastics, Aug-Sept 2016; Boston Globe Spotlight, Jan 2002; John Jay College report, 2004; Pennsylvania 40th Statewide Investigating Grand Jury report, Aug 2018; US DOJ press release on Welcome to Video, 16 Oct 2019; US v. Chase (Playpen), W.D.N.C., 2017; Europol press release on Kidflix, 2 April 2025; Europol 'Trace an Object'; US DOJ, 764 network charges (April 2025) and guilty plea (Oct 2026)
+
+IMAGES (Wikimedia Commons):
+- "A mosaic of Jeffrey Epstein's released files.jpg" by FBI Records: The Vault, Public domain, https://commons.wikimedia.org/wiki/File%3AA_mosaic_of_Jeffrey_Epstein%27s_released_files.jpg
+- "Ghislaine Maxwell (cropped).jpg" by Ghislaine Maxwell, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File%3AGhislaine_Maxwell_%28cropped%29.jpg
+- "Epstein house interior Palm Beach 03.jpg" by Palm Beach Police Department, Public domain, https://commons.wikimedia.org/wiki/File%3AEpstein_house_interior_Palm_Beach_03.jpg
+- "US v Ghislaine Maxwell Indictment (page 17 crop).jpg" by United States District Court, Southern District of New York, Public domain, https://commons.wikimedia.org/wiki/File%3AUS_v_Ghislaine_Maxwell_Indictment_%28page_17_crop%29.jpg
+- "US v Ghislaine Maxwell Indictment (page 5 crop).jpg" by United States District Court, Southern District of New York, Public domain, https://commons.wikimedia.org/wiki/File%3AUS_v_Ghislaine_Maxwell_Indictment_%28page_5_crop%29.jpg
+- "US v Ghislaine Maxwell Indictment (page 6 crop lower).jpg" by United States District Court, Southern District of New York, Public domain, https://commons.wikimedia.org/wiki/File%3AUS_v_Ghislaine_Maxwell_Indictment_%28page_6_crop_lower%29.jpg
+- "US v Ghislaine Maxwell Indictment (page 6 crop upper).jpg" by United States District Court, Southern District of New York, Public domain, https://commons.wikimedia.org/wiki/File%3AUS_v_Ghislaine_Maxwell_Indictment_%28page_6_crop_upper%29.jpg
+- "Teterboro Airport aerial shot.jpg" by Designism, CC0, https://commons.wikimedia.org/wiki/File%3ATeterboro_Airport_aerial_shot.jpg
+- "Teterboro Airport Tower 02.JPG" by Ad Meskens, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File%3ATeterboro_Airport_Tower_02.JPG
+- "Teterboro Airport, New Jersey, Nov. 2009 (4123418333).jpg" by Phillip Capper from Wellington, New Zealand, CC BY 2.0, https://commons.wikimedia.org/wiki/File%3ATeterboro_Airport%2C_New_Jersey%2C_Nov._2009_%284123418333%29.jpg
+- "Rotherham town centre, May 2010.jpg" by Ben Sutherland, CC BY 2.0, https://commons.wikimedia.org/wiki/File%3ARotherham_town_centre%2C_May_2010.jpg
+- "Rotherham Town Hall.jpg" by Paul Eggleston, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File%3ARotherham_Town_Hall.jpg
+- "Rotherham Town Hall - geograph.org.uk - 4201450.jpg" by Martin Dawes, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File%3ARotherham_Town_Hall_-_geograph.org.uk_-_4201450.jpg
+- "Rotherham Town Hall - geograph.org.uk - 6390623.jpg" by Chris Morgan, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File%3ARotherham_Town_Hall_-_geograph.org.uk_-_6390623.jpg
+- "Jimmy Savile 2006.jpg" by Jimmy_Savile_PICT6249a_gaussian_blur.jpg: The original uploader was Jmb at Engli, CC BY 2.5, https://commons.wikimedia.org/wiki/File%3AJimmy_Savile_2006.jpg
+- "Jimmy Savile 1964.png" by Unknown authorUnknown author, Public domain, https://commons.wikimedia.org/wiki/File%3AJimmy_Savile_1964.png
+- "Jimmy Savile 2006 (cropped).jpg" by Jimmy_Savile_PICT6249a_gaussian_blur.jpg: The original uploader was Jmb at Engli, CC BY 2.5, https://commons.wikimedia.org/wiki/File%3AJimmy_Savile_2006_%28cropped%29.jpg
+- "Jimmy Savile at the 1982 Leeds Marathon.jpg" by William Starkey, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File%3AJimmy_Savile_at_the_1982_Leeds_Marathon.jpg
+- "Entrance to Stoke Mandeville Hospital - geograph.org.uk - 1144973.jpg" by Shaun Ferguson, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File%3AEntrance_to_Stoke_Mandeville_Hospital_-_geograph.org.uk_-_1144973.jpg
+- "Multiple fences and wall encircling Broadmoor high-security psychiatric hospital - geograph.org.uk - 3545138.jpg" by Phillip Williams, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File%3AMultiple_fences_and_wall_encircling_Broadmoor_high-security_psychiatric_hospital_-_geograph.org.uk_-_3545138.jpg
+- "Larry Nassar 2018 Voice of America.png" by https://www.voanews.com/author/jesusemen-oni/pvm_o, Public domain, https://commons.wikimedia.org/wiki/File%3ALarry_Nassar_2018_Voice_of_America.png
+- "ASMSU Transom.jpg" by Unknown, Public domain, https://commons.wikimedia.org/wiki/File%3AASMSU_Transom.jpg
+- "Moynihan-courthouse.jpg" by Americasroof, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File%3AMoynihan-courthouse.jpg
+- "Daniel Patrick Moynihan U.S. Courthouse, Manhattan, New York (7237347688).jpg" by Ken Lund from Reno, Nevada, USA, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File%3ADaniel_Patrick_Moynihan_U.S._Courthouse%2C_Manhattan%2C_New_York_%287237347688%29.jpg
+- "Daniel Patrick Moynihan United States Courthouse (55314001073).jpg" by ajay_suresh, CC BY 4.0, https://commons.wikimedia.org/wiki/File%3ADaniel_Patrick_Moynihan_United_States_Courthouse_%2855314001073%29.jpg
+- "Marshall-courthouse1.jpg" by Americasroof, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File%3AMarshall-courthouse1.jpg
+- "PALM BEACH FLORIDA AERIAL 2011.jpg" by Michael Kagdis, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File%3APALM_BEACH_FLORIDA_AERIAL_2011.jpg
+- "GX-706 page1 - Zorro Ranch, NM - Aerial view of a large mansion in the middle of the desert.jpg" by U.S. Department of Justice, Public domain, https://commons.wikimedia.org/wiki/File%3AGX-706_page1_-_Zorro_Ranch%2C_NM_-_Aerial_view_of_a_large_mansion_in_the_middle_of_the_desert.jpg
+- "GX-328 - Zorro Ranch, NM - Dirt road under a wooden gate with a letter Z above it.jpg" by U.S. Department of Justice, Public domain, https://commons.wikimedia.org/wiki/File%3AGX-328_-_Zorro_Ranch%2C_NM_-_Dirt_road_under_a_wooden_gate_with_a_letter_Z_above_it.jpg
+- "Robert F. Kennedy Department of Justice Building.jpg" by APK, CC BY 4.0, https://commons.wikimedia.org/wiki/File%3ARobert_F._Kennedy_Department_of_Justice_Building.jpg
+- "2014-04-04-Robert-F-Kennedy-Department-of-Justice-Building-Washington-DC.jpg" by Gunnar Klack, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File%3A2014-04-04-Robert-F-Kennedy-Department-of-Justice-Building-Washington-DC.jpg
+- "United States Capitol west front edit2.jpg" by United_States_Capitol_-_west_front.jpg: Architect of the Capitol, Public domain, https://commons.wikimedia.org/wiki/File%3AUnited_States_Capitol_west_front_edit2.jpg
+- "Capitol at Dusk 2.jpg" by .mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File%3ACapitol_at_Dusk_2.jpg
+- "United States House of Representatives chamber.jpg" by United States House of Representatives or Office of the Speaker of the House, Public domain, https://commons.wikimedia.org/wiki/File%3AUnited_States_House_of_Representatives_chamber.jpg
+- "2011-07-24 — Bradford, New Hampshire – 01.jpg" by Dougtone, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File%3A2011-07-24_%E2%80%94_Bradford%2C_New_Hampshire_%E2%80%93_01.jpg
+- "Bradford Public Library, Bradford NH.jpg" by John Phelan, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File%3ABradford_Public_Library%2C_Bradford_NH.jpg
+- "Telford town centre -England.JPG" by The original uploader was ChrisJB at English Wikipedia., CC BY 2.5, https://commons.wikimedia.org/wiki/File%3ATelford_town_centre_-England.JPG
+- "A bitterly cold night in Telford - geograph.org.uk - 636261.jpg" by Chris Downer, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File%3AA_bitterly_cold_night_in_Telford_-_geograph.org.uk_-_636261.jpg
+- "A part of Telford - panoramio (2).jpg" by King Otto, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File%3AA_part_of_Telford_-_panoramio_%282%29.jpg
+- "National Crime Agency.JPG" by Philafrenzy, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File%3ANational_Crime_Agency.JPG
+- "Broadhou.jpg" by Own work, CC0, https://commons.wikimedia.org/wiki/File%3ABroadhou.jpg
+- "Leeds General Infirmary 2013-09-30 15-52-05.jpg" by astroman3D, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File%3ALeeds_General_Infirmary_2013-09-30_15-52-05.jpg
+- "Courtyard garden, Leeds General Infirmary - geograph.org.uk - 148840.jpg" by RichTea, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File%3ACourtyard_garden%2C_Leeds_General_Infirmary_-_geograph.org.uk_-_148840.jpg
+- "Scarborough, North Yorkshire. (4 of 7).jpg" by Thomas Tolkien, CC BY 2.0, https://commons.wikimedia.org/wiki/File%3AScarborough%2C_North_Yorkshire._%284_of_7%29.jpg
+- "Lansing-map.jpg" by Jakubisko, Public domain, https://commons.wikimedia.org/wiki/File%3ALansing-map.jpg
+- "Edgar Hoover Building in Washington DC at sunset.jpg" by WalterFish, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File%3AEdgar_Hoover_Building_in_Washington_DC_at_sunset.jpg
+- "FBI Headquarters, Washington.jpg" by dconvertini, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File%3AFBI_Headquarters%2C_Washington.jpg
+- "1886 ChesterSq Boston map byBromley BPL 12259 detail.png" by G.W. Bromley & Co., Public domain, https://commons.wikimedia.org/wiki/File%3A1886_ChesterSq_Boston_map_byBromley_BPL_12259_detail.png
+- "Cathedral School - Boston.jpg" by Farragutful, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File%3ACathedral_School_-_Boston.jpg
+- "Holy Cross Cathedral - Boston crucifix.jpg" by Farragutful, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File%3AHoly_Cross_Cathedral_-_Boston_crucifix.jpg
+- "Europol building, The Hague, the Netherlands - 931.jpg" by OSeveno, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File%3AEuropol_building%2C_The_Hague%2C_the_Netherlands_-_931.jpg
+- "Darkode domain seized during Operation Shrouded Horizon (DOJ image).jpg" by U.S. Department of Justice, Public domain, https://commons.wikimedia.org/wiki/File%3ADarkode_domain_seized_during_Operation_Shrouded_Horizon_%28DOJ_image%29.jpg
+- "An actual Bitcoin transaction from the Kraken cryptocurrency exchange to a hardware LedgerWallet.jpg" by FlippyFlink, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File%3AAn_actual_Bitcoin_transaction_from_the_Kraken_cryptocurrency_exchange_to_a_hardware_LedgerWallet.jpg
+- "Bitcoin (50799812413).jpg" by Jorge Franganillo, CC BY 2.0, https://commons.wikimedia.org/wiki/File%3ABitcoin_%2850799812413%29.jpg
+- "Bitcoin and Blockchain.jpg" by Denis Hess, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File%3ABitcoin_and_Blockchain.jpg
+- "A view of the server room at The National Archives.jpg" by The National Archives (UK), CC BY 3.0, https://commons.wikimedia.org/wiki/File%3AA_view_of_the_server_room_at_The_National_Archives.jpg
+- "Stephenville Texas.jpg" by CletusDitto, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File%3AStephenville_Texas.jpg
+- "Stephenville August 2017 04 (First Baptist Church).jpg" by Michael Barera, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File%3AStephenville_August_2017_04_%28First_Baptist_Church%29.jpg
+- "Little St James Island (9123420726).jpg" by Navin75, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Little_St_James_Island_(9123420726).jpg
+- "DJI 0360 - Little Saint James (United States Virgin Islands) (cropped).jpg" by Category:Government of the United States Virgin Islands, Public domain, https://commons.wikimedia.org/wiki/File:DJI_0360_-_Little_Saint_James_(United_States_Virgin_Islands)_(cropped).jpg
+- "Epstein Island.jpg" by Unknown authorUnknown author, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Epstein_Island.jpg
+- "Metropolitan Correctional Center New York City.jpg" by Kidfly182, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Metropolitan_Correctional_Center_New_York_City.jpg
+- "MCC New York jeh.JPG" by Jim.henderson, CC0, https://commons.wikimedia.org/wiki/File:MCC_New_York_jeh.JPG
+- "Metropolitan Correctional Center (MCC), New York.jpg" by Oleg Yunakov, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Metropolitan_Correctional_Center_(MCC),_New_York.jpg
+- "Metropolitan Correctional Center New York 003.jpg" by Kidfly182, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Metropolitan_Correctional_Center_New_York_003.jpg
+- "Thurgood Marshall U.S. Courthouse, Manhattan, New York (7237340682).jpg" by Ken Lund from Reno, Nevada, USA, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Thurgood_Marshall_U.S._Courthouse,_Manhattan,_New_York_(7237340682).jpg
+
+FOOTAGE:
+- "Low Clouds On The Horizon" by C. E. Price, Public domain, https://archive.org/details/C.E.PriceLowCloudsOnTheHorizon
+- "Juuson Turha Video Diary - It's raining!!!" by Paussinappula Foundation, Public domain, https://archive.org/details/JuusonTurhaVideoDiary-ItsRaining
+- "Calgary, Vancouver Timelapse" by NA, CC BY-SA 2.0, https://archive.org/details/TimeLapse
+- "Juuson Turha Video Diary - Plane landing to Säve/City Airport" by Paussinappula Foundation, CC0 1.0, https://archive.org/details/JuusonTurhaVideoDiary-PlaneLandingToSvecityAirport
+- "airplane landing 2015-07-21" by Golha, CC BY-SA 4.0, https://archive.org/details/airplanelanding20150721
+- "Aerial view of a sunrise over a dark hill" by bellergy, CC0 1.0, https://archive.org/details/Aerial_view_of_a_sunrise_over_a_dark_hill
