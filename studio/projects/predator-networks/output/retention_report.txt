@@ -1,8 +1,8 @@
 [OK] BREAK lands at 0.5s
-       CLIMB: The Financier(2) > The Financier, Pal(3) > The Financier, The(4) > The Recruiter(5) > The Recruiter, The(6) > The Town(6) > The Town, The Repo(7) > The Town, Stovewoo(7) > The Star(6) > The Star, Exposure(7) > The Star, Yewtree(7) > The Doctor(7) > The Doctor, The Wa(8) > The Doctor, The Co(8) > The Church(8) > The Network(8) > The Network, Playp(8) > The Network, Follo(9) > The Network, The L(9) > The Network, The G(9) > The Redacted Line(10) > Case Status(10)
+       CLIMB: The Financier(2) > The Financier, Pal(3) > The Financier, The(4) > The Recruiter(5) > The Recruiter, The(6) > The Town(6) > The Town, The Repo(7) > The Town, Stovewoo(7) > The Star(7) > The Star, Exposure(7) > The Star, Yewtree(7) > The Doctor(7) > The Doctor, The Wa(8) > The Doctor, The Co(8) > The Church(8) > The Network(8) > The Network, Playp(8) > The Network, Follo(9) > The Network, The L(9) > The Network, The G(9) > The Redacted Line(10) > What Changed(10) > Case Status(10)
 [WARN] CLIMB plateaus at "The Town" (stakes 6): same tension as the beat before
 [WARN] CLIMB plateaus at "The Town, Stovewood" (stakes 7): same tension as the beat before
-[WARN] CLIMB drops at "The Star" (stakes 6 after 7): this beat must cost more than the last
+[WARN] CLIMB plateaus at "The Star" (stakes 7): same tension as the beat before
 [WARN] CLIMB plateaus at "The Star, Exposure" (stakes 7): same tension as the beat before
 [WARN] CLIMB plateaus at "The Star, Yewtree" (stakes 7): same tension as the beat before
 [WARN] CLIMB plateaus at "The Doctor" (stakes 7): same tension as the beat before
@@ -12,19 +12,17 @@
 [WARN] CLIMB plateaus at "The Network, Playpen" (stakes 8): same tension as the beat before
 [WARN] CLIMB plateaus at "The Network, The Largest" (stakes 9): same tension as the beat before
 [WARN] CLIMB plateaus at "The Network, The Group Chat" (stakes 9): same tension as the beat before
-[WARN] Pacing plateau: 154s at one intensity, ending at 6.0 min. Vary the beat.
-[WARN] Pacing plateau: 153s at one intensity, ending at 8.5 min. Vary the beat.
+[WARN] Pacing plateau: 155s at one intensity, ending at 6.0 min. Vary the beat.
+[WARN] Pacing plateau: 153s at one intensity, ending at 8.6 min. Vary the beat.
 [WARN] Pacing plateau: 151s at one intensity, ending at 11.1 min. Vary the beat.
 [WARN] Pacing plateau: 151s at one intensity, ending at 13.6 min. Vary the beat.
 [WARN] Pacing plateau: 152s at one intensity, ending at 16.1 min. Vary the beat.
-[WARN] Pacing plateau: 156s at one intensity, ending at 18.7 min. Vary the beat.
-[WARN] Pacing plateau: 158s at one intensity, ending at 24.7 min. Vary the beat.
-[WARN] Pacing plateau: 161s at one intensity, ending at 27.4 min. Vary the beat.
-[WARN] Pacing plateau: 155s at one intensity, ending at 31.5 min. Vary the beat.
+[WARN] Pacing plateau: 157s at one intensity, ending at 19.1 min. Vary the beat.
+[WARN] Pacing plateau: 155s at one intensity, ending at 25.8 min. Vary the beat.
+[WARN] Pacing plateau: 155s at one intensity, ending at 31.6 min. Vary the beat.
 [WARN] Pacing plateau: 152s at one intensity, ending at 37.4 min. Vary the beat.
-[WARN] Pacing plateau: 160s at one intensity, ending at 40.0 min. Vary the beat.
-[WARN] Pacing plateau: 175s at one intensity, ending at 43.7 min. Vary the beat.
-[WARN] Pacing plateau: 170s at one intensity, ending at 46.6 min. Vary the beat.
-[WARN] Pacing plateau: 154s at one intensity, ending at 50.6 min. Vary the beat.
-[OK] TURN at 52.3 min (89% of runtime)
+[WARN] Pacing plateau: 175s at one intensity, ending at 43.8 min. Vary the beat.
+[WARN] Pacing plateau: 170s at one intensity, ending at 46.7 min. Vary the beat.
+[WARN] Pacing plateau: 157s at one intensity, ending at 51.7 min. Vary the beat.
+[OK] TURN at 52.4 min (84% of runtime)
 [OK] LAND: 3.0s after the final line

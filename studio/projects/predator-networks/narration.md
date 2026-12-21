@@ -721,7 +721,7 @@ In 2019, New York passed the Child Victims Act. For two years, it opened a windo
 
 The window opened in August 2019, days after Epstein's death. Many of the lawsuits against his estate were filed through it.
 
-In 2020, the estate set up a compensation fund. By the time it closed in August 2021, it had paid more than a hundred and twenty-one million dollars to about a hundred and fifty claimants.
+Epstein's estate went on to pay for the compensation fund. But everyone who accepted its money had to give up the right to sue the estate.
 
 In England, the national inquiry recommended a legal duty to report child sexual abuse. In April 2026, that duty became law in the Crime and Policing Act. Its rules are still being put into force.
 
