@@ -163,33 +163,20 @@
  ],
  "thumbnails": [
   {
-   "source": "assets/img/000.jpg",
+   "source": "assets/img/thumb_bw.jpg",
    "lines": [
-    "THE DNA",
-    "*30 YEARS*"
+    "SHE SAID",
+    "*INTRUDER*"
    ],
-   "align": "right",
+   "align": "left",
    "valign": "bottom",
-   "text_color": "yellow",
+   "text_color": "white",
    "glow": true,
-   "photos": [
-    {
-     "source": "assets/img/901.jpg",
-     "xy": [
-      70,
-      110
-     ],
-     "w": 400,
-     "angle": -5,
-     "pin": true,
-     "caption": "JONBENÉT RAMSEY · 1990–1996"
-    }
-   ],
-   "chip": "BOULDER, COLORADO · STILL UNSOLVED",
-   "dim": 0.45
+   "chip": "FEDERAL JUDGE · WOLF v. RAMSEY, 2003",
+   "dim": 0.55
   },
   {
-   "source": "assets/img/099.jpg",
+   "source": "assets/img/thumb_bw.jpg",
    "lines": [
     "30 YEARS",
     "*NO ONE*",
@@ -199,8 +186,8 @@
    "valign": "bottom",
    "text_color": "white",
    "glow": true,
-   "chip": "BOULDER · 26 DECEMBER 1996",
-   "dim": 0.5
+   "chip": "JUDGE JULIE CARNES · FEDERAL COURT, 2003",
+   "dim": 0.55
   }
  ],
  "download_page": {
