@@ -1,15 +1,26 @@
 {
- "title": "Who Killed JonBenét Ramsey? 30 Years of Evidence",
+ "title": "JonBenét Ramsey: The DNA Kept for 30 Years",
  "subtitle": "Boulder, Colorado · December 26, 1996",
  "slug": "jonbenet-ramsey",
  "minutes": 55.0,
  "style": "truecrime",
- "description": "",
+ "description": "Thirty years after the 911 call in Boulder, no one has ever been charged with JonBenét Ramsey's murder. The ransom note, the two theories, the grand jury vote nobody signed, and the DNA police are retesting now.",
  "created": "2026-12-22T08:42:24",
  "look": "archive",
  "structure": "cold_case",
- "sources": [],
- "credits": [],
+ "sources": [
+  "City of Boulder, JonBenét Ramsey homicide investigation page and annual updates (2021-2026)",
+  "Redfearn and Dougherty, 'Why we remain determined', City of Boulder, 8 Dec 2026",
+  "Wolf v. Ramsey, 253 F. Supp. 2d 1323 (N.D. Ga. 2003)",
+  "Boulder County District Court, grand jury indictment pages released 25 Oct 2013",
+  "Boulder DA Mary Lacy, letter to John Ramsey, 9 Jul 2008",
+  "Associated Press, CBS News Colorado, NPR, Fox News, Axios Boulder coverage 1996-2026",
+  "Wikipedia, 'Killing of JonBenét Ramsey' and its references"
+ ],
+ "credits": [
+  "Archive film: FBI training films (1969), U.S. National Archives, public domain. Shown as illustration, not case footage.",
+  "House cross-section is a schematic from published descriptions, not to scale. Map locations approximate."
+ ],
  "style_overrides": {
   "palette": {
    "BG": [
@@ -109,5 +120,87 @@
   },
   "voice": "en-GB-RyanNeural",
   "rate": "-5%"
- }
+ },
+ "title_options": [
+  "JonBenét Ramsey: The DNA Kept for 30 Years",
+  "The JonBenét Ramsey Case: 30 Years and No One Charged",
+  "5:52 A.M.: The 911 Call That Began the JonBenét Ramsey Case",
+  "The Grand Jury Vote Nobody Signed: The JonBenét Ramsey Case",
+  "JonBenét Ramsey: Why Police Are Retesting the DNA NOW"
+ ],
+ "tags": [
+  "JonBenét Ramsey",
+  "JonBenet Ramsey case",
+  "JonBenet Ramsey DNA",
+  "JonBenet Ramsey documentary",
+  "JonBenet Ramsey ransom note",
+  "Boulder Colorado",
+  "John Ramsey",
+  "Patsy Ramsey",
+  "Burke Ramsey",
+  "Lou Smit",
+  "Alex Hunter",
+  "Mary Lacy",
+  "John Mark Karr",
+  "Ramsey grand jury",
+  "touch DNA",
+  "genetic genealogy",
+  "Boulder police",
+  "1996",
+  "unsolved murder",
+  "cold case",
+  "true crime",
+  "true crime documentary",
+  "cold case documentary",
+  "unsolved mysteries",
+  "murder case",
+  "documentary"
+ ],
+ "hashtags": [
+  "#JonBenetRamsey",
+  "#TrueCrime",
+  "#ColdCase"
+ ],
+ "thumbnails": [
+  {
+   "source": "assets/img/000.jpg",
+   "lines": [
+    "THE DNA",
+    "*30 YEARS*"
+   ],
+   "align": "right",
+   "valign": "bottom",
+   "text_color": "yellow",
+   "glow": true,
+   "photos": [
+    {
+     "source": "assets/img/901.jpg",
+     "xy": [
+      70,
+      110
+     ],
+     "w": 400,
+     "angle": -5,
+     "pin": true,
+     "caption": "JONBENÉT RAMSEY · 1990–1996"
+    }
+   ],
+   "chip": "BOULDER, COLORADO · STILL UNSOLVED",
+   "dim": 0.45
+  },
+  {
+   "source": "assets/img/099.jpg",
+   "lines": [
+    "30 YEARS",
+    "*NO ONE*",
+    "CHARGED"
+   ],
+   "align": "left",
+   "valign": "bottom",
+   "text_color": "white",
+   "glow": true,
+   "chip": "BOULDER · 26 DECEMBER 1996",
+   "dim": 0.5
+  }
+ ]
 }
