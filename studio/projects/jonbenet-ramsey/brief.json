@@ -163,31 +163,30 @@
  ],
  "thumbnails": [
   {
-   "source": "assets/img/thumb_bw.jpg",
-   "lines": [
-    "SHE SAID",
-    "*INTRUDER*"
-   ],
-   "align": "left",
-   "valign": "bottom",
-   "text_color": "white",
-   "glow": true,
-   "chip": "FEDERAL JUDGE · WOLF v. RAMSEY, 2003",
-   "dim": 0.55
-  },
-  {
-   "source": "assets/img/thumb_bw.jpg",
+   "source": "assets/img/thumb_silhouette.jpg",
    "lines": [
     "30 YEARS",
-    "*NO ONE*",
-    "CHARGED"
+    "*NO ONE CHARGED*"
    ],
    "align": "left",
-   "valign": "bottom",
+   "valign": "top",
    "text_color": "white",
    "glow": true,
-   "chip": "JUDGE JULIE CARNES · FEDERAL COURT, 2003",
-   "dim": 0.55
+   "chip": "ILLUSTRATION · BOULDER, COLORADO · 1996",
+   "dim": 0.3
+  },
+  {
+   "source": "assets/img/thumb_silhouette.jpg",
+   "lines": [
+    "THE DNA",
+    "*KEPT 30 YEARS*"
+   ],
+   "align": "left",
+   "valign": "top",
+   "text_color": "yellow",
+   "glow": true,
+   "chip": "ILLUSTRATION · CHRISTMAS NIGHT, 1996",
+   "dim": 0.3
   }
  ],
  "download_page": {
