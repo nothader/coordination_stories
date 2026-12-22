@@ -77,7 +77,9 @@ def search(a):
 
 def _index(proj):
     lst, idx, img = _paths(proj)
-    L = json.load(open(lst)); out = {}
+    L = json.load(open(lst))
+    # keep media added by hand (`clips add --as image`, ids 900+): they are not in the Commons search list
+    out = {k: v for k, v in (json.load(open(idx)) if os.path.exists(idx) else {}).items() if int(k) >= 900}
     for x in L:
         f = os.path.join(img, f"{x['id']:03d}.jpg")
         short = f"{x['artist'] or 'Unknown'} / {x['lic']} (Wikimedia Commons)"
