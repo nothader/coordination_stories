@@ -60,6 +60,9 @@ def chapkey(p):
     return 'COLD'
 
 
+PGAP = 0.85      # a little more air between paragraphs: this voice reads fast
+
+
 def pick(ps, n):
     t = TXT(ps); out = []
     hits = sorted(((m.start(), e[1]) for e in KW for m in [re.search(e[0], t)] if m), key=lambda x: x[0])
@@ -95,7 +98,7 @@ claimed = set()
 
 
 def special(paras, vis, **kw):
-    d = dict(paras=list(paras), vis=vis); d.update(kw); SPECIAL[paras[0]] = d; claimed.update(paras)
+    d = dict(paras=list(paras), vis=vis, _sp=True); d.update(kw); SPECIAL[paras[0]] = d; claimed.update(paras)
 
 
 BOULDER_LL = (-105.27, 40.015)
@@ -198,59 +201,59 @@ special([82, 83, 84], 'board', head='The note', title='Who wrote it?', question=
 # ---- 1997 ----------------------------------------------------------------------------------------------------------
 special([87], 'photo', img=901, kb=dict(z0=1.04, z1=1.14), chip='ST. JAMES EPISCOPAL CEMETERY · MARIETTA, GEORGIA',
         mood='sad', ann=[dict(type='label', xy=(0.06, 0.82), text='Buried 31 December 1996', at='@buried', color='white', size=34)])
-special([92, 93], 'board', head='Inside the house that night', title='Three people · all investigated', mood='tension',
+special([94, 95], 'board', head='Inside the house that night', title='Three people · all investigated', mood='tension',
         items=[dict(tag='JOHN RAMSEY', text='Father', stamp='NEVER CHARGED', stamp_at='@None', stamp_color='white'),
                dict(tag='PATSY RAMSEY', text='Mother', stamp='NEVER CHARGED', stamp_at='@None', stamp_color='white'),
                dict(tag='BURKE RAMSEY', text='Brother, aged nine', stamp='NEVER CHARGED', stamp_at='@None', stamp_color='white')])
-special([104, 105, 106, 107], 'board', head='Lou Smit · DA investigator', title='The case for an intruder', mood='tension',
+special([106, 107, 108, 109], 'board', head='Lou Smit · DA investigator', title='The case for an intruder', mood='tension',
         items=[dict(tag='BASEMENT WINDOW', text='Broken · suitcase beneath it', note='John said he broke it months earlier'),
                dict(tag='BOOT PRINT', text='A brand no one in the family owned', note='Basement room'),
                dict(tag='WITNESSES', text='A scream · a light', note='Neighbours; never confirmed'),
                dict(tag='DNA', text='Unknown male DNA', note='Found later on her clothing')])
-special([108, 109, 110, 111], 'board', head='Boulder police', title='The case for someone inside', mood='tension',
+special([110, 111, 112], 'board', head='Boulder police', title='The case for someone inside', mood='tension',
         items=[dict(tag='THE NOTE', text='Written on a pad from the house', note='With a pen from the house'),
                dict(tag='PINEAPPLE', text='Eaten hours before she died', note='Neither parent recalled it'),
                dict(tag='PAINTBRUSH', text="From Patsy's art supplies", note='Part never found'),
                dict(tag='COBWEBS', text='Undisturbed at the window', note='Disputed by Smit')])
 
 # ---- 1998: the grand jury --------------------------------------------------------------------------------------------
-special([120], 'photo', img=909, kb=dict(z0=1.04, z1=1.12), chip='GOVERNOR ROY ROMER · COLORADO',
+special([124], 'photo', img=909, kb=dict(z0=1.04, z1=1.12), chip='GOVERNOR ROY ROMER · COLORADO',
         mood='dread', ann=[dict(type='label', xy=(0.06, 0.84), text='Grand jury convened · 15 September 1998', at='@convened', color='white', size=32)])
-special([121], 'stat', img=905, mood='dread', items=[
+special([127], 'stat', img=905, mood='dread', items=[
     dict(value=13, fmt='{:.0f}', label='Months of secret hearings', at='@thirteen', color=W, size=100),
     dict(value=12, fmt='{:.0f}', label='Boulder citizens', at='@twelve', color='amber', size=100)])
-special([123, 124, 125], 'photo', img=905, kb=dict(z0=1.06, z1=1.18, c0=(0.5, 0.45), c1=(0.5, 0.4)),
+special([129, 130, 131], 'photo', img=905, kb=dict(z0=1.06, z1=1.18, c0=(0.5, 0.45), c1=(0.5, 0.4)),
         chip='BOULDER COUNTY COURTHOUSE', mood='dread',
         ann=[dict(type='label', xy=(0.06, 0.74), text='13 October 1999', at=0.4, color='white', size=34),
              dict(type='label', xy=(0.06, 0.82), text='No charges filed', at='@enough', color='red', size=44)])
 
 # ---- 2003 --------------------------------------------------------------------------------------------------------------
-special([133], 'photo', img=908, kb=dict(z0=1.03, z1=1.10), chip='L. LIN WOOD · RAMSEY FAMILY LAWYER (2011 PHOTO)', mood='sad')
-special([136], 'photo', img=902, kb=dict(z0=1.03, z1=1.10), chip='JUDGE JULIE E. CARNES · U.S. DISTRICT COURT', mood='hope')
-special([137], 'quote', img=902, mood='hope',
+special([139], 'photo', img=908, kb=dict(z0=1.03, z1=1.10), chip='L. LIN WOOD · RAMSEY FAMILY LAWYER (2011 PHOTO)', mood='sad')
+special([142], 'photo', img=902, kb=dict(z0=1.03, z1=1.10), chip='JUDGE JULIE E. CARNES · U.S. DISTRICT COURT', mood='hope')
+special([143], 'quote', img=902, mood='hope',
         lines=[dict(text='WOLF v. RAMSEY · 2003', at=0.3, size=38, color='dim'),
                dict(text='"...more consistent with a theory that an intruder murdered JonBenét than it is with a theory that Mrs. Ramsey did so."',
                     at=0.8, size=50, weight='Bold', color='amber')],
         attrib='Judge Julie E. Carnes · U.S. District Court, N.D. Georgia · 31 March 2003', attrib_at='end-3')
-special([141], 'stat', clip=555, mood='sad', items=[
+special([147], 'stat', clip=555, mood='sad', items=[
     dict(value=0, fmt='{:.0f}', label='Matches in the national DNA database since 2003', at='@match', color='red', size=120)])
-special([142, 143], 'photo', img=901, kb=dict(z0=1.06, z1=1.16), chip='ST. JAMES EPISCOPAL CEMETERY · MARIETTA', mood='sad',
+special([149, 150], 'photo', img=901, kb=dict(z0=1.06, z1=1.16), chip='ST. JAMES EPISCOPAL CEMETERY · MARIETTA', mood='sad',
         ann=[dict(type='label', xy=(0.06, 0.82), text='Patsy Ramsey · 1956–2006', at='@June', color='white', size=34)])
-special([147], 'photo', img=904, kb=dict(z0=1.04, z1=1.16), chip='SUVARNABHUMI AIRPORT · BANGKOK', mood='tension')
-special([150], 'photo', img=904, kb=dict(z0=1.1, z1=1.2, c0=(0.5, 0.5), c1=(0.45, 0.5)), chip='BANGKOK · AUGUST 2006', mood='tension',
+special([154], 'photo', img=904, kb=dict(z0=1.04, z1=1.16), chip='SUVARNABHUMI AIRPORT · BANGKOK', mood='tension')
+special([157], 'photo', img=904, kb=dict(z0=1.1, z1=1.2, c0=(0.5, 0.5), c1=(0.45, 0.5)), chip='BANGKOK · AUGUST 2006', mood='tension',
         ann=[dict(type='label', xy=(0.06, 0.82), text='Flown back to Colorado', at=0.5, color='white', size=34)])
-special([151, 152], 'board', head='August 2006', title='The confession', mood='tension',
+special([158, 159], 'board', head='August 2006', title='The confession', mood='tension',
         items=[dict(tag='JOHN MARK KARR', text='Said he was with JonBenét when she died',
                     stamp='DNA: NO MATCH', stamp_at='@DNA', stamp_color='green'),
                dict(tag='28 AUGUST 2006', text='Prosecutors decline to charge him', note='His confession was false',
                     stamp='NEVER CHARGED IN THIS CASE', stamp_at='@never', stamp_color='white')])
 
 # ---- 2008 --------------------------------------------------------------------------------------------------------------
-special([160], 'stat', clip=555, mood='hope', items=[
+special([169], 'stat', clip=555, mood='hope', items=[
     dict(value=2, fmt='{:.0f}', label='Pieces of clothing', at='@Two', color=W, size=100),
     dict(value=3, fmt='{:.0f}', label='Places', at='@three', color=W, size=100),
     dict(value=1, fmt='{:.0f}', label='Unknown man', at='@one', color='red', size=100)])
-special([161, 162, 163], 'document', mood='hope', img=905,
+special([170, 171, 172], 'document', mood='hope', img=905,
         doc='Office of the District Attorney · Twentieth Judicial District · Boulder, Colorado',
         doc_title='Letter to John Ramsey · 9 July 2008',
         text=['"The Boulder District Attorney\'s Office does not consider {{your immediate family, including you, Patsy, and Burke}},',
@@ -258,7 +261,7 @@ special([161, 162, 163], 'document', mood='hope', img=905,
         highlight_at=['@immediate'], source='Letter from DA Mary Lacy (public record)', type_dur=2.5, sfx=[(0.5, 'type', 0.25)])
 
 # ---- 2013 --------------------------------------------------------------------------------------------------------------
-special([180, 181, 182, 183, 184, 185], 'board', head='Grand jury · 1999 · released 25 October 2013', title='The vote nobody signed',
+special([190, 191, 192, 193, 194, 195], 'board', head='Grand jury · 1999 · released 25 October 2013', title='The vote nobody signed',
         question='WHO WAS THE "PERSON" THEY HELPED? · NOT STATED', mood='dread',
         items=[dict(tag='JOHN RAMSEY', text='Child abuse resulting in death · accessory to a crime', note='Grand jury vote',
                     stamp='NOT SIGNED', stamp_at='@refused', stamp_color='red'),
@@ -267,24 +270,24 @@ special([180, 181, 182, 183, 184, 185], 'board', head='Grand jury · 1999 · rel
                dict(tag='THE RESULT', text='No charge was ever filed', note='An indictment is not a finding of guilt',
                     stamp='NEVER CHARGED', stamp_at='@never', stamp_color='white')],
         sfx=[('@refused', 'gavel', 0.4)])
-special([186], 'photo', img=908, kb=dict(z0=1.03, z1=1.1), chip='L. LIN WOOD · RAMSEY FAMILY LAWYER (2011 PHOTO)', mood='dread',
+special([196], 'photo', img=908, kb=dict(z0=1.03, z1=1.1), chip='L. LIN WOOD · RAMSEY FAMILY LAWYER (2011 PHOTO)', mood='dread',
         ann=[dict(type='label', xy=(0.06, 0.82), text='"Nonsensical"', at='@nonsensical', color='amber', size=44)])
 
 # ---- 2016 --------------------------------------------------------------------------------------------------------------
-special([191, 192, 193], 'board', head='2016 – 2019', title='Trial by television', mood='tension',
+special([201, 202, 203], 'board', head='2016 – 2019', title='Trial by television', mood='tension',
         items=[dict(tag='BURKE RAMSEY', text='Named by prosecutors as not a suspect, 1999', stamp='NEVER CHARGED',
                     stamp_at=0.6, stamp_color='white'),
                dict(tag='CBS LAWSUIT', text='$750 million defamation claim', note='Settled January 2019 · terms private',
                     stamp='SETTLED', stamp_at='@settled', stamp_color='amber')])
 
 # ---- 2018 --------------------------------------------------------------------------------------------------------------
-special([201, 202], 'stat', clip=555, mood='hope', items=[
+special([212, 213], 'stat', clip=555, mood='hope', items=[
     dict(value=20, fmt='~{:.0f}', label='Markers · police DNA profile', at='@twenty', color=W, size=100)])
-special([204, 205], 'photo', img=900, kb=dict(z0=1.03, z1=1.1), chip='JOSEPH JAMES DEANGELO · 2018 · PLEADED GUILTY 2020', mood='tension')
-special([206], 'stat', clip=555, mood='hope', items=[
+special([216, 217], 'photo', img=900, kb=dict(z0=1.03, z1=1.1), chip='JOSEPH JAMES DEANGELO · 2018 · PLEADED GUILTY 2020', mood='tension')
+special([218], 'stat', clip=555, mood='hope', items=[
     dict(value=20, fmt='~{:.0f}', label='Police profile', at=0.3, color=W, size=90),
     dict(value=100000, fmt='{:,.0f}+', label='Genealogy profile · markers', at='@hundreds', color='amber', size=90)])
-special([207], 'network', head='Genetic genealogy', title='From cousins to one name', mood='hope',
+special([219], 'network', head='Genetic genealogy', title='From cousins to one name', mood='hope',
         nodes={'dna': (420, 560, 'UNKNOWN DNA'), 'c1': (860, 360, 'DISTANT COUSIN'), 'c2': (860, 760, 'DISTANT COUSIN'),
                'tree': (1260, 560, 'SHARED ANCESTORS'), 'one': (1620, 560, 'ONE MAN')},
         edges=[dict(a='dna', b='c1', msg='partial match', at='@cousins'), dict(a='dna', b='c2', msg='partial match', at='@cousins'),
@@ -293,52 +296,65 @@ special([207], 'network', head='Genetic genealogy', title='From cousins to one n
         hot=['dna', 'one'], truth_at='@only', big='one')
 
 # ---- 2023 --------------------------------------------------------------------------------------------------------------
-special([214], 'photo', img=906, kb=dict(z0=1.03, z1=1.12), chip='COLORADO STATE CAPITOL · DENVER', mood='tension')
-special([218], 'stat', img=905, mood='tension', items=[
+special([228], 'photo', img=906, kb=dict(z0=1.03, z1=1.12), chip='COLORADO STATE CAPITOL · DENVER', mood='tension')
+special([232], 'stat', img=905, mood='tension', items=[
     dict(value=21000, fmt='{:,.0f}+', label='Tips, letters and emails', at=0.3, color=W, size=90),
     dict(value=1000, fmt='{:,.0f}+', label='People interviewed', at='f0.45', color=W, size=90),
     dict(value=19, fmt='{:.0f}', label='States', at='f0.75', color='amber', size=90)])
-special([219], 'stat', img=905, mood='tension', items=[
+special([233], 'stat', img=905, mood='tension', items=[
     dict(value=200, fmt='{:,.0f}+', label='People sampled', at=0.3, color=W, size=90),
     dict(value=2500, fmt='~{:,.0f}', label='Pieces of evidence', at='f0.5', color='amber', size=90),
     dict(value=40000, fmt='~{:,.0f}', label='Reports', at='f0.8', color='amber', size=90)])
 
 # ---- 2026: the retest (turn) -------------------------------------------------------------------------------------------
-special([238], 'clip', clip=555, start=10.0, speed=0.8, loop=True, chip=ARCHIVE_LAB, mood='dread',
+special([255], 'clip', clip=555, start=10.0, speed=0.8, loop=True, chip=ARCHIVE_LAB, mood='dread',
         ann=[dict(type='label', xy=(0.06, 0.74), text='1996 · the stain', at=0.3, color='white', size=34),
              dict(type='label', xy=(0.06, 0.80), text='2008 · the waistband', at='@waistband', color='white', size=34),
              dict(type='label', xy=(0.06, 0.86), text='2026 · tested again', at='@again', color='red', size=40)])
 
 # ---- case status -------------------------------------------------------------------------------------------------------
-special([259], 'timeline', clip=442, head='Thirty years', title='No one charged', mood='sad', range=(1995.5, 2027.2),
+special([276], 'timeline', clip=442, head='Thirty years', title='No one charged', mood='sad', range=(1995.5, 2027.2),
         events=[('1996', 1996.98, 'Murder', 0.3, 'red'), ('1999', 1999.8, 'Grand jury · no charges', 0.8, W),
                 ('2003', 2003.9, 'DNA profile', 1.3, W), ('2006', 2006.6, 'False confession', 1.8, W),
                 ('2008', 2008.5, 'DA letter', 2.3, W), ('2013', 2013.8, 'Vote revealed', 2.8, 'amber'),
                 ('2023', 2023.5, 'Cold case review', 3.3, W), ('2026', 2026.85, 'Retest', 3.8, 'red')])
-special([262, 263, 264, 265], 'board', head='December 2026', title='The legal record', mood='sad',
-        items=[dict(tag='PATSY RAMSEY', text='Died 2006', stamp='NEVER CHARGED', stamp_at='p262+1', stamp_color='white'),
-               dict(tag='JOHN RAMSEY', text='Cleared by DA letter, 2008', stamp='NEVER CHARGED', stamp_at='p263+1', stamp_color='white'),
-               dict(tag='BURKE RAMSEY', text='"Not a suspect," 1999', stamp='NEVER CHARGED', stamp_at='p264+1', stamp_color='white'),
-               dict(tag='JOHN MARK KARR', text='Excluded by DNA', stamp='NEVER CHARGED', stamp_at='p265+1', stamp_color='white')])
-special([269], 'photo', img=0, kb=dict(z0=1.04, z1=1.12), chip='BOULDER POLICE DEPARTMENT · TIPS', mood='sad',
+special([279, 280, 281, 282], 'board', head='December 2026', title='The legal record', mood='sad',
+        items=[dict(tag='PATSY RAMSEY', text='Died 2006', stamp='NEVER CHARGED', stamp_at='p279+1', stamp_color='white'),
+               dict(tag='JOHN RAMSEY', text='Cleared by DA letter, 2008', stamp='NEVER CHARGED', stamp_at='p280+1', stamp_color='white'),
+               dict(tag='BURKE RAMSEY', text='"Not a suspect," 1999', stamp='NEVER CHARGED', stamp_at='p281+1', stamp_color='white'),
+               dict(tag='JOHN MARK KARR', text='Excluded by DNA', stamp='NEVER CHARGED', stamp_at='p282+1', stamp_color='white')])
+special([286], 'photo', img=0, kb=dict(z0=1.04, z1=1.12), chip='BOULDER POLICE DEPARTMENT · TIPS', mood='sad',
         ann=[dict(type='label', xy=(0.06, 0.76), text='Boulder Police tip line', at=0.4, color='white', size=34),
              dict(type='label', xy=(0.06, 0.83), text='303-441-1974', at=0.9, color='amber', size=48)])
-special([275], 'photo', img=901, kb=dict(z0=1.05, z1=1.22, c0=(0.5, 0.5), c1=(0.5, 0.4)), chip='MARIETTA, GEORGIA', mood='sad')
+special([292], 'photo', img=901, kb=dict(z0=1.05, z1=1.22, c0=(0.5, 0.5), c1=(0.5, 0.4)), chip='MARIETTA, GEORGIA', mood='sad')
 
 # -------------------------------------------------------------------------------------------------------------------------
+def split(s):
+    """An automatic scene that shares paragraphs with special scenes becomes, in script order, runs of its own
+    paragraphs and the specials."""
+    if not (s['paras'] and claimed & set(s['paras'])):
+        return [s]
+    out, run = [], []
+    def flush():
+        if run:
+            r = dict(s, paras=list(run)); r.pop('seq', None)
+            r['ann'] = [a for a in r.get('ann', []) if not (isinstance(a.get('at'), str) and a['at'].startswith('@')
+                        and a['at'][1:].lower() not in TXT(run).lower())]
+            out.append(r); run.clear()
+    for p in s['paras']:
+        if p in SPECIAL:
+            flush(); out.append(SPECIAL.pop(p))
+        elif p not in claimed:
+            run.append(p)
+    flush()
+    return out
+
+
 S = []
-for s in AUTO:
-    s = dict(s)
-    if s['paras'] and claimed & set(s['paras']):
-        for p in s['paras']:
-            if p in SPECIAL:
-                S.append(SPECIAL.pop(p))
-        s['paras'] = [p for p in s['paras'] if p not in claimed]
-        if not s['paras']:
-            continue
-        s.pop('seq', None)
-        s['ann'] = [a for a in s.get('ann', []) if not (isinstance(a.get('at'), str) and a['at'].startswith('@')
-                    and a['at'][1:].lower() not in TXT(s['paras']).lower())]
+for s0 in AUTO:
+  for s in split(dict(s0)):
+    if s.pop('_sp', False):
+        s.setdefault('pgap', PGAP); S.append(s); continue
     if s['vis'] == 'stat':                      # automatic date-number stats -> pictures
         s = dict(paras=s['paras'], vis='photo', mood=s.get('mood'), chip='', kb=dict(z0=1.05, z1=1.18, c0=(0.5, 0.5), c1=(0.52, 0.47)))
     if s['vis'] in ('photo', 'clip') and s['paras']:
@@ -367,6 +383,7 @@ for s in AUTO:
                       for k, sh in enumerate(s['shots'])]
         s['shots'] = [sh if sh.get('clip') is not None or sh.get('img') in have else dict(img=FLAT[len(S) % len(FLAT)])
                       for sh in s['shots']]
+    s.setdefault('pgap', PGAP)
     S.append(s)
 for p, d in sorted(SPECIAL.items()):
     raise SystemExit(f'special at p{p} not placed')

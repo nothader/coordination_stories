@@ -96,7 +96,7 @@ It demanded one hundred and eighteen thousand dollars, in hundreds and twenties.
 
 And it said that if they spoke to anyone, the police, the FBI, even a stray dog, their daughter would die.
 
-Patsy ran upstairs. JonBenét's bed was empty. At 5:52, she picked up the phone and dialled 911.
+Patsy Ramsey ran back up the stairs. JonBenét's bed was empty. At 5:52, she picked up the phone and dialled 911.
 
 The call is short. On the recording, she tells the dispatcher there has been a kidnapping, that there is a note, and that her daughter is gone. She begs them to hurry.
 
@@ -208,6 +208,10 @@ Boulder's police department dealt with only a handful of homicides a year. Very 
 
 Experienced investigators would later say the first hours were lost: the house not sealed, the visitors not separated, the body moved before it could be examined where it lay.
 
+In a murder case, the first rule is to protect the scene. Every person who walks through a room can carry something in, or carry something out: a fibre, a hair, a footprint, a fingerprint.
+
+That morning, the house on 15th Street was treated as the scene of a kidnapping. A kidnapping investigation waits by the phone. A murder investigation starts with the floor. By the time one became the other, the floor had been walked on for seven hours.
+
 There were only three of them: John, Patsy, and nine-year-old Burke. All three would be investigated. None of them would ever be charged.
 
 Detectives pointed to the note, written on paper from the house. To the fact that no one had broken in. And to the hours the family had spent with lawyers before their formal interviews.
@@ -246,6 +250,10 @@ They pointed to a paintbrush, broken from a set of Patsy's art supplies, that ha
 
 They pointed to undisturbed cobwebs around the window that Smit said the killer had used.
 
+Smit also pointed to small marks on her skin. He believed they had been made by a stun gun, carried in by a stranger. Other experts said the marks could have come from something else. No stun gun was ever found.
+
+The window, the marks, the pineapple, the note. Almost every piece of evidence in that house could be read two ways. And for thirty years, almost every piece has been.
+
 Two theories, from the same house, and the same evidence. One said the killer came in from outside. The other said the killer never had to.
 
 And the investigators holding those theories were no longer working together. The police and the District Attorney's office barely trusted each other.
@@ -266,6 +274,10 @@ Smit took his evidence with him: copies of the crime scene photographs he had st
 Thomas went on to write a book arguing the opposite. Each man was certain. Each had looked at the same house.
 
 In June 1998, the police had presented their evidence to prosecutors. The governor of Colorado appointed a special prosecutor, and a grand jury was convened on September 15th, 1998.
+
+A grand jury is not a trial. There is no judge deciding guilt, and no defence lawyer arguing back. Prosecutors present their evidence, the jurors can ask for more, and everything said in the room is secret.
+
+At the end, the jurors decide one thing: whether there is enough evidence to charge someone. In Colorado, the prosecutor then decides whether to sign those charges and take them to court.
 
 For thirteen months, a panel of twelve Boulder citizens heard evidence in secret. They heard from detectives, experts, and witnesses. Lou Smit insisted on testifying, and told them about the intruder.
 
@@ -311,6 +323,8 @@ And in 2003, a laboratory developed a full genetic profile from the stain on Jon
 
 That profile was uploaded to CODIS, the national DNA database. It did not match anyone. It has not matched anyone since.
 
+As new profiles are added to that database, from arrests, convictions and other crimes, the Ramsey profile can be compared against them. For more than twenty years, it has come back with nothing.
+
 On June 24th, 2006, Patsy Ramsey died of ovarian cancer, the disease she had beaten thirteen years before. She was forty-nine.
 
 She was buried in Marietta, beside her daughter. She died without being charged, and without ever knowing who killed her child.
@@ -319,6 +333,7 @@ Her cancer had come back in 2002. For four years she fought it again, while the 
 
 To the end, she said what she had said in 1997: that she had not hurt her daughter, and that whoever had was still free.
 
+<!-- pause=3 -->
 Seven weeks later, the case exploded again.
 
 In August 2006, Thai police arrested an American schoolteacher in Bangkok named John Mark Karr. He told reporters he had been with JonBenét when she died.
@@ -336,6 +351,10 @@ On August 28th, 2006, prosecutors announced they would not charge him. He has ne
 The arrest had been a disaster for Mary Lacy's office. But she was not finished with the DNA.
 
 Critics asked why her office had arrested him before testing his DNA. Lacy said he had been working near children and could have disappeared, and that her office could not risk waiting.
+
+False confessions are more common than most people think. Some people confess to crimes they did not commit because they want attention, or because they have come to believe it themselves.
+
+That is why investigators test a confession against details only the killer could know. Karr's confession did not pass that test.
 
 ## 2008: THE LETTER
 <!-- mood=hope stakes=7 -->
@@ -366,6 +385,8 @@ Some forensic experts said the touch DNA was too small and too partial to carry 
 The leading pathologist Michael Baden said trace amounts of DNA could get onto clothing in all kinds of innocent ways.
 
 Others said a match in three places on the clothes was exactly what you would expect from the killer.
+
+It is a question that runs through modern forensic science. The more sensitive a test becomes, the more it finds. And the more it finds, the harder it is to say what any of it means.
 
 In 2009, a new District Attorney, Stan Garnett, returned the case to the Boulder police.
 
@@ -413,7 +434,7 @@ Patsy Ramsey had died seven years before the vote became public.
 
 In 2016, the twentieth anniversary brought a wave of television specials.
 
-The most watched was a CBS series in September. Its panel of experts re-staged the case, and put forward a theory involving JonBenét's brother, Burke, who was nine at the time of the murder.
+The most watched was a CBS series in September. Its experts re-staged the case, and they put forward a theory involving JonBenét's brother, Burke, who was nine at the time of the murder.
 
 Burke Ramsey has never been charged with any crime in connection with his sister's death. In 1999, prosecutors said publicly that he was not a suspect.
 
@@ -422,6 +443,8 @@ That year, he gave his first television interview, and later he went to court. H
 He said the series had falsely accused him of killing his sister. In January 2019, the lawsuit was settled. The terms were not made public.
 
 Twenty years on, the case had become something else. Not a court case, but a television event, replayed whenever a new theory found an audience.
+
+For people who were not yet born in 1996, the case was no longer something that had happened. It was something they had watched: the same few seconds of pageant footage, the same photograph of the note, the same shots of the house.
 
 Former investigators wrote books on every side. One of them, James Kolar, who had led investigations for the District Attorney's office, argued that the intruder theory did not fit the evidence.
 
@@ -440,6 +463,8 @@ For decades, police DNA work used a short genetic profile: around twenty markers
 
 It also has a blind spot. A partial profile, from a tiny amount of DNA, can match many people loosely, and none of them exactly.
 
+Think of it as a phone number with half the digits missing. It can rule people out. It can almost never point to one person.
+
 And the man in the Ramsey sample was not in any police database. For fifteen years, the national database searched his profile, and found nothing.
 
 Then, in April 2018, police in California arrested a former police officer named Joseph James DeAngelo.
@@ -457,6 +482,10 @@ Within a few years, the same method had solved hundreds of cold cases across Ame
 But it has limits. It works best with a single, clean sample from one person. It needs enough DNA to build that much bigger profile. And every test consumes part of what is left.
 
 The sample in the Ramsey case is none of those things. It is tiny. It is old. And it is mixed with the victim's own blood.
+
+When two people's DNA is mixed together, a lab does not see two profiles. It sees one tangle of results, with the markers from both people stacked on top of each other.
+
+If one person left far more DNA than the other, the stronger profile can be pulled out. If they left about the same amount, the lab has to work out which pieces belong to whom. That is the problem in Boulder.
 
 So the question in Boulder became not whether genealogy works. It was whether this evidence could survive it.
 
@@ -477,11 +506,13 @@ Samples from more than two hundred people, including handwriting, DNA, fingerpri
 
 The review team made recommendations. They have not been made public. The police said the review produced additional leads.
 
+A cold case review is not a new investigation. Its job is to read everything with fresh eyes, and to ask one question of every file: what was never done, and what could be done now?
+
 Then, in November 2024, Netflix released a three-part documentary on the case. Millions watched it, and the tips poured in again.
 
 The series argued that police had focused on the family from the first day, and had never properly pursued an intruder. Boulder police rejected that. They said every lead had been followed, and that DNA testing was continuing.
 
-That same year, Boulder had a new police chief, Stephen Redfearn. John Ramsey, who had criticised the department for decades, began meeting him.
+That same year, Boulder had a new police chief, named Stephen Redfearn. John Ramsey had criticised the department for decades. Now he began meeting its chief.
 
 For the first time in years, Ramsey said he felt the department was listening. He had met the chief several times, and he said the police had begun sending evidence for new tests.
 
@@ -505,6 +536,10 @@ In December 2025, police said they had gathered new evidence and carried out new
 
 John Ramsey said he was encouraged. He also pointed out that he was now in his eighties.
 
+For the family, the waiting has its own calendar. Every December brings another anniversary, another round of interviews, and the same questions about a night they have described hundreds of times.
+
+John Ramsey has said many times that he wants an answer while he is still alive.
+
 ## 2026: THE RETEST
 <!-- mood=dread stakes=9 -->
 
@@ -526,7 +561,7 @@ Labs now have tools that did not exist even ten years ago. Software can tease ap
 
 Whether those tools can work on a few cells, mixed with a child's blood, and kept in a bag for thirty years, is exactly what Boulder is waiting to find out.
 
-And he said something else: that in an unsolved case, he would not have cleared anyone the way his predecessor did in 2008.
+Dougherty said something else, too: that in an unsolved case, he would not have cleared anyone the way his predecessor did in 2008.
 
 "Whether it is DNA or other evidence, more is needed to solve this murder," Dougherty said.
 

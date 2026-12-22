@@ -1,0 +1,20 @@
+[WARN] beat "climb" is longer than one line; tighten it
+[WARN] beat "turn" is longer than one line; tighten it
+[OK] BREAK lands at 0.5s
+       CLIMB: Jonbenét(1) > December 26, 1996(3) > 755 15Th Street(3) > The Note(4) > Two Theories(5) > The Grand Jury(6) > The Long Silence(6) > The Letter(7) > The Secret Vote(7) > Trial By Televisio(7) > A New Kind Of Witn(8) > The Review(8) > The Retest(9) > Case Status(9)
+[WARN] CLIMB plateaus at "755 15Th Street" (stakes 3): same tension as the beat before
+[WARN] CLIMB plateaus at "The Long Silence" (stakes 6): same tension as the beat before
+[WARN] CLIMB plateaus at "The Secret Vote" (stakes 7): same tension as the beat before
+[WARN] CLIMB plateaus at "Trial By Television" (stakes 7): same tension as the beat before
+[WARN] CLIMB plateaus at "The Review" (stakes 8): same tension as the beat before
+[WARN] Pacing plateau: 152s at one intensity, ending at 4.0 min. Vary the beat.
+[WARN] Pacing plateau: 156s at one intensity, ending at 7.5 min. Vary the beat.
+[WARN] Pacing plateau: 159s at one intensity, ending at 10.2 min. Vary the beat.
+[WARN] Pacing plateau: 153s at one intensity, ending at 12.9 min. Vary the beat.
+[WARN] Pacing plateau: 164s at one intensity, ending at 15.7 min. Vary the beat.
+[WARN] Pacing plateau: 151s at one intensity, ending at 19.9 min. Vary the beat.
+[WARN] Pacing plateau: 151s at one intensity, ending at 22.6 min. Vary the beat.
+[WARN] Pacing plateau: 167s at one intensity, ending at 27.0 min. Vary the beat.
+[WARN] Pacing plateau: 170s at one intensity, ending at 36.1 min. Vary the beat.
+[OK] TURN at 37.2 min (85% of runtime)
+[OK] LAND: 3.0s after the final line
