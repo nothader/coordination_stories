@@ -202,5 +202,9 @@
    "chip": "BOULDER · 26 DECEMBER 1996",
    "dim": 0.5
   }
- ]
+ ],
+ "download_page": {
+  "url": "https://claude.ai/artifact/6KDJNwRWv9ZZMSE7JPdTec",
+  "slug": "2b08a93c-16ca-4a46-9f9d-e839593429cd"
+ }
 }
