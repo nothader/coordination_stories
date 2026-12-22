@@ -1,0 +1,113 @@
+{
+ "title": "Who Killed JonBenét Ramsey? 30 Years of Evidence",
+ "subtitle": "Boulder, Colorado · December 26, 1996",
+ "slug": "jonbenet-ramsey",
+ "minutes": 55.0,
+ "style": "truecrime",
+ "description": "",
+ "created": "2026-12-22T08:42:24",
+ "look": "archive",
+ "structure": "cold_case",
+ "sources": [],
+ "credits": [],
+ "style_overrides": {
+  "palette": {
+   "BG": [
+    18,
+    14,
+    10
+   ],
+   "PANEL": [
+    30,
+    24,
+    18
+   ],
+   "INK": [
+    240,
+    230,
+    212
+   ],
+   "DIM": [
+    160,
+    144,
+    120
+   ],
+   "FAINT": [
+    80,
+    68,
+    54
+   ],
+   "RED": [
+    214,
+    72,
+    52
+   ],
+   "AMBER": [
+    222,
+    170,
+    90
+   ],
+   "CYAN": [
+    150,
+    190,
+    200
+   ],
+   "GREEN": [
+    150,
+    190,
+    120
+   ],
+   "SEA": [
+    22,
+    20,
+    18
+   ],
+   "LAND": [
+    52,
+    44,
+    34
+   ],
+   "LAND_EDGE": [
+    130,
+    112,
+    86
+   ]
+  },
+  "fonts": {
+   "sans": "Inter-",
+   "mono": "LiberationMono",
+   "display": "LiberationSerif"
+  },
+  "bg": {
+   "pattern": "lines",
+   "step": 44,
+   "alpha": 10,
+   "glow": [
+    140,
+    100,
+    60
+   ],
+   "glow_alpha": 35
+  },
+  "chapter": "stamp",
+  "grain": 9.0,
+  "vignette": 0.55,
+  "photo": {
+   "sat": 0.35,
+   "dark": 0.88,
+   "contrast": 1.1,
+   "tint": [
+    1.06,
+    1.0,
+    0.88
+   ]
+  },
+  "music": {
+   "transpose": -2,
+   "bar": 9.0,
+   "bright": 0.8
+  },
+  "voice": "en-GB-RyanNeural",
+  "rate": "-5%"
+ }
+}
