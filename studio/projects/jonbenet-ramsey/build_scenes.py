@@ -14,36 +14,43 @@ have = {int(k) for k, v in json.load(open(os.path.join(HERE, 'assets/images.json
         if os.path.exists(os.path.join(HERE, v['file']))}
 clips = {int(k) for k, v in json.load(open(os.path.join(HERE, 'assets/clips.json'))).items()
          if os.path.exists(os.path.join(HERE, v['file']))}
+import subprocess
+CDUR = {}
+for c in clips:
+    f = os.path.join(HERE, json.load(open(os.path.join(HERE, 'assets/clips.json')))[str(c)]['file'])
+    CDUR[c] = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f],
+                                   capture_output=True, text=True).stdout or 0)
+fit = lambda c, st: max(0.0, min(float(st or 0), CDUR.get(c, 0) - 5.0))   # a start the clip actually has
 TXT = lambda ps: ' '.join(ix[p].get('text', '') for p in ps)
 W = 'white'
+# portraits appear only in the hand-placed scenes that name them, never as a backdrop to someone else's line
+PORTRAIT = {900, 902, 908, 909, 907, 901}   # 907 has a child in frame; 901 (the grave) only where placed
+BANNED_CLIPS = {377}      # opens on a photosensitive-epilepsy warning card
 
 # --- images (ids from assets/images.json) ---------------------------------------------------------------------
 NIGHT = [0, 5, 17, 70]                      # Boulder at night / winter, black and white
-BOULDER = [29, 25, 50, 62, 71, 83]
-FLAT = [77, 97, 99, 103, 83]
+BOULDER = [29, 25, 50, 62, 71, 83, 54, 56, 64, 49]
+FLAT = [77, 97, 99, 103, 83, 73, 78, 90, 96, 98, 100, 69, 7, 82, 86, 14]
+EXTRA = [54, 56, 64, 73, 78, 90, 96, 98, 100, 69, 86, 7]   # more of Boulder, so no picture repeats too often
 KW = [
-    (r'Atlanta|Georgia|Marietta|buried', [907, 901]),
     (r'Charlevoix|Michigan', [903]),
     (r'Bangkok|Thai|Thailand', [904]),
     (r'Flatirons|Rocky Mountains|mountains', FLAT),
     (r'university|University of Colorado|journalism professor', [71]),
-    (r'governor|petition', [906, 909]),
+    (r'governor|petition', [906]),
     (r'grand jury|jurors|indict|court|judge|Judge|lawsuit|libel|ruling|District Attorney|prosecutor', [905, 62]),
-    (r'Lin Wood|lawyer', [908]),
-    (r'Carnes', [902]),
-    (r'DeAngelo|Golden State', [900]),
     (r'Boulder|city|town|neighbourhood|15th Street', BOULDER + NIGHT),
 ]
 CH = {   # chapter fallbacks (keys are words in the chapter heading)
     'COLD': NIGHT + [29], 'JONBEN': BOULDER + FLAT, 'DECEMBER': NIGHT, '755': NIGHT, 'NOTE': NIGHT + [62],
-    'TWO THEORIES': [5, 50, 62, 905, 17, 70], 'GRAND JURY': [905, 62, 906, 50, 70], 'SILENCE': [907, 901, 905, 70, 17],
-    'LETTER': [905, 62, 17, 70], 'SECRET': [905, 62, 50, 17], 'TELEVISION': [70, 5, 17, 50], 'WITNESS': [900, 29, 25],
-    'REVIEW': [906, 905, 25, 29, 50], 'RETEST': [905, 17, 0, 70], 'CASE STATUS': [901, 0, 17, 99, 70],
+    'TWO THEORIES': [5, 50, 62, 905, 17, 70], 'GRAND JURY': [905, 62, 906, 50, 70], 'SILENCE': [905, 70, 17, 96, 78],
+    'LETTER': [905, 62, 17, 70], 'SECRET': [905, 62, 50, 17], 'TELEVISION': [70, 5, 17, 50], 'WITNESS': [29, 25, 97, 103],
+    'REVIEW': [906, 905, 25, 29, 50], 'RETEST': [905, 17, 0, 70], 'CASE STATUS': [0, 17, 99, 70, 100],
 }
 # --- footage (ids from assets/clips.json): (regex, [clip ids], chip, chapters or None) ------------------------------
 ARCHIVE_LAB = 'ARCHIVE FILM · FBI LABORATORY, 1969 · ILLUSTRATIVE'
 CKW = [
-    (r'Christmas|presents|party|lights', [377, 379], 'CHRISTMAS LIGHTS · STOCK FOOTAGE', None),
+    (r'Christmas|presents|party|lights', [379], 'CHRISTMAS LIGHTS · STOCK FOOTAGE', None),
     (r'handwriting|Handwriting|analysts|wrote it|writer', [558], 'ARCHIVE FILM · FBI DOCUMENT EXAMINATION, 1969 · ILLUSTRATIVE', None),
     (r'lab\b|laboratory|touch DNA|skin cells|samples|tested|retest|sequenc|mixture|DNA experts', [555], ARCHIVE_LAB, None),
     (r'911|officer|police arrived|police cars', [369, 370], 'NIGHT · STOCK FOOTAGE', {'COLD', 'DECEMBER'}),
@@ -60,19 +67,19 @@ def chapkey(p):
     return 'COLD'
 
 
-PGAP = 0.85      # a little more air between paragraphs: this voice reads fast
+PGAP, TAIL = 1.05, 1.4      # more air between paragraphs and at scene ends: this voice reads fast (~180 wpm)
 
 
 def pick(ps, n):
     t = TXT(ps); out = []
     hits = sorted(((m.start(), e[1]) for e in KW for m in [re.search(e[0], t)] if m), key=lambda x: x[0])
     for _, imgs in hits:
-        c = [i for i in imgs if i in have and i not in out]
+        c = [i for i in imgs if i in have and i not in out and use[i] < 7]
         if c:
             out.append(min(c, key=lambda i: (use[i], imgs.index(i))))
         if len(out) >= n:
             break
-    pool = [i for i in CH[chapkey(ps[0])] if i in have and i not in out]
+    pool = [i for i in CH[chapkey(ps[0])] + EXTRA if i in have and i not in out]
     while len(out) < n and pool:
         b = min(pool, key=lambda i: use[i]); out.append(b); pool.remove(b)
     for i in out:
@@ -192,7 +199,7 @@ special([74], 'quote', mood='dread', clip=364,
         attrib='Ransom note, 26 December 1996', attrib_at='end-2')
 special([77], 'stat', img=17, mood='tension', items=[
     dict(value=118000, fmt='${:,.0f}', label='Ransom demand', at=0.3, color='red', size=100),
-    dict(value=118117, fmt='${:,.0f}', label="John Ramsey's bonus the year before (as reported)", at='@bonus', color='amber', size=100)])
+    dict(value=118117, fmt='${:,.0f}', label='His bonus (reported)', at='@bonus', color='amber', size=100)])
 special([82, 83, 84], 'board', head='The note', title='Who wrote it?', question='EXPERTS DID NOT AGREE', mood='tension',
         items=[dict(tag='COLORADO BUREAU OF INVESTIGATION', text='"Indications" Patsy Ramsey may have written it', note='State investigators'),
                dict(tag='OTHER EXAMINERS', text='Could not reach that conclusion', note='Several said she did not'),
@@ -324,8 +331,8 @@ special([279, 280, 281, 282], 'board', head='December 2026', title='The legal re
                dict(tag='BURKE RAMSEY', text='"Not a suspect," 1999', stamp='NEVER CHARGED', stamp_at='p281+1', stamp_color='white'),
                dict(tag='JOHN MARK KARR', text='Excluded by DNA', stamp='NEVER CHARGED', stamp_at='p282+1', stamp_color='white')])
 special([286], 'photo', img=0, kb=dict(z0=1.04, z1=1.12), chip='BOULDER POLICE DEPARTMENT · TIPS', mood='sad',
-        ann=[dict(type='label', xy=(0.06, 0.76), text='Boulder Police tip line', at=0.4, color='white', size=34),
-             dict(type='label', xy=(0.06, 0.83), text='303-441-1974', at=0.9, color='amber', size=48)])
+        ann=[dict(type='label', xy=(0.06, 0.76), text='Boulder Police Department', at=0.4, color='white', size=34),
+             dict(type='label', xy=(0.06, 0.83), text='Still taking tips', at=0.9, color='amber', size=44)])
 special([292], 'photo', img=901, kb=dict(z0=1.05, z1=1.22, c0=(0.5, 0.5), c1=(0.5, 0.4)), chip='MARIETTA, GEORGIA', mood='sad')
 
 # -------------------------------------------------------------------------------------------------------------------------
@@ -354,7 +361,9 @@ S = []
 for s0 in AUTO:
   for s in split(dict(s0)):
     if s.pop('_sp', False):
-        s.setdefault('pgap', PGAP); S.append(s); continue
+        s.setdefault('pgap', PGAP); s.setdefault('tail', TAIL)
+        if s.get('clip') is not None: s['start'] = fit(s['clip'], s.get('start', 0))
+        S.append(s); continue
     if s['vis'] == 'stat':                      # automatic date-number stats -> pictures
         s = dict(paras=s['paras'], vis='photo', mood=s.get('mood'), chip='', kb=dict(z0=1.05, z1=1.18, c0=(0.5, 0.5), c1=(0.52, 0.47)))
     if s['vis'] in ('photo', 'clip') and s['paras']:
@@ -373,17 +382,29 @@ for s0 in AUTO:
                 else:
                     s.pop('seq', None)
             s['chip'] = ''
-    if s['vis'] == 'quote' and s.get('img') is not None and s['img'] not in have:
+    if s.get('img') in PORTRAIT:
+        s['img'] = pick(s['paras'] or [0], 1)[0]
+    if s.get('seq'):
+        s['seq'] = [(t, i) for t, i in s['seq'] if i not in PORTRAIT] or [(0, s['img'])]
+    if s.get('clip') in BANNED_CLIPS:
+        s['clip'] = 379
+    if s['vis'] == 'quote' and s.get('img') is not None:      # a backdrop that fits this line, not the plan's guess
         s['img'] = pick(s['paras'] or [0], 1)[0]
     if s['vis'] == 'title':
         s['img'] = 0
     if s['vis'] == 'breath':        # only footage we checked: snow, winter, lights, night
-        ok = [442, 364, 359, 451, 377, 379, 370, 435]
+        ok = [442, 364, 359, 451, 379, 370, 435]
         s['shots'] = [dict(sh, clip=ok[(k + len(S)) % len(ok)]) if sh.get('clip') is not None and sh['clip'] not in ok else sh
                       for k, sh in enumerate(s['shots'])]
-        s['shots'] = [sh if sh.get('clip') is not None or sh.get('img') in have else dict(img=FLAT[len(S) % len(FLAT)])
+        s['shots'] = [sh if sh.get('clip') is not None or (sh.get('img') in have and sh.get('img') not in PORTRAIT)
+                      else dict(img=FLAT[len(S) % len(FLAT)])
                       for sh in s['shots']]
-    s.setdefault('pgap', PGAP)
+    if s.get('clip') is not None:
+        s['start'] = fit(s['clip'], s.get('start', 0))
+    for sh in s.get('shots') or []:
+        if sh.get('clip') is not None:
+            sh['start'] = fit(sh['clip'], sh.get('start', 0))
+    s.setdefault('pgap', PGAP); s.setdefault('tail', TAIL)
     S.append(s)
 for p, d in sorted(SPECIAL.items()):
     raise SystemExit(f'special at p{p} not placed')

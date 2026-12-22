@@ -254,6 +254,7 @@ Smit also pointed to small marks on her skin. He believed they had been made by 
 
 The window, the marks, the pineapple, the note. Almost every piece of evidence in that house could be read two ways. And for thirty years, almost every piece has been.
 
+<!-- pause=4 -->
 Two theories, from the same house, and the same evidence. One said the killer came in from outside. The other said the killer never had to.
 
 And the investigators holding those theories were no longer working together. The police and the District Attorney's office barely trusted each other.
@@ -288,6 +289,7 @@ On October 13th, 1999, Alex Hunter stepped out to face the cameras in Boulder.
 <!-- pause=3 -->
 He said the grand jury's work was finished. He said he and his prosecutors did not believe they had enough evidence to charge anyone with the crime.
 
+<!-- pause=4 -->
 No indictment was announced. The grand jury was dismissed. Its records were sealed.
 
 That same year, prosecutors had said publicly that Burke Ramsey was not a suspect.
@@ -344,6 +346,7 @@ The professor passed the emails to investigators. Mary Lacy's office tracked the
 
 He was flown back to Colorado, in business class, in front of the world's cameras. For a few days, it looked as if the case was over.
 
+<!-- pause=4 -->
 It was not. His story did not fit the facts. Nothing placed him in Boulder that Christmas. And his DNA did not match the DNA from the stain.
 
 On August 28th, 2006, prosecutors announced they would not charge him. He has never been charged in this case. His confession was false.
@@ -354,7 +357,7 @@ Critics asked why her office had arrested him before testing his DNA. Lacy said 
 
 False confessions are more common than most people think. Some people confess to crimes they did not commit because they want attention, or because they have come to believe it themselves.
 
-That is why investigators test a confession against details only the killer could know. Karr's confession did not pass that test.
+That is why investigators test a confession against details only the killer could know. His confession did not pass that test.
 
 ## 2008: THE LETTER
 <!-- mood=hope stakes=7 -->
@@ -375,6 +378,7 @@ On July 9th, 2008, she wrote a letter to John Ramsey.
 
 She apologised to him. And she said the family should be treated as victims of the crime, and nothing else.
 
+<!-- pause=4 -->
 For John Ramsey, it was the first official word in twelve years that said what he had been saying since the first morning. His wife had not lived to hear it.
 
 <!-- pause=3 -->
@@ -467,6 +471,7 @@ Think of it as a phone number with half the digits missing. It can rule people o
 
 And the man in the Ramsey sample was not in any police database. For fifteen years, the national database searched his profile, and found nothing.
 
+<!-- pause=4 -->
 Then, in April 2018, police in California arrested a former police officer named Joseph James DeAngelo.
 
 For more than forty years, an unknown man had committed a series of murders and assaults across California. He became known as the Golden State Killer. Police had his DNA, but no name.
@@ -530,6 +535,7 @@ But not everyone was so sure. The former Denver District Attorney Mitch Morrisse
 
 And there was a deeper problem. After thirty years of testing, what was left of the evidence was small. Every new test uses some of it up. If it is used now, with the wrong method, there may be nothing left for the right one.
 
+<!-- pause=4 -->
 The question was no longer just who killed JonBenét. It was when to spend the last of the evidence that might say so.
 
 In December 2025, police said they had gathered new evidence and carried out new interviews, some of them with people they had spoken to before. They did not say what the evidence was.
@@ -561,7 +567,7 @@ Labs now have tools that did not exist even ten years ago. Software can tease ap
 
 Whether those tools can work on a few cells, mixed with a child's blood, and kept in a bag for thirty years, is exactly what Boulder is waiting to find out.
 
-Dougherty said something else, too: that in an unsolved case, he would not have cleared anyone the way his predecessor did in 2008.
+The District Attorney said something else, too: that in an unsolved case, he would not have cleared anyone the way his predecessor did in 2008.
 
 "Whether it is DNA or other evidence, more is needed to solve this murder," Dougherty said.
 

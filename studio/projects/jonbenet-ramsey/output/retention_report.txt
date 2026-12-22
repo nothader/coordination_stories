@@ -7,14 +7,13 @@
 [WARN] CLIMB plateaus at "The Secret Vote" (stakes 7): same tension as the beat before
 [WARN] CLIMB plateaus at "Trial By Television" (stakes 7): same tension as the beat before
 [WARN] CLIMB plateaus at "The Review" (stakes 8): same tension as the beat before
-[WARN] Pacing plateau: 152s at one intensity, ending at 4.0 min. Vary the beat.
-[WARN] Pacing plateau: 156s at one intensity, ending at 7.5 min. Vary the beat.
-[WARN] Pacing plateau: 159s at one intensity, ending at 10.2 min. Vary the beat.
-[WARN] Pacing plateau: 153s at one intensity, ending at 12.9 min. Vary the beat.
-[WARN] Pacing plateau: 164s at one intensity, ending at 15.7 min. Vary the beat.
-[WARN] Pacing plateau: 151s at one intensity, ending at 19.9 min. Vary the beat.
-[WARN] Pacing plateau: 151s at one intensity, ending at 22.6 min. Vary the beat.
-[WARN] Pacing plateau: 167s at one intensity, ending at 27.0 min. Vary the beat.
-[WARN] Pacing plateau: 170s at one intensity, ending at 36.1 min. Vary the beat.
-[OK] TURN at 37.2 min (85% of runtime)
-[OK] LAND: 3.0s after the final line
+[WARN] Pacing plateau: 164s at one intensity, ending at 4.3 min. Vary the beat.
+[WARN] Pacing plateau: 156s at one intensity, ending at 8.0 min. Vary the beat.
+[WARN] Pacing plateau: 189s at one intensity, ending at 11.1 min. Vary the beat.
+[WARN] Pacing plateau: 156s at one intensity, ending at 16.9 min. Vary the beat.
+[WARN] Pacing plateau: 164s at one intensity, ending at 19.7 min. Vary the beat.
+[WARN] Pacing plateau: 155s at one intensity, ending at 22.2 min. Vary the beat.
+[WARN] Pacing plateau: 163s at one intensity, ending at 30.8 min. Vary the beat.
+[WARN] Pacing plateau: 166s at one intensity, ending at 41.7 min. Vary the beat.
+[OK] TURN at 43.7 min (86% of runtime)
+[OK] LAND: 1.4s after the final line

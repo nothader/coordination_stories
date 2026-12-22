@@ -218,7 +218,7 @@ def r_floorplan(ctx, t):
             d.arc([x - w, y - w, x + w, y + w], 0, 90, fill=rgba(DIM, da), width=2)
             d.line([(x, y), (x + w, y)], fill=rgba(DIM, da), width=3)
     for pth in s.get('paths', []):
-        t0, t1 = ctx.T(pth.get('at', 1.0)), ctx.T(pth.get('until', pth.get('at', 1.0) + 3))
+        t0 = ctx.T(pth.get('at', 1.0)); t1 = ctx.T(pth['until']) if 'until' in pth else t0 + 3
         p = ease_in_out_sine(prog(t, t0, max(t1 - t0, 0.01)))
         if p <= 0: continue
         col = COL[pth.get('color', 'red')]
