@@ -23,10 +23,13 @@ API = 'https://commons.wikimedia.org/w/api.php?'
 FREE = re.compile(r'^(cc0|public domain|pd|cc by(-sa)?( \d\.\d)?|cc-by(-sa)?|attribution|no restrictions)', re.I)
 
 
-def api(**p):
+WP_API = 'https://en.wikipedia.org/w/api.php?'
+
+
+def api(_host=None, **p):
     p.update(format='json')
     for n in range(6):
-        r = subprocess.run(['curl', '-s', '-A', UA, '-w', '\n%{http_code}', API + urllib.parse.urlencode(p)], capture_output=True, text=True)
+        r = subprocess.run(['curl', '-s', '-A', UA, '-w', '\n%{http_code}', (_host or API) + urllib.parse.urlencode(p)], capture_output=True, text=True)
         body, _, code = r.stdout.rpartition('\n')
         if code == '200':
             return json.loads(body)
@@ -61,7 +64,11 @@ def search(a):
     L = json.load(open(lst)) if os.path.exists(lst) else []
     seen = {x['title'] for x in L}
     props = dict(prop='imageinfo', iiprop='url|size|extmetadata', iiextmetadatafilter='LicenseShortName|Artist|ImageDescription')
-    if a.cat:
+    if getattr(a, 'article', None):
+        # the images used in an English Wikipedia article: served by en.wikipedia.org's API (it reads Commons
+        # file metadata too), for when commons.wikimedia.org returns 429 to this IP
+        d = api(_host=WP_API, action='query', generator='images', titles=a.article, gimlimit=a.limit, **props)
+    elif a.cat:
         cat = a.cat if a.cat.startswith('Category:') else 'Category:' + a.cat
         d = api(action='query', generator='categorymembers', gcmtitle=cat, gcmtype='file', gcmlimit=a.limit, **props)
     else:
@@ -195,6 +202,7 @@ def show(a):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
     s = sp.add_parser('search'); s.add_argument('project'); s.add_argument('--cat'); s.add_argument('--query')
+    s.add_argument('--article', help='English Wikipedia article title: take the images it uses (works when Commons returns 429)')
     s.add_argument('--group', default='misc'); s.add_argument('--limit', type=int, default=40); s.add_argument('--min-width', type=int, default=1000)
     s.set_defaults(fn=search)
     f = sp.add_parser('fetch'); f.add_argument('project'); f.add_argument('--ids'); f.add_argument('--width', type=int, default=3840)
@@ -206,6 +214,6 @@ if __name__ == '__main__':
     r = sp.add_parser('relay-upload'); r.add_argument('project'); r.set_defaults(fn=relay_upload)
     l = sp.add_parser('list'); l.add_argument('project'); l.set_defaults(fn=show)
     a = ap.parse_args()
-    if a.cmd == 'search' and not (a.cat or a.query):
-        ap.error('search needs --cat or --query')
+    if a.cmd == 'search' and not (a.cat or a.query or a.article):
+        ap.error("search needs --cat, --query or --article")
     a.fn(a)

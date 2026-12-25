@@ -1,0 +1,258 @@
+{
+ "13": {
+  "file": "assets/clips/013.mp4",
+  "group": "open",
+  "title": "Crack in the Ground",
+  "artist": "Bureau of Land Management Oregon and Washington",
+  "lic": "CC BY 2.0",
+  "page": "https://archive.org/details/Flickr-33864703245",
+  "short": "Bureau of Land Management Oregon and Washington / CC BY 2.0 (Internet Archive)",
+  "w": 640,
+  "h": 360,
+  "dur": 11.4,
+  "excerpt": [
+   0.0,
+   15.0
+  ]
+ },
+ "14": {
+  "file": "assets/clips/014.mp4",
+  "group": "open",
+  "title": "Molalla River in autumn",
+  "artist": "Bureau of Land Management Oregon and Washington",
+  "lic": "CC BY 2.0",
+  "page": "https://archive.org/details/Flickr-44509068304",
+  "short": "Bureau of Land Management Oregon and Washington / CC BY 2.0 (Internet Archive)",
+  "w": 1920,
+  "h": 1080,
+  "dur": 8.97,
+  "excerpt": [
+   0.0,
+   15.0
+  ]
+ },
+ "19": {
+  "file": "assets/clips/019.mp4",
+  "group": "open",
+  "title": "Molalla River in autumn",
+  "artist": "Bureau of Land Management Oregon and Washington",
+  "lic": "CC BY 2.0",
+  "page": "https://archive.org/details/Flickr-44506755054",
+  "short": "Bureau of Land Management Oregon and Washington / CC BY 2.0 (Internet Archive)",
+  "w": 1920,
+  "h": 1080,
+  "dur": 15.02,
+  "excerpt": [
+   0.0,
+   15.0
+  ]
+ },
+ "21": {
+  "file": "assets/clips/021.mp4",
+  "group": "open",
+  "title": "The Pacific Crest Trail (PCT) in southern Oregon",
+  "artist": "Bureau of Land Management Oregon and Washington",
+  "lic": "CC BY 2.0",
+  "page": "https://archive.org/details/Flickr-23146339253",
+  "short": "Bureau of Land Management Oregon and Washington / CC BY 2.0 (Internet Archive)",
+  "w": 640,
+  "h": 360,
+  "dur": 7.66,
+  "excerpt": [
+   5.0,
+   15.0
+  ]
+ },
+ "99": {
+  "file": "assets/clips/099.mp4",
+  "group": "bennington",
+  "title": "Gallagher's Canyon in Winter",
+  "artist": "Internet Archive",
+  "lic": "CC0 1.0",
+  "page": "https://archive.org/details/AerialViewOfTheForestsOfGallaghersCanyonCoveredInFreshPowder",
+  "short": "Internet Archive / CC0 1.0 (Internet Archive)",
+  "w": 1920,
+  "h": 1080,
+  "dur": 15.02,
+  "excerpt": [
+   0.0,
+   15.0
+  ]
+ },
+ "100": {
+  "file": "assets/clips/100.mp4",
+  "group": "bennington",
+  "title": "Aerial sweep through woodlands recovering from the 2003 wildfire in the Okanagan Highlands in Winter, off of Gillard Forest Service Road",
+  "artist": "Internet Archive",
+  "lic": "CC0 1.0",
+  "page": "https://archive.org/details/GillardForestServiceRoad",
+  "short": "Internet Archive / CC0 1.0 (Internet Archive)",
+  "w": 1920,
+  "h": 1080,
+  "dur": 15.02,
+  "excerpt": [
+   0.0,
+   15.0
+  ]
+ },
+ "103": {
+  "file": "assets/clips/103.mp4",
+  "group": "bennington",
+  "title": "Snowy Branches",
+  "artist": "Don Whitaker",
+  "lic": "CC BY 3.0",
+  "page": "https://archive.org/details/SnowyBranches",
+  "short": "Don Whitaker / CC BY 3.0 (Internet Archive)",
+  "w": 1280,
+  "h": 720,
+  "dur": 15.0,
+  "excerpt": [
+   0.0,
+   15.0
+  ]
+ },
+ "106": {
+  "file": "assets/clips/106.mp4",
+  "group": "bennington",
+  "title": "Chewaucan River Canyon",
+  "artist": "Bureau of Land Management Oregon and Washington",
+  "lic": "CC BY 2.0",
+  "page": "https://archive.org/details/Flickr-33157673722",
+  "short": "Bureau of Land Management Oregon and Washington / CC BY 2.0 (Internet Archive)",
+  "w": 640,
+  "h": 360,
+  "dur": 15.01,
+  "excerpt": [
+   0.0,
+   15.0
+  ]
+ },
+ "115": {
+  "file": "assets/clips/115.mp4",
+  "group": "bennington",
+  "title": "Aerial View of Kelowna Mountain Forests in Early Winter 15 Years after the fire",
+  "artist": "Internet Archive",
+  "lic": "CC0 1.0",
+  "page": "https://archive.org/details/postfire15years",
+  "short": "Internet Archive / CC0 1.0 (Internet Archive)",
+  "w": 1920,
+  "h": 1080,
+  "dur": 15.02,
+  "excerpt": [
+   0.0,
+   15.0
+  ]
+ },
+ "116": {
+  "file": "assets/clips/116.mp4",
+  "group": "bennington",
+  "title": "Emmons-Winthrop Glacier time lapse from Camp Schurman (Mount Rainier National Park, NPS video)",
+  "artist": "NPS/Scott Beason",
+  "lic": "Public domain",
+  "page": "https://archive.org/details/nps-video-mora-emmons-winthrop-glacier-time-lapse-from-camp-schurman",
+  "short": "NPS/Scott Beason / Public domain (Internet Archive)",
+  "w": 1280,
+  "h": 720,
+  "dur": 1.4,
+  "excerpt": [
+   5.0,
+   15.0
+  ]
+ },
+ "75": {
+  "file": "assets/clips/075.mp4",
+  "group": "alaska",
+  "title": "Muldrow Surge Time-lapse (July 1 to 25, 2021) (Denali National Park & Preserve, NPS video)",
+  "artist": "NPS Video / Chad Hults and Matt Harrington",
+  "lic": "Public domain",
+  "page": "https://archive.org/details/nps-video-dena-muldrow-surge-time-lapse-july-1-to-25-2021",
+  "short": "NPS Video / Chad Hults and Matt Harrington / Public domain (Internet Archive)",
+  "w": 1920,
+  "h": 1080,
+  "dur": 10.0,
+  "excerpt": [
+   5.0,
+   15.0
+  ]
+ },
+ "71": {
+  "file": "assets/clips/071.mp4",
+  "group": "alaska",
+  "title": "Rough Seas - NOAA Ocean Exploration",
+  "artist": "United States. National Oceanic and Atmospheric Administration. Ocean Exploration",
+  "lic": "Public domain",
+  "page": "https://archive.org/details/noaa-oe-video-okeanos-explorations-seascape-alaska-ex2304-gallery-media-dive03-rough-seas",
+  "short": "United States. National Oceanic and Atmospheric Administration. Ocean Exploration / Public",
+  "w": 1280,
+  "h": 720,
+  "dur": 12.83,
+  "excerpt": [
+   5.0,
+   15.0
+  ]
+ },
+ "140": {
+  "file": "assets/clips/140.mp4",
+  "group": "highway",
+  "title": "forces of nature.. thunderstorm.. lightning..",
+  "artist": "https://www.flickr.com/photos/iwona_kellie/",
+  "lic": "CC BY 2.0",
+  "page": "https://archive.org/details/Flickr-3774609011",
+  "short": "https://www.flickr.com/photos/iwona_kellie/ / CC BY 2.0 (Internet Archive)",
+  "w": 640,
+  "h": 480,
+  "dur": 15.0,
+  "excerpt": [
+   20.0,
+   15.0
+  ]
+ },
+ "147": {
+  "file": "assets/clips/147.mp4",
+  "group": "highway",
+  "title": "Driving On The Highway, 1951",
+  "artist": "Ford Motor Company",
+  "lic": "Public domain",
+  "page": "https://archive.org/details/DrivingOnTheHighway",
+  "short": "Ford Motor Company / Public domain (Internet Archive)",
+  "w": 640,
+  "h": 360,
+  "dur": 15.02,
+  "excerpt": [
+   60.0,
+   15.0
+  ]
+ },
+ "74": {
+  "file": "assets/clips/074.mp4",
+  "group": "alaska",
+  "title": "Hiking in the Backcountry (Denali National Park & Preserve, NPS video)",
+  "artist": "NPS Video / Erin Finicane",
+  "lic": "Public domain",
+  "page": "https://archive.org/details/nps-video-dena-hiking-in-the-backcountry",
+  "short": "NPS Video / Erin Finicane / Public domain (Internet Archive)",
+  "w": 1280,
+  "h": 720,
+  "dur": 12.0,
+  "excerpt": [
+   30.0,
+   12.0
+  ]
+ },
+ "110": {
+  "file": "assets/clips/110.mp4",
+  "group": "bennington",
+  "title": "Chewaucan River Canyon",
+  "artist": "Bureau of Land Management Oregon and Washington",
+  "lic": "CC BY 2.0",
+  "page": "https://archive.org/details/Flickr-32498653913",
+  "short": "Bureau of Land Management Oregon and Washington / CC BY 2.0 (Internet Archive)",
+  "w": 640,
+  "h": 360,
+  "dur": 15.01,
+  "excerpt": [
+   0.0,
+   15.0
+  ]
+ }
+}

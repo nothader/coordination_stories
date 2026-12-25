@@ -1,0 +1,213 @@
+{
+ "title": "5 Places People Keep Vanishing From",
+ "subtitle": "Vermont · British Columbia · Alaska · Arizona · Tennessee",
+ "slug": "vanishing-places",
+ "minutes": 30.0,
+ "style": "truecrime",
+ "description": "Five places across North America where people walked into the woods, the desert, the clouds or onto a highway and never came back: the Bennington Triangle, the Superstition Mountains, the 1972 Boggs–Begich flight over Alaska, Great Smoky Mountains National Park, and British Columbia's Highway of Tears.",
+ "created": "2026-12-25T11:35:09",
+ "look": "arctic",
+ "structure": "investigation",
+ "sources": [
+  "Wikipedia: Bennington Triangle; Disappearance of Paula Jean Welden (and the 1946–1951 newspaper sources cited there)",
+  "Wikipedia: Lost Dutchman's Gold Mine; Superstition Mountains",
+  "Deseret News / KSL (Jan 2011) on the three Utah hikers; CBS Colorado / Westword (2012) on Jesse Capen",
+  "Wikipedia: Hale Boggs; Nick Begich Sr.; NTSB report NTSB-AAR-73-1",
+  "Wikipedia: Disappearance of Dennis Martin; Great Smoky Mountains National Park",
+  "Charley Project, Doe Network, WBIR, NCMEC on Trenny Gibson (1976) and Thelma Pauline Melton (1981)",
+  "Wikipedia: Highway of Tears; Bobby Jack Fowler (RCMP announcement, 25 Sept 2012)",
+  "World Population Review / Statista on missing-person rates by US state"
+ ],
+ "credits": [
+  "Photos: Wikimedia Commons contributors (CC BY / CC BY-SA, public domain), see CREDITS.txt",
+  "Footage: Internet Archive (BLM Oregon CC BY 2.0, NPS and NOAA public domain, CC0 contributors)",
+  "Narration: channel narrator"
+ ],
+ "style_overrides": {
+  "palette": {
+   "BG": [
+    14,
+    18,
+    22
+   ],
+   "PANEL": [
+    24,
+    30,
+    36
+   ],
+   "INK": [
+    238,
+    242,
+    245
+   ],
+   "DIM": [
+    140,
+    152,
+    162
+   ],
+   "FAINT": [
+    64,
+    74,
+    84
+   ],
+   "RED": [
+    255,
+    122,
+    40
+   ],
+   "AMBER": [
+    255,
+    190,
+    80
+   ],
+   "CYAN": [
+    150,
+    210,
+    235
+   ],
+   "SEA": [
+    16,
+    26,
+    34
+   ],
+   "LAND": [
+    46,
+    54,
+    60
+   ],
+   "LAND_EDGE": [
+    120,
+    134,
+    144
+   ]
+  },
+  "fonts": {
+   "sans": "Inter-",
+   "mono": "JetBrainsMono",
+   "display": "InterDisplay"
+  },
+  "bg": {
+   "pattern": "lines",
+   "step": 90,
+   "alpha": 8,
+   "glow": [
+    110,
+    140,
+    170
+   ],
+   "glow_alpha": 35
+  },
+  "chapter": "rule",
+  "grain": 4.0,
+  "vignette": 0.45,
+  "photo": {
+   "sat": 0.5,
+   "dark": 0.9,
+   "contrast": 1.05,
+   "tint": [
+    0.94,
+    1.0,
+    1.07
+   ]
+  },
+  "music": {
+   "transpose": 3,
+   "bar": 10.0,
+   "bright": 0.85
+  },
+  "voice": "en-GB-ThomasNeural",
+  "rate": "-6%"
+ },
+ "thumbnails": [
+  {
+   "source": "assets/img/926.jpg",
+   "lines": [
+    "THEY NEVER",
+    "*CAME BACK*"
+   ],
+   "align": "left",
+   "valign": "bottom",
+   "text_color": "white",
+   "glow": true,
+   "chip": "5 PLACES · NORTH AMERICA · 1945–2026",
+   "dim": 0.5,
+   "photos": [
+    {
+     "source": "assets/img/919.jpg",
+     "crop": [
+      830,
+      330,
+      1930,
+      1430
+     ],
+     "xy": [
+      860,
+      70
+     ],
+     "w": 360,
+     "angle": 4,
+     "pin": true,
+     "caption": "HALE BOGGS · LOST 1972"
+    }
+   ]
+  },
+  {
+   "source": "assets/img/907.jpg",
+   "lines": [
+    "THEY NEVER",
+    "*CAME BACK*"
+   ],
+   "align": "left",
+   "valign": "top",
+   "text_color": "yellow",
+   "glow": true,
+   "chip": "SUPERSTITION MOUNTAINS · ARIZONA",
+   "dim": 0.55,
+   "ring": [
+    868,
+    262,
+    100
+   ]
+  }
+ ],
+ "title_options": [
+  "5 Places People Keep Vanishing From",
+  "They Walked Into the Woods and Never Came Back: 5 Places",
+  "The Congressman Who Vanished Over Alaska, and 4 Other Places People Disappear",
+  "5 Places Where Searchers Found NOTHING",
+  "Where Did They Go? 5 Places People Keep Disappearing"
+ ],
+ "tags": [
+  "places people vanish",
+  "Bennington Triangle",
+  "Paula Jean Welden",
+  "Glastenbury Mountain",
+  "Superstition Mountains",
+  "Lost Dutchman Mine",
+  "Adolph Ruth",
+  "Hale Boggs",
+  "Nick Begich",
+  "Alaska Triangle",
+  "1972 Alaska plane disappearance",
+  "Great Smoky Mountains disappearances",
+  "Dennis Martin",
+  "Trenny Gibson",
+  "Polly Melton",
+  "Highway of Tears",
+  "Highway 16 British Columbia",
+  "Bobby Jack Fowler",
+  "Project E-Pana",
+  "missing persons",
+  "unsolved disappearances",
+  "unsolved mysteries",
+  "true crime",
+  "cold case",
+  "true crime documentary",
+  "documentary"
+ ],
+ "hashtags": [
+  "#TrueCrime",
+  "#Unsolved",
+  "#MissingPersons"
+ ]
+}
