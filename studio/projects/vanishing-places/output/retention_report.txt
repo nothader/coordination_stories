@@ -1,0 +1,6 @@
+[OK] BREAK lands at 0.5s
+       CLIMB: Bennington, Vermon(2) > The Superstition M(4) > The Alaska Triangl(5) > The Great Smoky Mo(7) > The Highway Of Tea(9) > What The Open Case(8)
+[WARN] Pacing plateau: 157s at one intensity, ending at 21.0 min. Vary the beat.
+[WARN] Pacing plateau: 155s at one intensity, ending at 23.6 min. Vary the beat.
+[OK] TURN at 23.6 min (79% of runtime)
+[OK] LAND: 3.0s after the final line

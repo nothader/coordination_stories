@@ -53,6 +53,9 @@ def r_board(ctx, t):
             sz = 34
             sx, sy = cx + cw - 40, cy + 40
             tw = font(sz, 'Bold', True).getlength(it['stamp']) + 30
+            tagw = font(24, 'Bold', True).getlength(it.get('tag', '').upper()) + 4 * len(it.get('tag', ''))
+            if 34 + tagw + 20 > cw - 40 - tw:  # stamp would cover the tag: drop it to the bottom-right corner
+                sy = cy + ch - 44
             d.rectangle([sx - tw, sy - 26, sx, sy + 26], outline=rgba(COL[it.get('stamp_color', 'red')], sa), width=4)
             draw_text(L, (sx - tw / 2, sy), it['stamp'], size=sz, weight='Bold', color=COL[it.get('stamp_color', 'red')],
                       alpha=sa, anchor='mm', mono=True)

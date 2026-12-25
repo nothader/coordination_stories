@@ -113,7 +113,7 @@ def footage(ps):
         if chs and ck not in chs:
             continue
         if re.search(rx, t):
-            c = [i for i in ids if i in clips]
+            c = [i for i in ids if i in clips and cuse[i] < 2]
             if c:
                 i = min(c, key=lambda i: cuse[i]); cuse[i] += 1
                 return i, chip
@@ -145,12 +145,12 @@ special(['December 1st, 1946.'], 'clip', clip=99, start=0.0, speed=0.75, loop=Tr
         ann=[dict(type='label', xy=(0.06, 0.78), text='18 · a red parka', at='@red', color='red', size=44),
              dict(type='label', xy=(0.06, 0.86), text='Asked how far the trail goes', at='@asks', color='white', size=32)],
         amb='wind')
-special(['Nobody ever sees her again.'], 'stat', clip=103, mood='dread', items=[
+special(['Nobody ever sees her again.'], 'stat', img=933, mood='dread', items=[
     dict(value=0, fmt='{:.0f}', label='Traces ever found', at='@trace', color='red', size=130)])
 special(['She is not the only one.'], 'map', mood='tension', chip='FIVE PLACES · NORTH AMERICA',
-        view=[(0, -110.0, 47.0, 60.0), ('end', -108.0, 46.0, 56.0)],
+        view=[(0, -111.5, 48.0, 100.0), ('end', -111.0, 47.5, 94.0)],
         markers=[dict(lon=ll[0], lat=ll[1], label=n, at=f'f{0.12 + k * 0.16:.2f}', color='red' if k == 4 else 'white',
-                      side='l' if k in (2, 4) else 'r') for k, (ll, n) in enumerate(FIVE)])
+                      side='l' if k in (0, 3) else 'r') for k, (ll, n) in enumerate(FIVE)])
 
 # ---- place one ----------------------------------------------------------------------------------------------------
 special(['She took no bag.'], 'stat', img=906, mood='calm', items=[
@@ -275,7 +275,7 @@ special(['Federal investigators later found'], 'board', head='NTSB · 1973', tit
                dict(tag='SIGNALS', text='None ever heard from the plane')])
 special(['By then, Alaskan voters'], 'stat', img=927, mood='sad', items=[
     dict(value=56, fmt='{:.0f}%+', label='Begich\'s vote · missing for three weeks', at='@fifty', color='amber', size=120)])
-special(["Hale Boggs's wife, Lindy"], 'photo', img=920, kb=dict(z0=1.02, z1=1.08), chip='LINDY BOGGS · U.S. HOUSE PORTRAIT', mood='sad',
+special(["Hale Boggs's wife, Lindy"], 'photo', img=920, kb=dict(z0=1.02, z1=1.08, c0=(0.5, 0.2), c1=(0.5, 0.24)), chip='LINDY BOGGS · U.S. HOUSE PORTRAIT', mood='sad',
         ann=[dict(type='label', xy=(0.06, 0.82), text='Held the seat 18 years', at='@eighteen', color='white', size=34)])
 special(['So the third card goes up.'], 'board', head='The board', title='Place three', question='WHERE DID THEY GO?',
         mood='dread', items=board(3, '@third'))
@@ -286,8 +286,8 @@ special(['Great Smoky Mountains National Park sits'], 'stat', img=934, mood='ten
 special(['On June 14th, 1969'], 'map', mood='dread', chip='GREAT SMOKY MOUNTAINS · LOCATIONS APPROXIMATE',
         view=[(0, -83.65, 35.6, 0.75), ('end', -83.58, 35.56, 0.6)],
         markers=[dict(lon=SPENCE[0], lat=SPENCE[1], label='Spence Field · 1969', at='@Spence', color='red', side='l'),
-                 dict(lon=ANDREWS[0], lat=ANDREWS[1], label='Andrews Bald · 1976', at=0.6, color='dim'),
-                 dict(lon=DEEP[0], lat=DEEP[1], label='Deep Creek · 1981', at=0.8, color='dim')],
+                 dict(lon=ANDREWS[0], lat=ANDREWS[1], label='Andrews Bald · 1976', at=0.6, color='white'),
+                 dict(lon=DEEP[0], lat=DEEP[1], label='Deep Creek · 1981', at=0.8, color='white')],
         places=[(-83.5, 35.75, 'TENNESSEE', 0.3, 22), (-83.45, 35.42, 'NORTH CAROLINA', 0.3, 22)])
 special(['His father waited about five minutes.'], 'clock', time='16:35', label='Spence Field · about five minutes', mood='dread',
         show_sec=False, sfx=[(0.2, 'tick', 0.5)])
@@ -309,8 +309,8 @@ special(['The fourth card goes on the board.'], 'board', head='The board', title
 special(['Highway 16 runs'], 'map', mood='dread', chip='HIGHWAY 16 · PRINCE GEORGE TO PRINCE RUPERT',
         view=[(0, -126.5, 54.3, 7.5), ('end', -126.5, 54.4, 6.8)],
         markers=[dict(lon=PG[0], lat=PG[1], label='Prince George', at=0.3, color='white'),
-                 dict(lon=SMI[0], lat=SMI[1], label='Smithers', at=0.6, color='dim'),
-                 dict(lon=TER[0], lat=TER[1], label='Terrace', at=0.7, color='dim', side='l'),
+                 dict(lon=SMI[0], lat=SMI[1], label='Smithers', at=0.6, color='white'),
+                 dict(lon=TER[0], lat=TER[1], label='Terrace', at=0.7, color='white', side='l'),
                  dict(lon=PR[0], lat=PR[1], label='Prince Rupert', at='@Rupert', color='white', side='l')],
         routes=[dict(pts=[PG, VAN, BURNS, SMI, TER, PR], color='red', at='@runs', until='end-1', car=True,
                      label='719 km')])
@@ -344,8 +344,8 @@ special(['So here, at last, the question has an answer.'], 'clip', clip=140, sta
 special(['Bennington. The Superstitions. Alaska.'], 'board', head='The board', title='Five places', question='WHERE DID THEY GO?',
         mood='sad', items=board(5, '@Highway'))
 special(['There is no curse here'], 'map', mood='sad', chip='FIVE PLACES · NORTH AMERICA',
-        view=[(0, -108.0, 46.0, 56.0), ('end', -106.0, 45.5, 54.0)],
-        markers=[dict(lon=ll[0], lat=ll[1], label=n, at=0.2, color='white', side='l' if k in (2, 4) else 'r')
+        view=[(0, -111.0, 47.5, 94.0), ('end', -111.5, 48.0, 100.0)],
+        markers=[dict(lon=ll[0], lat=ll[1], label=n, at=0.2, color='white', side='l' if k in (0, 3) else 'r')
                  for k, (ll, n) in enumerate(FIVE)])
 special(['And in 2006, more than five hundred'], 'stat', img=940, mood='hope', items=[
     dict(value=500, fmt='{:.0f}+', label='People at the 2006 symposium', at='@five', color=W, size=100),
@@ -388,6 +388,8 @@ for s0 in AUTO:
     for s in split(dict(s0)):
         if s.pop('_sp', False):
             s.setdefault('pgap', PGAP); s.setdefault('tail', TAIL)
+            if s.get('clip') == 140:
+                s['dark'] = 1.9
             if s.get('clip') is not None:
                 s['start'] = fit(s['clip'], s.get('start', 0))
             S.append(s); continue
@@ -419,7 +421,7 @@ for s0 in AUTO:
         if s['vis'] == 'title':
             s['img'] = 926
         if s['vis'] == 'breath':
-            ok = [99, 103, 106, 110, 75, 13, 140, 21]
+            ok = [99, 103, 106, 110, 75, 13, 21]
             s['shots'] = [dict(sh, clip=ok[(k + len(S)) % len(ok)]) if sh.get('clip') is not None and sh['clip'] not in ok else sh
                           for k, sh in enumerate(s['shots'])]
             s['shots'] = [sh if sh.get('clip') is not None or (sh.get('img') in have and sh.get('img') not in PORTRAIT)
@@ -430,6 +432,8 @@ for s0 in AUTO:
         for sh in s.get('shots') or []:
             if sh.get('clip') is not None:
                 sh['start'] = fit(sh['clip'], sh.get('start', 0))
+        if s.get('clip') == 140:
+            s['dark'] = 1.9
         s.setdefault('pgap', PGAP); s.setdefault('tail', TAIL)
         S.append(s)
 for p, d in sorted(SPECIAL.items()):
