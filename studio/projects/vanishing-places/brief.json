@@ -21,7 +21,10 @@
   "credits": [
     "Photos: Wikimedia Commons contributors (CC BY / CC BY-SA, public domain), see CREDITS.txt",
     "Footage: Internet Archive (BLM Oregon CC BY 2.0, NPS and NOAA public domain, CC0 contributors)",
-    "Narration: channel narrator"
+    "Narration: channel narrator",
+    "Thumbnail: Paula Jean Welden, 1946 — public domain (published without notice), via Wikimedia Commons / The Charley Project",
+    "Thumbnail: Nick Begich, 1972 — Robert Musgrave, Carl Albert Center Congressional Collection, CC BY-SA 4.0, via Wikimedia Commons",
+    "Thumbnail: Lindy Boggs — U.S. Congress portrait, public domain, via Wikimedia Commons"
   ],
   "style_overrides": {
     "palette": {
@@ -133,29 +136,29 @@
       "dim": 0.5,
       "photos": [
         {
-          "source": "assets/img/907.jpg",
+          "source": "assets/img/947.jpg",
           "crop": [
-            300,
+            20,
             0,
-            2100,
-            1350
+            340,
+            320
           ],
           "xy": [
             40,
-            90
+            85
           ],
           "w": 250,
-          "angle": -7,
+          "angle": -6,
           "pin": true,
-          "caption": "ARIZONA"
+          "caption": "PAULA WELDEN · 1946"
         },
         {
-          "source": "assets/img/928.jpg",
+          "source": "assets/img/948.jpg",
           "crop": [
-            600,
-            200,
-            3400,
-            2300
+            300,
+            0,
+            1800,
+            1500
           ],
           "xy": [
             320,
@@ -164,7 +167,7 @@
           "w": 240,
           "angle": 3,
           "pin": true,
-          "caption": "TENNESSEE"
+          "caption": "NICK BEGICH · 1972"
         },
         {
           "source": "assets/img/919.jpg",
@@ -184,21 +187,21 @@
           "caption": "HALE BOGGS · LOST 1972"
         },
         {
-          "source": "assets/img/937.jpg",
+          "source": "assets/img/950.jpg",
           "crop": [
-            500,
-            200,
-            3400,
-            2330
+            40,
+            20,
+            318,
+            298
           ],
           "xy": [
-            640,
-            440
+            650,
+            415
           ],
-          "w": 230,
+          "w": 200,
           "angle": -4,
           "pin": true,
-          "caption": "HIGHWAY 16 · B.C."
+          "caption": "HIS WIFE, LINDY"
         }
       ]
     },
