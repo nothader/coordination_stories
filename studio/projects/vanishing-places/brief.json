@@ -133,21 +133,72 @@
       "dim": 0.5,
       "photos": [
         {
-          "source": "assets/img/919.jpg",
+          "source": "assets/img/907.jpg",
           "crop": [
-            830,
-            330,
-            1930,
-            1430
+            300,
+            0,
+            2100,
+            1350
           ],
           "xy": [
-            860,
-            70
+            40,
+            90
+          ],
+          "w": 250,
+          "angle": -7,
+          "pin": true,
+          "caption": "ARIZONA"
+        },
+        {
+          "source": "assets/img/928.jpg",
+          "crop": [
+            600,
+            200,
+            3400,
+            2300
+          ],
+          "xy": [
+            320,
+            55
+          ],
+          "w": 240,
+          "angle": 3,
+          "pin": true,
+          "caption": "TENNESSEE"
+        },
+        {
+          "source": "assets/img/919.jpg",
+          "crop": [
+            958,
+            962,
+            2881,
+            2885
+          ],
+          "xy": [
+            880,
+            60
           ],
           "w": 360,
           "angle": 4,
           "pin": true,
           "caption": "HALE BOGGS · LOST 1972"
+        },
+        {
+          "source": "assets/img/937.jpg",
+          "crop": [
+            500,
+            200,
+            3400,
+            2330
+          ],
+          "xy": [
+            640,
+            440
+          ],
+          "w": 230,
+          "angle": -4,
+          "pin": true,
+          "caption": "HIGHWAY 16 · B.C."
         }
       ]
     },
